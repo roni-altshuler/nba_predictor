@@ -1,7 +1,7 @@
 {
   "season": 2027,
-  "generated_at": "2026-12-12T03:58:11+00:00",
-  "model_version": "2026.08.1+5b17a99d",
+  "generated_at": "2026-12-13T02:34:25+00:00",
+  "model_version": "2026.08.1+528eea1b",
   "teams": [
     {
       "team_id": 27,
@@ -117,7 +117,7 @@
       "abbreviation": "MEM",
       "conference": "Western Conference",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
-      "elo": 1520.1,
+      "elo": 1528.9,
       "rank": 13
     },
     {
@@ -261,7 +261,7 @@
       "abbreviation": "MIL",
       "conference": "Eastern Conference",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
-      "elo": 1351.7,
+      "elo": 1342.9,
       "rank": 29
     },
     {

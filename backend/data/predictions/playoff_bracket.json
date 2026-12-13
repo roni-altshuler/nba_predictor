@@ -1,26 +1,26 @@
 {
   "season": 2027,
-  "generated_at": "2026-12-12T03:58:11+00:00",
-  "model_version": "2026.08.1+5b17a99d",
+  "generated_at": "2026-12-13T02:34:25+00:00",
+  "model_version": "2026.08.1+528eea1b",
   "simulations": 20000,
-  "games_played": 355,
+  "games_played": 356,
   "basis": "projection",
   "conferences": {
     "Western Conference": {
       "seeds": [
         {
           "seed": 1,
-          "p_seed": 0.6209,
+          "p_seed": 0.6132,
           "team_id": 27,
           "name": "San Antonio Spurs",
           "abbreviation": "SA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
-          "wins": 59.2,
-          "losses": 22.8
+          "wins": 59.1,
+          "losses": 22.9
         },
         {
           "seed": 2,
-          "p_seed": 0.4273,
+          "p_seed": 0.4249,
           "team_id": 11,
           "name": "Houston Rockets",
           "abbreviation": "HOU",
@@ -30,7 +30,7 @@
         },
         {
           "seed": 3,
-          "p_seed": 0.3378,
+          "p_seed": 0.3384,
           "team_id": 18,
           "name": "Minnesota Timberwolves",
           "abbreviation": "MIN",
@@ -40,7 +40,7 @@
         },
         {
           "seed": 4,
-          "p_seed": 0.3249,
+          "p_seed": 0.3253,
           "team_id": 14,
           "name": "Los Angeles Lakers",
           "abbreviation": "LAL",
@@ -50,7 +50,7 @@
         },
         {
           "seed": 5,
-          "p_seed": 0.2875,
+          "p_seed": 0.2653,
           "team_id": 25,
           "name": "Portland Trail Blazers",
           "abbreviation": "POR",
@@ -60,7 +60,17 @@
         },
         {
           "seed": 6,
-          "p_seed": 0.1954,
+          "p_seed": 0.2155,
+          "team_id": 15,
+          "name": "Memphis Grizzlies",
+          "abbreviation": "MEM",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+          "wins": 45.6,
+          "losses": 36.4
+        },
+        {
+          "seed": 7,
+          "p_seed": 0.19,
           "team_id": 21,
           "name": "Oklahoma City Thunder",
           "abbreviation": "OKC",
@@ -69,24 +79,14 @@
           "losses": 37.6
         },
         {
-          "seed": 7,
-          "p_seed": 0.1997,
-          "team_id": 15,
-          "name": "Memphis Grizzlies",
-          "abbreviation": "MEM",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
-          "wins": 44.8,
-          "losses": 37.2
-        },
-        {
           "seed": 8,
-          "p_seed": 0.189,
-          "team_id": 8,
-          "name": "Denver Nuggets",
-          "abbreviation": "DEN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-          "wins": 42.5,
-          "losses": 39.5
+          "p_seed": 0.1842,
+          "team_id": 7,
+          "name": "Dallas Mavericks",
+          "abbreviation": "DAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+          "wins": 42.8,
+          "losses": 39.2
         }
       ],
       "first_round": [
@@ -98,35 +98,35 @@
             "name": "San Antonio Spurs",
             "abbreviation": "SA",
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
-            "wins": 59.2,
-            "losses": 22.8,
+            "wins": 59.1,
+            "losses": 22.9,
             "elo": 1683.4,
-            "p_seed": 0.6209
+            "p_seed": 0.6132
           },
           "low": {
-            "team_id": 8,
-            "name": "Denver Nuggets",
-            "abbreviation": "DEN",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-            "wins": 42.5,
-            "losses": 39.5,
-            "elo": 1505.8,
-            "p_seed": 0.189
+            "team_id": 7,
+            "name": "Dallas Mavericks",
+            "abbreviation": "DAL",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+            "wins": 42.8,
+            "losses": 39.2,
+            "elo": 1502.0,
+            "p_seed": 0.1842
           },
-          "p_high_game_home": 0.7267,
-          "p_high_game_away": 0.6553,
-          "p_high_series": 0.8696,
-          "p_low_series": 0.1304,
+          "p_high_game_home": 0.7302,
+          "p_high_game_away": 0.6592,
+          "p_high_series": 0.8745,
+          "p_low_series": 0.1255,
           "modal_length": 5,
           "lengths": {
-            "higher_in_4": 0.226779,
-            "higher_in_5": 0.297331,
-            "higher_in_6": 0.203881,
-            "higher_in_7": 0.141639,
-            "lower_in_4": 0.008874,
-            "lower_in_5": 0.022119,
-            "lower_in_6": 0.04611,
-            "lower_in_7": 0.053266
+            "higher_in_4": 0.231719,
+            "higher_in_5": 0.299974,
+            "higher_in_6": 0.203302,
+            "higher_in_7": 0.139464,
+            "lower_in_4": 0.008452,
+            "lower_in_5": 0.021165,
+            "lower_in_6": 0.0444,
+            "lower_in_7": 0.051523
           }
         },
         {
@@ -140,7 +140,7 @@
             "wins": 52.7,
             "losses": 29.3,
             "elo": 1598.1,
-            "p_seed": 0.3249
+            "p_seed": 0.3253
           },
           "low": {
             "team_id": 25,
@@ -150,7 +150,7 @@
             "wins": 46.9,
             "losses": 35.1,
             "elo": 1546.7,
-            "p_seed": 0.2875
+            "p_seed": 0.2653
           },
           "p_high_game_home": 0.5973,
           "p_high_game_away": 0.5172,
@@ -158,14 +158,14 @@
           "p_low_series": 0.3639,
           "modal_length": 6,
           "lengths": {
-            "higher_in_4": 0.095462,
-            "higher_in_5": 0.183318,
-            "higher_in_6": 0.177241,
-            "higher_in_7": 0.180078,
-            "lower_in_4": 0.037787,
-            "lower_in_5": 0.077748,
-            "lower_in_6": 0.126975,
-            "lower_in_7": 0.121391
+            "higher_in_4": 0.09546,
+            "higher_in_5": 0.183316,
+            "higher_in_6": 0.17724,
+            "higher_in_7": 0.180077,
+            "lower_in_4": 0.037788,
+            "lower_in_5": 0.07775,
+            "lower_in_6": 0.126977,
+            "lower_in_7": 0.121393
           }
         },
         {
@@ -179,32 +179,32 @@
             "wins": 52.9,
             "losses": 29.1,
             "elo": 1614.6,
-            "p_seed": 0.3378
+            "p_seed": 0.3384
           },
           "low": {
-            "team_id": 21,
-            "name": "Oklahoma City Thunder",
-            "abbreviation": "OKC",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
-            "wins": 44.4,
-            "losses": 37.6,
-            "elo": 1555.4,
-            "p_seed": 0.1954
+            "team_id": 15,
+            "name": "Memphis Grizzlies",
+            "abbreviation": "MEM",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+            "wins": 45.6,
+            "losses": 36.4,
+            "elo": 1528.9,
+            "p_seed": 0.2155
           },
-          "p_high_game_home": 0.6058,
-          "p_high_game_away": 0.526,
-          "p_high_series": 0.654,
-          "p_low_series": 0.346,
+          "p_high_game_home": 0.6343,
+          "p_high_game_away": 0.5557,
+          "p_high_series": 0.712,
+          "p_low_series": 0.288,
           "modal_length": 6,
           "lengths": {
-            "higher_in_4": 0.101548,
-            "higher_in_5": 0.19093,
-            "higher_in_6": 0.181213,
-            "higher_in_7": 0.180273,
-            "lower_in_4": 0.034908,
-            "lower_in_5": 0.072837,
-            "lower_in_6": 0.120996,
-            "lower_in_7": 0.117295
+            "higher_in_4": 0.124247,
+            "higher_in_5": 0.216895,
+            "higher_in_6": 0.192788,
+            "higher_in_7": 0.178102,
+            "lower_in_4": 0.026398,
+            "lower_in_5": 0.057638,
+            "lower_in_6": 0.101253,
+            "lower_in_7": 0.102679
           }
         },
         {
@@ -218,32 +218,32 @@
             "wins": 57.1,
             "losses": 24.9,
             "elo": 1647.1,
-            "p_seed": 0.4273
+            "p_seed": 0.4249
           },
           "low": {
-            "team_id": 15,
-            "name": "Memphis Grizzlies",
-            "abbreviation": "MEM",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
-            "wins": 44.8,
-            "losses": 37.2,
-            "elo": 1520.1,
-            "p_seed": 0.1997
+            "team_id": 21,
+            "name": "Oklahoma City Thunder",
+            "abbreviation": "OKC",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+            "wins": 44.4,
+            "losses": 37.6,
+            "elo": 1555.4,
+            "p_seed": 0.19
           },
-          "p_high_game_home": 0.6773,
-          "p_high_game_away": 0.6014,
-          "p_high_series": 0.7922,
-          "p_low_series": 0.2078,
-          "modal_length": 5,
+          "p_high_game_home": 0.6407,
+          "p_high_game_away": 0.5625,
+          "p_high_series": 0.7246,
+          "p_low_series": 0.2754,
+          "modal_length": 6,
           "lengths": {
-            "higher_in_4": 0.165935,
-            "higher_in_5": 0.256062,
-            "higher_in_6": 0.203763,
-            "higher_in_7": 0.166477,
-            "lower_in_4": 0.016542,
-            "lower_in_5": 0.038516,
-            "lower_in_6": 0.073395,
-            "lower_in_7": 0.07931
+            "higher_in_4": 0.129875,
+            "higher_in_5": 0.222789,
+            "higher_in_6": 0.194968,
+            "higher_in_7": 0.177002,
+            "lower_in_4": 0.024711,
+            "lower_in_5": 0.054491,
+            "lower_in_6": 0.096915,
+            "lower_in_7": 0.099249
           }
         }
       ]
@@ -252,7 +252,7 @@
       "seeds": [
         {
           "seed": 1,
-          "p_seed": 0.6203,
+          "p_seed": 0.6213,
           "team_id": 2,
           "name": "Boston Celtics",
           "abbreviation": "BOS",
@@ -262,7 +262,7 @@
         },
         {
           "seed": 2,
-          "p_seed": 0.3539,
+          "p_seed": 0.3563,
           "team_id": 9,
           "name": "Detroit Pistons",
           "abbreviation": "DET",
@@ -272,17 +272,7 @@
         },
         {
           "seed": 3,
-          "p_seed": 0.1925,
-          "team_id": 16,
-          "name": "Miami Heat",
-          "abbreviation": "MIA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
-          "wins": 49.0,
-          "losses": 33.0
-        },
-        {
-          "seed": 4,
-          "p_seed": 0.2089,
+          "p_seed": 0.2021,
           "team_id": 23,
           "name": "Philadelphia 76ers",
           "abbreviation": "PHI",
@@ -291,8 +281,18 @@
           "losses": 32.6
         },
         {
+          "seed": 4,
+          "p_seed": 0.2095,
+          "team_id": 16,
+          "name": "Miami Heat",
+          "abbreviation": "MIA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+          "wins": 49.0,
+          "losses": 33.0
+        },
+        {
           "seed": 5,
-          "p_seed": 0.2204,
+          "p_seed": 0.2176,
           "team_id": 20,
           "name": "New York Knicks",
           "abbreviation": "NY",
@@ -302,17 +302,17 @@
         },
         {
           "seed": 6,
-          "p_seed": 0.2082,
+          "p_seed": 0.2125,
           "team_id": 1,
           "name": "Atlanta Hawks",
           "abbreviation": "ATL",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-          "wins": 47.8,
-          "losses": 34.2
+          "wins": 47.7,
+          "losses": 34.3
         },
         {
           "seed": 7,
-          "p_seed": 0.3477,
+          "p_seed": 0.3428,
           "team_id": 22,
           "name": "Orlando Magic",
           "abbreviation": "ORL",
@@ -322,7 +322,7 @@
         },
         {
           "seed": 8,
-          "p_seed": 0.3384,
+          "p_seed": 0.3399,
           "team_id": 28,
           "name": "Toronto Raptors",
           "abbreviation": "TOR",
@@ -343,7 +343,7 @@
             "wins": 55.3,
             "losses": 26.7,
             "elo": 1659.6,
-            "p_seed": 0.6203
+            "p_seed": 0.6213
           },
           "low": {
             "team_id": 28,
@@ -353,36 +353,36 @@
             "wins": 39.9,
             "losses": 42.1,
             "elo": 1503.9,
-            "p_seed": 0.3384
+            "p_seed": 0.3399
           },
           "p_high_game_home": 0.7058,
           "p_high_game_away": 0.6323,
-          "p_high_series": 0.839,
-          "p_low_series": 0.161,
+          "p_high_series": 0.8389,
+          "p_low_series": 0.1611,
           "modal_length": 5,
           "lengths": {
-            "higher_in_4": 0.199118,
-            "higher_in_5": 0.280648,
-            "higher_in_6": 0.205657,
-            "higher_in_7": 0.153533,
-            "lower_in_4": 0.011708,
-            "lower_in_5": 0.028371,
-            "lower_in_6": 0.056956,
-            "lower_in_7": 0.064008
+            "higher_in_4": 0.19911,
+            "higher_in_5": 0.280642,
+            "higher_in_6": 0.205658,
+            "higher_in_7": 0.153536,
+            "lower_in_4": 0.011709,
+            "lower_in_5": 0.028373,
+            "lower_in_6": 0.05696,
+            "lower_in_7": 0.064012
           }
         },
         {
           "high_seed": 4,
           "low_seed": 5,
           "high": {
-            "team_id": 23,
-            "name": "Philadelphia 76ers",
-            "abbreviation": "PHI",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-            "wins": 49.4,
-            "losses": 32.6,
-            "elo": 1545.9,
-            "p_seed": 0.2089
+            "team_id": 16,
+            "name": "Miami Heat",
+            "abbreviation": "MIA",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+            "wins": 49.0,
+            "losses": 33.0,
+            "elo": 1562.3,
+            "p_seed": 0.2095
           },
           "low": {
             "team_id": 20,
@@ -392,61 +392,61 @@
             "wins": 47.5,
             "losses": 34.5,
             "elo": 1588.3,
-            "p_seed": 0.2204
+            "p_seed": 0.2176
           },
-          "p_high_game_home": 0.4929,
-          "p_high_game_away": 0.4125,
-          "p_high_series": 0.4094,
-          "p_low_series": 0.5906,
+          "p_high_game_home": 0.5113,
+          "p_high_game_away": 0.4305,
+          "p_high_series": 0.4489,
+          "p_low_series": 0.5511,
           "modal_length": 6,
           "lengths": {
-            "higher_in_4": 0.041331,
-            "higher_in_5": 0.099947,
-            "higher_in_6": 0.117624,
-            "higher_in_7": 0.150483,
-            "lower_in_4": 0.088774,
-            "lower_in_5": 0.150726,
-            "lower_in_6": 0.196268,
-            "lower_in_7": 0.154847
+            "higher_in_4": 0.048451,
+            "higher_in_5": 0.112887,
+            "higher_in_6": 0.128807,
+            "higher_in_7": 0.158764,
+            "lower_in_4": 0.077462,
+            "lower_in_5": 0.136453,
+            "lower_in_6": 0.1854,
+            "lower_in_7": 0.151775
           }
         },
         {
           "high_seed": 3,
           "low_seed": 6,
           "high": {
-            "team_id": 16,
-            "name": "Miami Heat",
-            "abbreviation": "MIA",
-            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
-            "wins": 49.0,
-            "losses": 33.0,
-            "elo": 1562.3,
-            "p_seed": 0.1925
+            "team_id": 23,
+            "name": "Philadelphia 76ers",
+            "abbreviation": "PHI",
+            "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+            "wins": 49.4,
+            "losses": 32.6,
+            "elo": 1545.9,
+            "p_seed": 0.2021
           },
           "low": {
             "team_id": 1,
             "name": "Atlanta Hawks",
             "abbreviation": "ATL",
             "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-            "wins": 47.8,
-            "losses": 34.2,
+            "wins": 47.7,
+            "losses": 34.3,
             "elo": 1558.2,
-            "p_seed": 0.2082
+            "p_seed": 0.2125
           },
-          "p_high_game_home": 0.5451,
-          "p_high_game_away": 0.4641,
-          "p_high_series": 0.5228,
-          "p_low_series": 0.4772,
-          "modal_length": 7,
+          "p_high_game_home": 0.5267,
+          "p_high_game_away": 0.4458,
+          "p_high_series": 0.4826,
+          "p_low_series": 0.5174,
+          "modal_length": 6,
           "lengths": {
-            "higher_in_4": 0.063995,
-            "higher_in_5": 0.138774,
-            "higher_in_6": 0.149028,
-            "higher_in_7": 0.170959,
-            "lower_in_4": 0.059436,
-            "lower_in_5": 0.111632,
-            "lower_in_6": 0.163479,
-            "lower_in_7": 0.142698
+            "higher_in_4": 0.055148,
+            "higher_in_5": 0.12441,
+            "higher_in_6": 0.138158,
+            "higher_in_7": 0.164877,
+            "lower_in_4": 0.068785,
+            "lower_in_5": 0.124844,
+            "lower_in_6": 0.175631,
+            "lower_in_7": 0.148147
           }
         },
         {
@@ -460,7 +460,7 @@
             "wins": 52.6,
             "losses": 29.4,
             "elo": 1615.8,
-            "p_seed": 0.3539
+            "p_seed": 0.3563
           },
           "low": {
             "team_id": 22,
@@ -470,7 +470,7 @@
             "wins": 42.4,
             "losses": 39.6,
             "elo": 1515.4,
-            "p_seed": 0.3477
+            "p_seed": 0.3428
           },
           "p_high_game_home": 0.6498,
           "p_high_game_away": 0.5721,
@@ -478,14 +478,14 @@
           "p_low_series": 0.2578,
           "modal_length": 6,
           "lengths": {
-            "higher_in_4": 0.13821,
-            "higher_in_5": 0.231152,
-            "higher_in_6": 0.197756,
-            "higher_in_7": 0.175055,
-            "lower_in_4": 0.022451,
-            "lower_in_5": 0.050199,
-            "lower_in_6": 0.090851,
-            "lower_in_7": 0.094325
+            "higher_in_4": 0.138206,
+            "higher_in_5": 0.231147,
+            "higher_in_6": 0.197755,
+            "higher_in_7": 0.175056,
+            "lower_in_4": 0.022452,
+            "lower_in_5": 0.050202,
+            "lower_in_6": 0.090854,
+            "lower_in_7": 0.094328
           }
         }
       ]
@@ -499,10 +499,10 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
       "conference": "Western Conference",
       "p_playoffs": 1.0,
-      "p_conf_semis": 0.8516,
-      "p_conf_finals": 0.6163,
-      "p_finals": 0.4086,
-      "p_title": 0.272
+      "p_conf_semis": 0.8403,
+      "p_conf_finals": 0.6137,
+      "p_finals": 0.4062,
+      "p_title": 0.2698
     },
     {
       "team_id": 2,
@@ -511,10 +511,10 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
       "conference": "Eastern Conference",
       "p_playoffs": 1.0,
-      "p_conf_semis": 0.819,
-      "p_conf_finals": 0.5873,
-      "p_finals": 0.4056,
-      "p_title": 0.2205
+      "p_conf_semis": 0.8209,
+      "p_conf_finals": 0.5869,
+      "p_finals": 0.4034,
+      "p_title": 0.2154
     },
     {
       "team_id": 11,
@@ -522,11 +522,11 @@
       "abbreviation": "HOU",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.9998,
-      "p_conf_semis": 0.7791,
-      "p_conf_finals": 0.4917,
-      "p_finals": 0.252,
-      "p_title": 0.148
+      "p_playoffs": 0.9996,
+      "p_conf_semis": 0.7692,
+      "p_conf_finals": 0.4841,
+      "p_finals": 0.2527,
+      "p_title": 0.1484
     },
     {
       "team_id": 9,
@@ -535,10 +535,10 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
       "conference": "Eastern Conference",
       "p_playoffs": 0.9988,
-      "p_conf_semis": 0.7063,
-      "p_conf_finals": 0.4276,
-      "p_finals": 0.2188,
-      "p_title": 0.0955
+      "p_conf_semis": 0.7117,
+      "p_conf_finals": 0.4249,
+      "p_finals": 0.2183,
+      "p_title": 0.0954
     },
     {
       "team_id": 18,
@@ -546,11 +546,11 @@
       "abbreviation": "MIN",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.9954,
-      "p_conf_semis": 0.6761,
-      "p_conf_finals": 0.3098,
-      "p_finals": 0.1403,
-      "p_title": 0.0706
+      "p_playoffs": 0.9946,
+      "p_conf_semis": 0.6614,
+      "p_conf_finals": 0.2988,
+      "p_finals": 0.1343,
+      "p_title": 0.0686
     },
     {
       "team_id": 14,
@@ -558,11 +558,11 @@
       "abbreviation": "LAL",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.9943,
-      "p_conf_semis": 0.6321,
-      "p_conf_finals": 0.2627,
-      "p_finals": 0.1084,
-      "p_title": 0.0488
+      "p_playoffs": 0.9937,
+      "p_conf_semis": 0.6267,
+      "p_conf_finals": 0.2626,
+      "p_finals": 0.1109,
+      "p_title": 0.0524
     },
     {
       "team_id": 20,
@@ -570,11 +570,11 @@
       "abbreviation": "NY",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.9799,
-      "p_conf_semis": 0.5442,
-      "p_conf_finals": 0.2576,
-      "p_finals": 0.1185,
-      "p_title": 0.0428
+      "p_playoffs": 0.9787,
+      "p_conf_semis": 0.5451,
+      "p_conf_finals": 0.2608,
+      "p_finals": 0.1225,
+      "p_title": 0.0449
     },
     {
       "team_id": 16,
@@ -583,10 +583,10 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
       "conference": "Eastern Conference",
       "p_playoffs": 0.9857,
-      "p_conf_semis": 0.5033,
-      "p_conf_finals": 0.2097,
-      "p_finals": 0.0822,
-      "p_title": 0.0256
+      "p_conf_semis": 0.5031,
+      "p_conf_finals": 0.2092,
+      "p_finals": 0.0846,
+      "p_title": 0.0267
     },
     {
       "team_id": 1,
@@ -594,11 +594,11 @@
       "abbreviation": "ATL",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.9754,
-      "p_conf_semis": 0.4629,
-      "p_conf_finals": 0.1903,
-      "p_finals": 0.0712,
-      "p_title": 0.0219
+      "p_playoffs": 0.9725,
+      "p_conf_semis": 0.4662,
+      "p_conf_finals": 0.1893,
+      "p_finals": 0.0693,
+      "p_title": 0.0217
     },
     {
       "team_id": 23,
@@ -606,23 +606,11 @@
       "abbreviation": "PHI",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.9871,
-      "p_conf_semis": 0.4638,
-      "p_conf_finals": 0.1729,
-      "p_finals": 0.0631,
-      "p_title": 0.0177
-    },
-    {
-      "team_id": 25,
-      "name": "Portland Trail Blazers",
-      "abbreviation": "POR",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-      "conference": "Western Conference",
-      "p_playoffs": 0.8809,
-      "p_conf_semis": 0.3053,
-      "p_conf_finals": 0.0946,
-      "p_finals": 0.0296,
-      "p_title": 0.0101
+      "p_playoffs": 0.986,
+      "p_conf_semis": 0.4591,
+      "p_conf_finals": 0.1723,
+      "p_finals": 0.0604,
+      "p_title": 0.0168
     },
     {
       "team_id": 21,
@@ -630,11 +618,23 @@
       "abbreviation": "OKC",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.7575,
-      "p_conf_semis": 0.2478,
-      "p_conf_finals": 0.0871,
-      "p_finals": 0.0275,
-      "p_title": 0.0097
+      "p_playoffs": 0.7496,
+      "p_conf_semis": 0.2482,
+      "p_conf_finals": 0.0916,
+      "p_finals": 0.0295,
+      "p_title": 0.0108
+    },
+    {
+      "team_id": 25,
+      "name": "Portland Trail Blazers",
+      "abbreviation": "POR",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+      "conference": "Western Conference",
+      "p_playoffs": 0.8786,
+      "p_conf_semis": 0.3049,
+      "p_conf_finals": 0.0999,
+      "p_finals": 0.0298,
+      "p_title": 0.0107
     },
     {
       "team_id": 22,
@@ -642,11 +642,11 @@
       "abbreviation": "ORL",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.7875,
-      "p_conf_semis": 0.2372,
-      "p_conf_finals": 0.0786,
-      "p_finals": 0.022,
-      "p_title": 0.005
+      "p_playoffs": 0.7894,
+      "p_conf_semis": 0.2356,
+      "p_conf_finals": 0.079,
+      "p_finals": 0.0215,
+      "p_title": 0.0053
     },
     {
       "team_id": 15,
@@ -654,11 +654,11 @@
       "abbreviation": "MEM",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.7359,
-      "p_conf_semis": 0.1878,
-      "p_conf_finals": 0.0551,
-      "p_finals": 0.0157,
-      "p_title": 0.0044
+      "p_playoffs": 0.7927,
+      "p_conf_semis": 0.2288,
+      "p_conf_finals": 0.0636,
+      "p_finals": 0.018,
+      "p_title": 0.0051
     },
     {
       "team_id": 28,
@@ -666,11 +666,11 @@
       "abbreviation": "TOR",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.632,
-      "p_conf_semis": 0.163,
-      "p_conf_finals": 0.0527,
-      "p_finals": 0.0147,
-      "p_title": 0.0024
+      "p_playoffs": 0.6269,
+      "p_conf_semis": 0.1579,
+      "p_conf_finals": 0.0539,
+      "p_finals": 0.0152,
+      "p_title": 0.0031
     },
     {
       "team_id": 8,
@@ -678,11 +678,11 @@
       "abbreviation": "DEN",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.5363,
-      "p_conf_semis": 0.1144,
-      "p_conf_finals": 0.0301,
-      "p_finals": 0.0073,
-      "p_title": 0.0021
+      "p_playoffs": 0.5219,
+      "p_conf_semis": 0.113,
+      "p_conf_finals": 0.0337,
+      "p_finals": 0.0075,
+      "p_title": 0.0022
     },
     {
       "team_id": 7,
@@ -690,11 +690,11 @@
       "abbreviation": "DAL",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.5605,
-      "p_conf_semis": 0.1187,
-      "p_conf_finals": 0.032,
-      "p_finals": 0.0071,
-      "p_title": 0.0018
+      "p_playoffs": 0.5421,
+      "p_conf_semis": 0.1138,
+      "p_conf_finals": 0.031,
+      "p_finals": 0.0073,
+      "p_title": 0.0017
     },
     {
       "team_id": 10,
@@ -702,10 +702,10 @@
       "abbreviation": "GS",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.4134,
-      "p_conf_semis": 0.0717,
-      "p_conf_finals": 0.0174,
-      "p_finals": 0.003,
+      "p_playoffs": 0.4106,
+      "p_conf_semis": 0.0766,
+      "p_conf_finals": 0.0175,
+      "p_finals": 0.0034,
       "p_title": 0.0006
     },
     {
@@ -714,11 +714,11 @@
       "abbreviation": "CLE",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.3543,
-      "p_conf_semis": 0.065,
-      "p_conf_finals": 0.016,
-      "p_finals": 0.0031,
-      "p_title": 0.0003
+      "p_playoffs": 0.3571,
+      "p_conf_semis": 0.0641,
+      "p_conf_finals": 0.0169,
+      "p_finals": 0.0037,
+      "p_title": 0.0002
     },
     {
       "team_id": 24,
@@ -726,11 +726,11 @@
       "abbreviation": "PHX",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.1222,
-      "p_conf_semis": 0.0152,
-      "p_conf_finals": 0.0031,
-      "p_finals": 0.0006,
-      "p_title": 0.0003
+      "p_playoffs": 0.1135,
+      "p_conf_semis": 0.0168,
+      "p_conf_finals": 0.0037,
+      "p_finals": 0.0004,
+      "p_title": 0.0002
     },
     {
       "team_id": 12,
@@ -738,10 +738,10 @@
       "abbreviation": "IND",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.1628,
-      "p_conf_semis": 0.023,
-      "p_conf_finals": 0.005,
-      "p_finals": 0.0005,
+      "p_playoffs": 0.1621,
+      "p_conf_semis": 0.0221,
+      "p_conf_finals": 0.0044,
+      "p_finals": 0.001,
       "p_title": 0.0001
     },
     {
@@ -750,11 +750,11 @@
       "abbreviation": "CHI",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.0807,
-      "p_conf_semis": 0.0079,
-      "p_conf_finals": 0.0017,
-      "p_finals": 0.0003,
-      "p_title": 0.0001
+      "p_playoffs": 0.0851,
+      "p_conf_semis": 0.0096,
+      "p_conf_finals": 0.0018,
+      "p_finals": 0.0002,
+      "p_title": 0.0
     },
     {
       "team_id": 3,
@@ -762,10 +762,10 @@
       "abbreviation": "BKN",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.0233,
-      "p_conf_semis": 0.0019,
-      "p_conf_finals": 0.0003,
-      "p_finals": 0.0001,
+      "p_playoffs": 0.0238,
+      "p_conf_semis": 0.0017,
+      "p_conf_finals": 0.0001,
+      "p_finals": 0.0,
       "p_title": 0.0
     },
     {
@@ -774,8 +774,8 @@
       "abbreviation": "WSH",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.0132,
-      "p_conf_semis": 0.0006,
+      "p_playoffs": 0.0129,
+      "p_conf_semis": 0.001,
       "p_conf_finals": 0.0001,
       "p_finals": 0.0,
       "p_title": 0.0
@@ -786,9 +786,9 @@
       "abbreviation": "UTAH",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.0018,
+      "p_playoffs": 0.0016,
       "p_conf_semis": 0.0001,
-      "p_conf_finals": 0.0001,
+      "p_conf_finals": 0.0,
       "p_finals": 0.0,
       "p_title": 0.0
     },
@@ -798,10 +798,10 @@
       "abbreviation": "CHA",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.0175,
-      "p_conf_semis": 0.0016,
+      "p_playoffs": 0.0207,
+      "p_conf_semis": 0.0017,
       "p_conf_finals": 0.0003,
-      "p_finals": 0.0001,
+      "p_finals": 0.0,
       "p_title": 0.0
     },
     {
@@ -810,7 +810,7 @@
       "abbreviation": "LAC",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
       "conference": "Western Conference",
-      "p_playoffs": 0.0017,
+      "p_playoffs": 0.0016,
       "p_conf_semis": 0.0001,
       "p_conf_finals": 0.0,
       "p_finals": 0.0,
@@ -834,9 +834,9 @@
       "abbreviation": "MIL",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
       "conference": "Eastern Conference",
-      "p_playoffs": 0.0018,
+      "p_playoffs": 0.0006,
       "p_conf_semis": 0.0001,
-      "p_conf_finals": 0.0,
+      "p_conf_finals": 0.0001,
       "p_finals": 0.0,
       "p_title": 0.0
     },
