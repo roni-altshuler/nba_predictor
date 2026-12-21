@@ -2,8 +2,8 @@
  "note": "Append-only transition log of NBA availability. A row is written when a player's status changes, not every day, and `observed_at` is when THIS PIPELINE saw the change rather than when it happened. Anything scored against this must key on observed_at or it will read the future. ESPN keeps no injury history; this file is the only record of it that will exist.",
  "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
  "first_observed": "2026-08-17T15:55:26+00:00",
- "last_observed": "2026-12-20T15:59:13+00:00",
- "n_rows": 3613,
+ "last_observed": "2026-12-21T20:04:38+00:00",
+ "n_rows": 3685,
  "rows": [
   {
    "team": "Atlanta Hawks",
@@ -36134,6 +36134,726 @@
    "return_date": null,
    "espn_date": null,
    "observed_at": "2026-12-20T15:59:13+00:00"
+  },
+  {
+   "team": "Boston Celtics",
+   "player": "Neemias Queta",
+   "position": "C",
+   "status": "Day-To-Day",
+   "detail": "Right knee bruise",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T15:26Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Brooklyn Nets",
+   "player": "Day'Ron Sharpe",
+   "position": "C",
+   "status": "Day-To-Day",
+   "detail": "Right hip",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T18:27Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Brooklyn Nets",
+   "player": "Egor Demin",
+   "position": "G",
+   "status": "Day-To-Day",
+   "detail": "Right hip bruise",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T18:32Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Brooklyn Nets",
+   "player": "Mikel Brown Jr.",
+   "position": "G",
+   "status": "Out",
+   "detail": "Rest",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T18:20Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Brooklyn Nets",
+   "player": "Trey Murphy III",
+   "position": "F",
+   "status": "Out",
+   "detail": "Rest",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T18:18Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Charlotte Hornets",
+   "player": "Kon Knueppel",
+   "position": "G",
+   "status": "Out",
+   "detail": "Left hamstring strain",
+   "return_date": "2026-12-29",
+   "espn_date": "2026-12-20T22:08Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Chicago Bulls",
+   "player": "Jalen Smith",
+   "position": "F",
+   "status": "Out",
+   "detail": "Left calf strain",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-20T22:12Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Chicago Bulls",
+   "player": "Nic Claxton",
+   "position": "C",
+   "status": "Day-To-Day",
+   "detail": "Right groin soreness",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-20T22:13Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Cleveland Cavaliers",
+   "player": "Peyton Watson",
+   "position": "G",
+   "status": "Day-To-Day",
+   "detail": "Back soreness",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T17:35Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Dallas Mavericks",
+   "player": "Dereck Lively II",
+   "position": "C",
+   "status": "Out",
+   "detail": "Right foot surgery",
+   "return_date": "2026-12-26",
+   "espn_date": "2026-12-21T15:08Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Dallas Mavericks",
+   "player": "Kyrie Irving",
+   "position": "G",
+   "status": "Out",
+   "detail": "Left knee",
+   "return_date": "2026-12-26",
+   "espn_date": "2026-12-21T17:13Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Denver Nuggets",
+   "player": "Trevon Brazile",
+   "position": "F",
+   "status": "Out",
+   "detail": "Right thumb sprain",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T01:10Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Detroit Pistons",
+   "player": "Jalen Duren",
+   "position": "C",
+   "status": "Day-To-Day",
+   "detail": "Right hamstring",
+   "return_date": "2026-12-22",
+   "espn_date": "2026-12-21T15:26Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Golden State Warriors",
+   "player": "De'Anthony Melton",
+   "position": "G",
+   "status": "Out",
+   "detail": "Left knee soreness",
+   "return_date": "2026-12-22",
+   "espn_date": "2026-12-21T00:20Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Golden State Warriors",
+   "player": "Draymond Green",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Abdomen",
+   "return_date": "2026-12-22",
+   "espn_date": "2026-12-21T15:26Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Houston Rockets",
+   "player": "Jabari Smith Jr.",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Right ankle sprain",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-20T22:10Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Houston Rockets",
+   "player": "Steven Adams",
+   "position": "C",
+   "status": "Day-To-Day",
+   "detail": "Back",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T15:19Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Indiana Pacers",
+   "player": "Braden Smith",
+   "position": "G",
+   "status": "Day-To-Day",
+   "detail": "Right shoulder strain",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T15:28Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "LA Clippers",
+   "player": "Isaiah Jackson",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Illness",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T04:33Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "LA Clippers",
+   "player": "Yanic Konan Niederhauser",
+   "position": "C",
+   "status": "Out",
+   "detail": "Right toe",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-20T20:33Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Memphis Grizzlies",
+   "player": "Cameron Boozer",
+   "position": "F",
+   "status": "Out",
+   "detail": "Right ankle sprain",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T19:18Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Memphis Grizzlies",
+   "player": "Isaiah Stewart",
+   "position": "C",
+   "status": "Day-To-Day",
+   "detail": "Right knee soreness",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T19:06Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Memphis Grizzlies",
+   "player": "Karim Lopez",
+   "position": "F",
+   "status": "Out",
+   "detail": "Right hamstring strain",
+   "return_date": "2026-12-29",
+   "espn_date": "2026-12-21T19:11Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Memphis Grizzlies",
+   "player": "Quinten Post",
+   "position": "C",
+   "status": "Out",
+   "detail": "Left ankle sprain",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T19:08Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Miami Heat",
+   "player": "Andrew Wiggins",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Back spasms",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T18:04Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Milwaukee Bucks",
+   "player": "Caris LeVert",
+   "position": "G",
+   "status": "Out",
+   "detail": "Knee",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T19:33Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Milwaukee Bucks",
+   "player": "Jaime Jaquez Jr.",
+   "position": "F",
+   "status": "Out",
+   "detail": "Left ankle inflammation",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T19:22Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Milwaukee Bucks",
+   "player": "Kyle Kuzma",
+   "position": "F",
+   "status": "Out",
+   "detail": "Right groin",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T19:30Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Milwaukee Bucks",
+   "player": "Tyler Herro",
+   "position": "G",
+   "status": "Out",
+   "detail": "Back spasms",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T19:18Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Minnesota Timberwolves",
+   "player": "Anthony Edwards",
+   "position": "G",
+   "status": "Out",
+   "detail": "Right knee surgery",
+   "return_date": "2026-12-28",
+   "espn_date": "2026-12-20T22:56Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Minnesota Timberwolves",
+   "player": "Bones Hyland",
+   "position": "G",
+   "status": "Out",
+   "detail": "Right ankle sprain",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T18:30Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "New Orleans Pelicans",
+   "player": "Michael Porter Jr.",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Illness",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T18:24Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "New Orleans Pelicans",
+   "player": "Trendon Watford",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Right ankle sprain",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T18:25Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "New York Knicks",
+   "player": "Jalen Brunson",
+   "position": "G",
+   "status": "Out",
+   "detail": "Left wrist soreness",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-20T22:45Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "New York Knicks",
+   "player": "Landry Shamet",
+   "position": "G",
+   "status": "Out",
+   "detail": "Right calf",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-20T22:49Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "New York Knicks",
+   "player": "Miles McBride",
+   "position": "G",
+   "status": "Out",
+   "detail": "Left groin",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-20T22:51Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Oklahoma City Thunder",
+   "player": "Alex Caruso",
+   "position": "G",
+   "status": "Day-To-Day",
+   "detail": "Left ankle sprain",
+   "return_date": "2026-12-22",
+   "espn_date": "2026-12-21T15:24Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Oklahoma City Thunder",
+   "player": "Jaylin Williams",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Back spasms",
+   "return_date": "2026-12-22",
+   "espn_date": "2026-12-21T15:24Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Orlando Magic",
+   "player": "Franz Wagner",
+   "position": "F",
+   "status": "Out",
+   "detail": "Left ankle sprain",
+   "return_date": "2026-12-29",
+   "espn_date": "2026-12-21T16:18Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Orlando Magic",
+   "player": "Goga Bitadze",
+   "position": "C",
+   "status": "Out",
+   "detail": "Left pectoral ruptured",
+   "return_date": "2027-10-01",
+   "espn_date": "2026-12-20T20:01Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Orlando Magic",
+   "player": "Paolo Banchero",
+   "position": "F",
+   "status": "Out",
+   "detail": "Right ankle sprain",
+   "return_date": "2026-12-29",
+   "espn_date": "2026-12-21T16:20Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Philadelphia 76ers",
+   "player": "Dominick Barlow",
+   "position": "F",
+   "status": "Day-To-Day",
+   "detail": "Illness",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-20T22:05Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Philadelphia 76ers",
+   "player": "Joel Embiid",
+   "position": "C",
+   "status": "Out",
+   "detail": "Left ankle sprain",
+   "return_date": "2026-12-29",
+   "espn_date": "2026-12-20T22:08Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Philadelphia 76ers",
+   "player": "Rayan Rupert",
+   "position": "G",
+   "status": "Out",
+   "detail": "Personal",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T17:50Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Phoenix Suns",
+   "player": "Dillon Brooks",
+   "position": "F",
+   "status": "Out",
+   "detail": "Left knee strain",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T19:23Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Phoenix Suns",
+   "player": "Koa Peat",
+   "position": "F",
+   "status": "Out",
+   "detail": "Left ankle soreness",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T19:37Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Portland Trail Blazers",
+   "player": "Jrue Holiday",
+   "position": "G",
+   "status": "Day-To-Day",
+   "detail": "Left shoulder soreness",
+   "return_date": "2026-12-21",
+   "espn_date": "2026-12-21T01:34Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Sacramento Kings",
+   "player": "Keegan Murray",
+   "position": "F",
+   "status": "Out",
+   "detail": "Left ankle",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T17:51Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "San Antonio Spurs",
+   "player": "Devin Vassell",
+   "position": "G",
+   "status": "Out",
+   "detail": "Right hip",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T18:02Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "San Antonio Spurs",
+   "player": "Victor Wembanyama",
+   "position": "F",
+   "status": "Out",
+   "detail": "Rest",
+   "return_date": "2026-12-23",
+   "espn_date": "2026-12-21T18:00Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Toronto Raptors",
+   "player": "Jakob Poeltl",
+   "position": "C",
+   "status": "Day-To-Day",
+   "detail": "Right oblique strain",
+   "return_date": "2026-12-22",
+   "espn_date": "2026-12-21T15:20Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Toronto Raptors",
+   "player": "Scottie Barnes",
+   "position": "F",
+   "status": "Out",
+   "detail": "Right knee",
+   "return_date": "2026-12-28",
+   "espn_date": "2026-12-20T19:05Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Washington Wizards",
+   "player": "Tre Johnson",
+   "position": "G",
+   "status": "Day-To-Day",
+   "detail": "Right knee bruise",
+   "return_date": "2026-12-22",
+   "espn_date": "2026-12-21T15:19Z",
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Detroit Pistons",
+   "player": "Javonte Green",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Detroit Pistons",
+   "player": "Paul Reed",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Golden State Warriors",
+   "player": "Gui Santos",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Golden State Warriors",
+   "player": "Stephen Curry",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Indiana Pacers",
+   "player": "Johnny Furphy",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "LA Clippers",
+   "player": "Brandon Ingram",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Los Angeles Lakers",
+   "player": "Bronny James",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Los Angeles Lakers",
+   "player": "Luka Doncic",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Miami Heat",
+   "player": "Davion Mitchell",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Milwaukee Bucks",
+   "player": "Nate Ament",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "New Orleans Pelicans",
+   "player": "AJ Johnson",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "New Orleans Pelicans",
+   "player": "Bryce McGowens",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Philadelphia 76ers",
+   "player": "Jabari Walker",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Phoenix Suns",
+   "player": "Luke Kennard",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "San Antonio Spurs",
+   "player": "Tobias Harris",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Toronto Raptors",
+   "player": "Jamal Shead",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Toronto Raptors",
+   "player": "Jamison Battle",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Toronto Raptors",
+   "player": "Kevin McCullar Jr.",
+   "position": "G",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
+  },
+  {
+   "team": "Washington Wizards",
+   "player": "Anthony Davis",
+   "position": "F",
+   "status": "Available",
+   "detail": null,
+   "return_date": null,
+   "espn_date": null,
+   "observed_at": "2026-12-21T20:04:38+00:00"
   }
  ]
 }
