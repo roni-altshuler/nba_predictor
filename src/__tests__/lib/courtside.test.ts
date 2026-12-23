@@ -1,6 +1,8 @@
 import { easternDay, validateForecasts } from '@/lib/courtside'
 import { groupByWeek } from '@/lib/artifacts'
-const source = require('../../../backend/data/predictions/game_forecasts.json')
+import games from '@/components/schedule/__tests__/fixtures/opening-slate.json'
+
+const source = { season: 2027, model_version: 'fixture', generated_at: '2026-10-02T17:01:23Z', games }
 
 test('Eastern slate handles daylight saving and winter offsets', () => {
   expect(easternDay('2026-10-21T04:30:00Z')).toBe('2026-10-21')

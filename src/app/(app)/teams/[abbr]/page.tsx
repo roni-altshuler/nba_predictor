@@ -102,6 +102,8 @@ export default async function TeamPage({
           </div>
         </div>
         <nav aria-label="Team sections" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--border-color)] pt-2 font-numeric text-xs text-[var(--accent-info)]">
+          <Link className="action" href={`/playoffs?team=${team.abbreviation}`}>Playoff path</Link>
+          {latestSeason && <Link className="action" href={`/seasons/${latestSeason}/games?team=${team.abbreviation}`}>Game results</Link>}
           <a href="#team-schedule" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Schedule</a>
           <a href="#team-season-outlook" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Season</a>
           <a href="#team-players" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Players</a>

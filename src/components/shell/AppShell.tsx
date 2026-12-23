@@ -2,6 +2,8 @@
 
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
+import { Activity, Archive, BookOpen, CalendarDays, ChartColumn, ChartNoAxesCombined, ClipboardList, Ellipsis,
+  FlaskConical, GitFork, History, House, ListOrdered, Sparkles, Swords, Trophy, Zap } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -38,27 +40,29 @@ export interface SeasonLink {
 }
 
 const NAV = [
-  { href: '/', label: 'Today', short: 'Today' },
-  { href: '/lab', label: 'Forecast Lab', short: 'Lab' },
-  { href: '/preview', label: 'Season preview', short: 'Preview' },
-  { href: '/season', label: 'Current season', short: 'Season' },
-  { href: '/games', label: 'Games', short: 'Games' },
-  { href: '/seasons', label: 'Seasons', short: 'Seasons', menu: true },
-  { href: '/bracket', label: 'Bracket', short: 'Bracket' },
-  { href: '/playoffs', label: 'Playoff picture', short: 'Playoffs' },
-  { href: '/allstar', label: 'All-Star', short: 'All-Star' },
-  { href: '/upsets', label: 'Upsets', short: 'Upsets' },
-  { href: '/predict', label: 'Head to head', short: 'H2H' },
-  { href: '/ratings', label: 'Ratings', short: 'Ratings' },
-  { href: '/accuracy', label: 'Accuracy', short: 'Record' },
-  { href: '/about', label: 'How it works', short: 'About' },
+  { href: '/', label: 'Today', short: 'Today', icon: House },
+  { href: '/games', label: 'Games', short: 'Games', icon: CalendarDays },
+  { href: '/results', label: 'Results', short: 'Results', icon: ClipboardList },
+  { href: '/playoffs', label: 'Playoff race', short: 'Playoffs', icon: Trophy },
+  { href: '/bracket', label: 'Bracket', short: 'Bracket', icon: GitFork },
+  { href: '/season', label: 'Current season', short: 'Season', icon: ListOrdered },
+  { href: '/lab', label: 'Forecast Lab', short: 'Lab', icon: FlaskConical },
+  { href: '/predict', label: 'Head to head', short: 'H2H', icon: Swords },
+  { href: '/ratings', label: 'Ratings', short: 'Ratings', icon: ChartNoAxesCombined },
+  { href: '/accuracy', label: 'Accuracy', short: 'Record', icon: Activity },
+  { href: '/seasons', label: 'Seasons', short: 'Seasons', menu: true, icon: Archive },
+  { href: '/preview', label: 'Season preview', short: 'Preview', icon: ChartColumn },
+  { href: '/upsets', label: 'Upsets', short: 'Upsets', icon: Zap },
+  { href: '/allstar', label: 'All-Star', short: 'All-Star', icon: Sparkles },
+  { href: '/about', label: 'How it works', short: 'About', icon: BookOpen },
 ]
 
-const MOBILE_BAR = ['/', '/lab', '/season', '/accuracy']
+const MOBILE_BAR = ['/', '/results', '/playoffs', '/accuracy']
 const MOBILE_NAV = NAV.filter((item) => MOBILE_BAR.includes(item.href))
 const MOBILE_MORE = NAV.filter((item) => !MOBILE_BAR.includes(item.href))
 
 function isActive(pathname: string, href: string): boolean {
+  if (/^\/seasons\/\d+\/games$/.test(pathname)) return href === '/results'
   if (href === '/') return pathname === '/'
   return pathname === href || pathname.startsWith(`${href}/`)
 }
@@ -108,12 +112,12 @@ export function AppShell({
           className="flex h-[var(--shell-topbar-h)] items-center border-b border-[var(--border-color)] px-5"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/favicon.svg" alt="" width={20} height={20} aria-hidden="true" />
-          <span className="ml-2.5 font-numeric text-sm uppercase tracking-[0.22em] text-[var(--accent-brand)]">
+          <img src="/favicon.svg" alt="" width={26} height={26} aria-hidden="true" />
+          <span className="ml-2.5 display text-2xl uppercase tracking-[0.04em] text-[var(--accent-brand)]">
             Hardwood
           </span>
         </Link>
-        <nav className="flex flex-1 flex-col gap-px overflow-y-auto p-3">
+        <nav className="side-links flex flex-1 flex-col gap-px overflow-y-auto p-3">
           {NAV.map((item) =>
             item.menu ? (
               <SeasonsMenu
@@ -134,7 +138,7 @@ export function AppShell({
                     : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]',
                 )}
               >
-                {item.label}
+                <item.icon size={17} aria-hidden="true"/>{item.label}
               </Link>
             ),
           )}
@@ -145,11 +149,12 @@ export function AppShell({
       <header className="sticky top-0 z-30 flex h-[var(--shell-topbar-h)] items-center border-b border-[var(--border-color)] bg-[var(--nav-bg)] px-4 md:hidden">
         <Link href="/" className="flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/favicon.svg" alt="" width={20} height={20} aria-hidden="true" />
-          <span className="font-numeric text-sm uppercase tracking-[0.22em] text-[var(--accent-brand)]">
+          <img src="/favicon.svg" alt="" width={26} height={26} aria-hidden="true" />
+          <span className="display text-2xl uppercase tracking-[0.04em] text-[var(--accent-brand)]">
             Hardwood
           </span>
         </Link>
+        <Link href="/games" className="action ml-auto"><CalendarDays size={15}/> Games</Link>
       </header>
 
       <div className="md:ml-[var(--shell-sidebar-w)]">
@@ -207,14 +212,14 @@ export function AppShell({
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'relative flex min-h-[52px] items-center justify-center px-1 text-center text-[10px] uppercase tracking-[0.06em]',
+                'relative flex min-h-[58px] flex-col gap-1 items-center justify-center px-1 text-center text-[10px] uppercase tracking-[0.06em]',
                 active
                   ? 'text-[var(--text-primary)]'
                   : 'text-[var(--text-tertiary)]',
               )}
             >
               {active ? <TabIndicator reduced={!!reduced} /> : null}
-              {item.short}
+              <item.icon aria-hidden="true" size={18}/>{item.short}
             </Link>
           )
         })}
@@ -225,14 +230,14 @@ export function AppShell({
           aria-expanded={moreOpen}
           aria-controls="mobile-more-sheet"
           className={cn(
-            'relative flex min-h-[52px] items-center justify-center px-1 text-center text-[10px] uppercase tracking-[0.06em]',
+            'relative flex min-h-[58px] flex-col gap-1 items-center justify-center px-1 text-center text-[10px] uppercase tracking-[0.06em]',
             moreActive || moreOpen
               ? 'text-[var(--text-primary)]'
               : 'text-[var(--text-tertiary)]',
           )}
         >
           {moreActive ? <TabIndicator reduced={!!reduced} /> : null}
-          More
+          <Ellipsis aria-hidden="true" size={18}/>More
         </button>
       </nav>
     </div>
@@ -399,7 +404,7 @@ function SeasonsMenu({
             : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]',
         )}
       >
-        {item.label}
+        <History aria-hidden="true" size={17}/>{item.label}
       </Link>
     )
   }
@@ -422,7 +427,7 @@ function SeasonsMenu({
               : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]',
           )}
         >
-          {item.label}
+          <History aria-hidden="true" size={17}/>{item.label}
         </Link>
         <button
           type="button"

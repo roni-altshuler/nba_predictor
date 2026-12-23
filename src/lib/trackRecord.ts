@@ -9,6 +9,10 @@ export interface RecordedPick {
   tipoff: string
   probability: number
   version: string | null
+  margin?: number
+  total?: number
+  expMargin?: number
+  expTotal?: number
   actualStart?: string
   homeWon?: boolean
   correct?: boolean
@@ -118,7 +122,11 @@ export function buildTrackRecord(live: unknown, history: unknown, season?: numbe
       && typeof row.total === 'number' && Number.isInteger(row.total) && row.total >= Math.abs(row.margin)
       && (row.total + row.margin) % 2 === 0 && row.home_won === (row.margin > 0)
     if (!pick || !validResult || wrongSelection || wrongSeason || unverifiableSaved || occurrences.get(id) !== 1) { report.excluded++; continue }
-    const final = { ...pick, actualStart: row.date_utc as string, homeWon: row.home_won as boolean,
+    const final = { ...pick,
+      margin: row.margin as number, total: row.total as number,
+      expMargin: typeof row.exp_margin === 'number' && Number.isFinite(row.exp_margin) ? row.exp_margin : undefined,
+      expTotal: typeof row.exp_total === 'number' && Number.isFinite(row.exp_total) ? row.exp_total : undefined,
+      actualStart: row.date_utc as string, homeWon: row.home_won as boolean,
       correct: pick.probability === 0.5 ? undefined : (pick.probability > 0.5) === row.home_won }
     if (pick.probability === 0.5) report.unpicked.push(final)
     else report.settled.push(final)

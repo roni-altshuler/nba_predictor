@@ -9,6 +9,10 @@ import { StatTile } from '@/components/primitives/StatTile'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { MatchupHeader } from '@/components/schedule/MatchupHeader'
 import { MatchupSections } from '@/components/schedule/MatchupSections'
+import { GameReview } from '@/components/forecast/GameReview'
+import { QuarterFlow } from '@/components/charts/QuarterFlow'
+import { competition, competitions } from '@/lib/competitions'
+import { easternDay } from '@/lib/courtside'
 import { GameOutlook } from '@/components/forecast/GameOutlook'
 import { InjuryReport } from '@/components/schedule/InjuryReport'
 import { ShootingContextSection } from '@/components/scouting/ShootingContextSection'
@@ -32,7 +36,8 @@ import {
   getMatchups,
   meetingsBetween,
   teamMetaFromStandings,
-  type AllStarEvent,
+  getPreseason,
+  type Exhibition,
   type ArchiveGame,
   type Meeting,
   type SeasonFile,
@@ -115,10 +120,10 @@ export default async function GamePage({
   // All-Star games are not in the season archive: their sides carry no
   // conference, so every franchise filter in the pipeline drops them. They
   // are published separately and looked up here.
-  const allStar = getAllStarEvent(id)
-  if (allStar) {
+  const exhibition = getAllStarEvent(id) ?? (/^\d+$/.test(id) ? getPreseason()[id] : undefined)
+  if (exhibition) {
     const box = await getEspnBoxScore(id)
-    return <AllStarGame event={allStar} box={box} />
+    return <ExhibitionGame event={exhibition} box={box} />
   }
 
   const forecasts = getGameForecasts()
@@ -148,18 +153,20 @@ export default async function GamePage({
  * forecast, because there is not one and inventing one would be a category
  * error rather than a feature.
  */
-function AllStarGame({
+function ExhibitionGame({
   event,
   box,
 }: {
-  event: AllStarEvent
+  event: Exhibition
   box: GameBoxScore | null
 }) {
+  const preseason = event.label === 'Preseason'
   const homeWon = event.home_score > event.away_score
   return (
     <div>
       <header className="mb-6">
-        <BackLink href="/allstar" label="All-Star weekend" />
+        <h1 className="sr-only">{event.away.name} at {event.home.name} · {event.label}</h1>
+        <BackLink href={preseason ? `/seasons/${event.season}/games?competition=preseason` : '/allstar'} label={preseason ? 'Preseason results' : 'All-Star weekend'} />
         <p className="eyebrow mt-3">
           {event.label} · {event.season - 1}-{String(event.season).slice(2)}
         </p>
@@ -199,7 +206,7 @@ function AllStarGame({
             homeLabel={event.home.abbreviation ?? event.home.name}
             qAway={event.q_away}
             qHome={event.q_home}
-            ot={0}
+            ot={event.ot ?? 0}
             awayTotal={event.away_score}
             homeTotal={event.home_score}
           />
@@ -208,22 +215,16 @@ function AllStarGame({
         <section className="card mb-6 p-4">
           <h2 className="text-sm">No period breakdown</h2>
           <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-            Since 2024 the All-Star Game has been an untimed race to a target
-            score, so the source publishes no period scores — absent, not four
-            zeros.
+            The source has no period scores for this game.
           </p>
         </section>
       )}
 
       <section className="card mb-6 p-4">
-        <h2 className="text-sm">No forecast</h2>
-        <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-          Deliberately: these sides exist for one night, and a rating fitted
-          on 82-game franchises has nothing to say about them (source label{' '}
-          <code className="font-numeric">{event.phase}</code>).
-        </p>
+        <h2 className="text-sm">Exhibition · results only</h2>
+        <p className="subtle mt-2">The franchise model excludes preseason and All-Star exhibitions from training, forecasts and standings.</p>
       </section>
-
+      {event.box_home && event.box_away && <BoxScore game={{ ...event, home: event.home.name, away: event.away.name }}/>}
       {box ? (
         <PlayerBoxScores box={box} gameDate={event.date} enableProfiles={false} />
       ) : (
@@ -267,7 +268,7 @@ function PlayedGame({
       <header className="mb-6">
         <h1 className="sr-only">{teams[game.away]?.name ?? game.away} at {teams[game.home]?.name ?? game.home} · final</h1>
         <BackLink
-          href={`/seasons/${game.season}`}
+          href={`/seasons/${game.season}/games`}
           label={`${game.season - 1}-${String(game.season).slice(2)} season`}
         />
         <p className="eyebrow mt-3">
@@ -306,8 +307,11 @@ function PlayedGame({
         <MatchupSections mode="played" />
       </header>
 
+      <GameReview game={game} />
       {game.q_home && game.q_away ? (
         <div id="game-stats" className="mb-6 scroll-mt-20">
+          <QuarterFlow away={game.away} home={game.home} a={game.q_away} h={game.q_home}
+            finalA={game.away_score} finalH={game.home_score} ot={game.ot}/>
           <PeriodTable
             awayLabel={game.away}
             homeLabel={game.home}
@@ -603,7 +607,7 @@ function Percent({ value }: { value?: string }) {
   )
 }
 
-function BoxScore({ game }: { game: ArchiveGame }) {
+function BoxScore({ game }: { game: Pick<ArchiveGame, 'home' | 'away' | 'box_home' | 'box_away'> }) {
   const home = game.box_home!
   const away = game.box_away!
   const rows = BOX_ROWS.filter(([key]) => key in home || key in away)
@@ -676,6 +680,11 @@ function UpcomingGame({
         awayAbbr={game.away.abbreviation}
       />
 
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <span className="eyebrow mr-2">{competitions[competition(game.season_type, game.phase)]}</span>
+        <Link className="action" href={`/lab?game=${game.game_id}&day=${easternDay(game.date_utc)}`}>Forecast Lab →</Link>
+        {[game.away, game.home].map(team => <Link key={team.team_id} className="action" href={`/playoffs?team=${team.abbreviation}`}>{team.abbreviation} playoff path</Link>)}
+      </div>
       <GameOutlook game={game}>
         <PredictLinks home={game.home.abbreviation} away={game.away.abbreviation} />
       </GameOutlook>

@@ -1,4 +1,5 @@
 import type { GameForecast } from './artifacts'
+import { competition, type Competition } from './competitions'
 import { easternDay } from './courtside'
 
 /** Only this team's published display fields cross the client boundary. */
@@ -9,6 +10,7 @@ export interface TeamScheduleGame {
   home: boolean
   neutral: boolean
   opponent: { name: string; abbreviation: string; logo: string | null }
+  stage?: Competition
   venue: string | null
   probability: number
   teamScore: number
@@ -24,6 +26,7 @@ export function teamScheduleGames(games: GameForecast[], teamId: number): TeamSc
       const opponent = home ? game.away : game.home
       return {
         id: game.game_id, date: game.date_utc, day: easternDay(game.date_utc), home,
+        stage: competition(game.season_type, game.phase),
         neutral: game.neutral_site,
         opponent: { name: opponent.name, abbreviation: opponent.abbreviation, logo: opponent.logo },
         venue: game.venue, probability: home ? game.p_home : game.p_away,

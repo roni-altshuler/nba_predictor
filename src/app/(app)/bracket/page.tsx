@@ -51,6 +51,7 @@ export default function BracketPage() {
             ? 'No games have been played, so every seed here is a projection and the number beside it is the probability that team actually finishes there.'
             : `${bracket.games_played.toLocaleString()} games are banked, so the seeding tightens with every result.`}
         </p>
+        <Link className="action mt-3" href="/playoffs">See projected qualifiers and playoff odds →</Link>
       </header>
 
       <div className="mb-8">

@@ -39,11 +39,13 @@ import json
 import logging
 import sys
 from collections import defaultdict
+from zoneinfo import ZoneInfo
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from backend.services.data.warehouse import (
+    counts_for_standings,
     SEASON_TYPE_PLAY_IN,
     SEASON_TYPE_POSTSEASON,
     SEASON_TYPE_REGULAR,
@@ -75,7 +77,7 @@ def _eastern_day(iso: str) -> str:
     put phantom back-to-backs in the integrity check the first time round.
     """
     when = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
-    return (when - timedelta(hours=5)).date().isoformat()
+    return when.astimezone(ZoneInfo("America/New_York")).date().isoformat()
 
 
 def _publish(path: Path, payload: Dict) -> None:
@@ -146,6 +148,8 @@ def track(out_dir: Path) -> int:
             "season changed %s → %s: starting a new line",
             existing.get("season"), projections["season"],
         )
+        _publish(out_dir / f"title_race_published_{int(existing['season'])}.json", existing)
+        existing = {}
         checkpoints = []
     checkpoints.append(point)
     checkpoints.sort(key=lambda c: c["date"])
@@ -215,7 +219,7 @@ def replay(season: int, *, every: int, sims: int, out_dir: Path) -> int:
         for r in warehouse.iter_games(seasons=[season], season_types=(SEASON_TYPE_REGULAR,))
         if int(r["home_team_id"]) in franchises
         and int(r["away_team_id"]) in franchises
-        and "cup championship" not in str(r["phase"] or "").lower()
+        and counts_for_standings(int(r["season_type"]), r["phase"])
     ]
     if len(season_games) < 500:
         logger.error(

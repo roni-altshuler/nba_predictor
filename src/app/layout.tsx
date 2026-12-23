@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next'
+import '@fontsource-variable/dm-sans'
+import '@fontsource/barlow-condensed/latin-700.css'
 import './globals.css'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hardwood-predictor.vercel.app'
@@ -55,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className="dark"
     >
       <head>
-        <style>{`:root { --font-sans: Arial, Helvetica, sans-serif; --font-mono-numeric: "SFMono-Regular", Consolas, "Liberation Mono", monospace; --font-display: var(--font-sans); }`}</style>
+        <style>{`:root { --font-sans: "DM Sans Variable", Arial, sans-serif; --font-mono-numeric: "SFMono-Regular", Consolas, "Liberation Mono", monospace; --font-display: "Barlow Condensed", var(--font-sans); }`}</style>
       </head>
       <body className="min-h-screen bg-[var(--background)] text-[var(--text-primary)] antialiased font-sans">
         <a

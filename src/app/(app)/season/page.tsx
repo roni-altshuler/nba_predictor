@@ -59,6 +59,7 @@ export default function SeasonPage() {
             ? 'No games played yet, so every number here comes from ratings alone — regressed toward the mean for the offseason, because the draft and the cap are built to pull teams together.'
             : `${projections.games_played.toLocaleString()} games banked and ${projections.games_remaining.toLocaleString()} to play. Results already recorded seed the simulation, so the projection tightens as the season runs.`}
         </p>
+        <Link className="action mt-3" href="/playoffs">Explore the playoff race →</Link>
       </header>
 
       <p className="mb-6 max-w-2xl text-[11px] leading-relaxed text-[var(--text-tertiary)]">

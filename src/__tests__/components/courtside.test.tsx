@@ -1,8 +1,13 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { Courtside } from '@/components/courtside/Courtside'
 import { validateForecasts } from '@/lib/courtside'
-const source = require('../../../backend/data/predictions/game_forecasts.json')
-const initial = validateForecasts({ ...source, games: source.games.slice(0, 40) })!
+import games from '@/components/schedule/__tests__/fixtures/opening-slate.json'
+
+const source = { season: 2027, model_version: 'fixture', generated_at: '2026-10-02T17:01:23Z', games }
+// A second day's game keeps deep-link coverage stable through the offseason.
+const initial = validateForecasts({ ...source, games: [...games, {
+  ...games[0], game_id: '900000001', date_utc: '2026-10-23T01:00:00Z',
+}] })!
 
 beforeEach(() => {
   jest.useFakeTimers().setSystemTime(new Date('2026-09-18T10:00:00Z'))
@@ -21,7 +26,7 @@ test('following persists by public franchise abbreviation and filters the slate'
   expect(screen.getByRole('article', { name: 'Selected matchup' })).toBeInTheDocument()
 })
 test('shared matchup resolves to its date and does not modify published probabilities', () => {
-  const game = initial.games[25]
+  const game = initial.games.at(-1)!
   window.history.replaceState(null, '', `/lab?game=${game.game_id}`)
   render(<Courtside initial={initial} />)
   const article = screen.getByRole('article', { name: 'Selected matchup' })

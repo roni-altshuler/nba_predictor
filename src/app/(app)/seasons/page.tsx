@@ -23,19 +23,16 @@ export default function SeasonsPage() {
   return (
     <div>
       <header className="mb-6">
-        <p className="eyebrow">Archive</p>
-        <h1 className="mt-1 text-2xl">Every season since 2004</h1>
+        <p className="eyebrow">NBA · {index.seasons.length} seasons</p>
+        <h1 className="display text-5xl">Season archive</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          {index.seasons.length} seasons — final standings, full results, the
-          playoff bracket, and what the model <em>would</em> have said about
-          every game.
+          Explore past standings, game results and playoff brackets. Select a team in the standings for its game log.
         </p>
+        <Link className="action mt-4" href="/results">Explore results by competition →</Link>
       </header>
 
-      <p className="mb-6 max-w-2xl text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-        <strong className="text-[var(--accent-warn)]">Backtest.</strong> Every
-        forecast here is a reconstruction, and the first {index.warmup_seasons}{' '}
-        seasons carry none at all — they are the model&rsquo;s warm-up.{' '}
+      <p className="subtle mb-6">
+        Model scores in this table are historical backtests. The first {index.warmup_seasons} seasons are used for training.{' '}
         <Link
           href="/about#backtest"
           className="text-[var(--accent-info)] hover:underline"
@@ -70,7 +67,7 @@ export default function SeasonsPage() {
                 <td>
                   {season.champion ? (
                     <Link
-                      href={`/teams/${season.champion}`}
+                      href={`/seasons/${season.season}/games?team=${season.champion}&competition=playoffs`}
                       className="text-[var(--text-primary)] hover:underline"
                     >
                       {season.champion}
@@ -84,7 +81,7 @@ export default function SeasonsPage() {
                     ? `${season.best_record.team} ${season.best_record.wins}–${season.best_record.losses}`
                     : '—'}
                 </td>
-                <td className="numeric text-right">{season.games.toLocaleString()}</td>
+                <td className="numeric text-right"><Link className="underline" href={`/seasons/${season.season}/games`}>{season.games.toLocaleString()}</Link></td>
                 <td className="numeric text-right">
                   {season.model_brier != null ? num(season.model_brier, 4) : '—'}
                 </td>

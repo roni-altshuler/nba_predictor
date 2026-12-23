@@ -77,12 +77,11 @@ export default function PreviewPage() {
   return (
     <div>
       <header className="mb-6">
-        <p className="eyebrow">Preseason</p>
-        <h1 className="mt-1 text-2xl">{label}, before it starts</h1>
+        <p className="eyebrow">{projections.games_played ? 'Current forecast' : 'Preseason'}</p>
+        <h1 className="mt-1 text-2xl">{label} season outlook</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          {projections.simulations.toLocaleString()} simulated seasons from
-          ratings regressed at the offseason boundary.{' '}
-          {forecasts?.season_start ? (
+          {projections.simulations.toLocaleString()} simulations using the published schedule and team ratings.{' '}
+          {projections.games_played ? `${projections.games_played} regular-season games completed.` : forecasts?.season_start ? (
             <>
               First tip-off{' '}
               <span className="font-numeric text-[var(--text-primary)]">
@@ -148,8 +147,7 @@ export default function PreviewPage() {
           <h2 className="mb-1 text-sm">Biggest projected swings</h2>
           <p className="mb-3 max-w-2xl text-xs leading-relaxed text-[var(--text-tertiary)]">
             Against what each team actually won in {previous - 1}-
-            {String(previous).slice(2)} — all regression to the mean and
-            schedule, never an opinion about a signing.
+            {String(previous).slice(2)}. The model uses ratings, recorded results and the remaining schedule.
           </p>
           <div className="card overflow-x-auto">
             <table>
@@ -245,8 +243,7 @@ function LastYear({
         What it thought this time last year
       </h2>
       <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[var(--text-tertiary)]">
-        The same projection, one season earlier, on the morning of the opener
-        with no games played. Conference-title probability.
+        Conference-title probabilities from the first available preseason projection.
       </p>
 
       <div className="card mt-4 overflow-x-auto">
@@ -294,23 +291,12 @@ function LastYear({
             {race.teams[champion]?.name ?? champion} went on to win it, from{' '}
             {pct(championProbability, 1)}
           </strong>{' '}
-          — outside the top three on their own side of the bracket. Less a
-          defect than a fact about the sport: eight teams a conference reach
-          the postseason and the favourite is rarely above a third.
+          to win the conference.
         </p>
       ) : null}
 
       <p className="mt-3 max-w-2xl text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-        <strong className="text-[var(--accent-warn)]">Backtest.</strong>{' '}
-        Reconstructed from ratings that never saw the future — nobody read
-        these numbers on that morning.{' '}
-        <Link
-          href="/about#backtest"
-          className="text-[var(--accent-info)] hover:underline"
-        >
-          Why a backtest is never a live record
-        </Link>{' '}
-        &middot;{' '}
+        {race.basis === 'live' ? 'Published before opening night.' : <Link href="/about#backtest">Historical backtest</Link>} ·{' '}
         <Link
           href={`/seasons/${season}`}
           className="text-[var(--accent-info)] hover:underline"

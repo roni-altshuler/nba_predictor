@@ -1,6 +1,16 @@
 # Hardwood
 
-NBA game and season forecasts, with historical market comparisons.
+NBA game and season forecasts, historical results and interactive playoff projections.
+
+## Explore Hardwood
+
+- `/` and `/games` show scheduled NBA matchups, published forecasts and available scores. The game page connects the prediction to team trends, a matchup in Forecast Lab and each team's playoff outlook.
+- `/results` opens the latest results. For example, `/seasons/2024/games?competition=cup&team=LAL` opens the Lakers’ 2023–24 tournament run. Season IDs are end years. Filters include regular season, Cup, play-in, playoffs, Finals, preseason and All-Star games. Cup rounds also count toward the regular season except for the championship. Finals are also included in the playoffs.
+- Game reviews compare final margins and totals with forecasts. “Published” uses the last eligible call saved in Git within 72 hours before the actual start. Both generation and commit times must precede tip-off. The accuracy record uses the original eligible pick. A “Backtest” is a historical reconstruction. Exhibitions only show results. Team and quarter data come from the stored archive. Player lines depend on ESPN availability.
+- `/playoffs?team=POR` opens a franchise’s playoff history, upcoming games and win-total simulator. Eight teams per conference are ranked by frequency of reaching the bracket after the play-in. These ranks differ from projected regular-season seeds. The slider groups simulation outcomes by final wins, hiding totals with fewer than 50 samples. These conditional frequencies describe the runs that finished on that total. They do not estimate the causal impact of changing a game.
+- The daily job retains season-specific record, playoff and pregame files. Run `python3 -m backend.scripts.season_journey --backfill` from a full Git checkout to recover the current season's published history. Daily runs use the previous committed slate and the refreshed projections. No model is refit during recovery.
+- With a production build running on port 3249, run `node scripts/season_journey_audit.mjs` to check desktop and mobile navigation, results, quarter selection, sliders and accessibility. Set `QA_BASE` for another host or `QA_OUT` to save screenshots.
+
 
 [Daily slate and matchup browsing](docs/SLATE_BROWSING_2026-10.md) adds shareable
 dates and franchise filters, a focused game preview and explicit forecast timing.
@@ -29,23 +39,12 @@ failed pages offer a retry that refreshes the server response. Completed playoff
 series get their own pages, reachable from any card
 on the bracket.
 
-Plus **All-Star weekend**: 31 games over 23 seasons, through every format the
-league has tried. Nothing there is forecast, and the page says why.
-
-Plus **`/upsets`**: twenty-three seasons ranked four ways — the lowest
-probability given to a team that won, the widest disagreements with the
-closing line, the largest comebacks, and the largest margin misses.
-
-Plus a **23-season archive**: final standings, every game with quarters, the
-team and player box scores, the playoff bracket, the title race replayed at
-ten-day checkpoints, and what the model would have said — labelled a backtest
-everywhere it appears, because a reconstructed forecast is not a published
-one.
+The archive starts in 2003–04. Each season includes standings, results and available playoff series. Conference title replays are marked separately from published odds. The first three seasons supply training data. The upset boards compare historical model calls, closing lines and comebacks.
 
 Also: per-team pages with rating history against the league band, and a
 head-to-head surface over all 870 ordered matchups.
 
-**Team schedule exploration** brings published regular-season games ahead of
+**Team schedule exploration** brings published competitive games ahead of
 historical player links and charts. Filter by Eastern-time month and home,
 away or neutral court; reveal more games or open a row's venue, published win
 probability and explicitly projected score/total. Matchup and day-slate links
@@ -170,8 +169,7 @@ See [snapshot rules and regression checks](docs/FORECAST_PROVENANCE_2026-10.md).
 
 The home page leads with compact published games and confirmed score overlays,
 direct team/matchup links, and a concise model outlook in each row's native
-disclosure. It names regular-season coverage and the preseason publication;
-zero settled regular-season forecasts before opening night are expected.
+disclosure. The record starts when the first published picks settle.
 Forecast timing, season projections and model evidence are available on demand.
 All games on the next published slate are shown. See the
 [homepage scope, pixels and browser checks](docs/HOME_SLATE_2026-10.md).
@@ -199,14 +197,16 @@ node scripts/courtside_audit.mjs  # running local site, QA_BASE defaults to port
 ```bash
 # Python side
 pip install -r requirements.txt
-python3 -m backend.scripts.build_warehouse --seasons 2004-2027
-python3 -m backend.scripts.backfill_odds --seasons 2004-2026
+python3 -m backend.scripts.build_warehouse --all
+season=$(python3 -c "from backend.services.espn.client import current_season; print(current_season())")
+python3 -m backend.scripts.backfill_odds --seasons "2004-$season"
 python3 -m backend.scripts.validate_warehouse_integrity
 python3 -m backend.scripts.benchmark_market
 python3 -m backend.scripts.forecast_season --sims 20000
 
 python3 -m backend.scripts.build_history
 python3 -m backend.scripts.title_race --track
+python3 -m backend.scripts.season_journey
 python3 -m backend.scripts.score_live
 python3 -m backend.scripts.track_injuries
 

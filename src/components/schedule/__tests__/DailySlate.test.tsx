@@ -69,3 +69,13 @@ test('same-path Next navigation restores the query without a popstate or changed
   expect(screen.getByLabelText('Game date')).toHaveValue('2026-10-21')
   expect(screen.getByLabelText('Filter by franchise')).toHaveValue('BOS')
 })
+
+test('competition navigation finds an upcoming playoff game and keeps the filter shareable', () => {
+  const finals = { ...games[0], game_id: 'future-final', season_type: 3, phase: 'NBA Finals - Game 1',
+    date_utc: '2027-06-03T00:00:00Z' }
+  render(<DailySlate games={[...games, finals]} initialDay="2026-10-20"/>)
+  fireEvent.click(screen.getByRole('button', {name:'NBA Finals'}))
+  expect(screen.getByLabelText('Game date')).toHaveValue('2027-06-02')
+  expect(window.location.search).toContain('competition=finals')
+  expect(screen.getByRole('link', {name: new RegExp(finals.away.name)})).toHaveAttribute('href', '/games/future-final')
+})

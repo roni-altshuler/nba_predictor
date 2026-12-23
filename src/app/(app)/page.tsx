@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { Activity, CalendarDays, ChevronRight, Trophy } from 'lucide-react'
+import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { PublishedRecord } from '@/components/accuracy/PublishedRecord'
 
 import { BarLadder, type BarLadderRow } from '@/components/charts/BarLadder'
@@ -33,6 +35,7 @@ export default function HomePage() {
   const days = forecasts ? groupByDay(forecasts.games) : []
   const nextDay = days[0]
   const liveRecord = getLiveRecord()
+  const report = buildTrackRecord(liveRecord, getForecastHistory(), forecasts?.season)
   const preseason = !!forecasts?.season_start && Date.parse(forecasts.generated_at) < Date.parse(forecasts.season_start)
 
   // Projections carry a team_id but no mark; the ratings artifact carries
@@ -97,24 +100,44 @@ export default function HomePage() {
 
   return (
     <div>
-      <header className="mb-5">
-        <p className="eyebrow">{forecasts ? `${forecasts.season - 1}–${String(forecasts.season).slice(2)} regular season` : 'Hardwood'}</p>
-        <h1 className="mt-1 text-2xl">NBA games &amp; scores</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">Explore the matchups, find your team, and get closer to the game.</p>
-        <nav aria-label="Explore Hardwood" className="mt-4 grid grid-cols-3 gap-2 sm:flex">
-          {[['#home-games', 'Games'], [explorer.length ? '#home-teams' : '/season', 'Teams'], ['#home-players', 'Players']].map(([href, label]) => <Link key={href} href={href} prefetch={false} className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-color)] bg-[var(--card-bg)] px-5 font-numeric text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--border-hover)]">{label}</Link>)}
-        </nav>
+      <header className="home-banner">
+        <svg viewBox="0 0 460 260" className="court" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="2.5">
+            <rect x="5" y="5" width="450" height="250" rx="2"/>
+            <path d="M230 5V255 M5 22H58A119 119 0 0 1 58 238H5 M455 22H402A119 119 0 0 0 402 238H455"/>
+            <circle cx="230" cy="130" r="30"/><circle cx="230" cy="130" r="9"/>
+            {[0,1].map(i => <g key={i} transform={i ? 'translate(460 260) rotate(180)' : undefined}>
+              <path d="M5 90H97V170H5 M25 115V145 M31 108A22 22 0 0 1 31 152"/>
+              <circle cx="97" cy="130" r="30"/><circle cx="32" cy="130" r="6"/>
+            </g>)}
+          </g>
+        </svg>
+        <div className="relative">
+          <p className="eyebrow">{forecasts ? `NBA · ${forecasts.season - 1}–${String(forecasts.season).slice(2)}` : 'Hardwood'}</p>
+          <h1>Game center</h1>
+          <nav aria-label="Explore Hardwood" className="mt-3 flex gap-4">
+            {[[nextDay ? '#home-games' : '/games', 'Games'], [explorer.length ? '#home-teams' : '/season', 'Teams'], ['#home-players', 'Players']].map(([href, label]) => <Link key={href} href={href} prefetch={false} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium hover:underline">{label}<ChevronRight size={14}/></Link>)}
+          </nav>
+        </div>
+        <Link href="/accuracy#published-record" className="record-link">
+          <span className="eyebrow flex items-center gap-2"><Activity size={16}/> Model record</span>
+          {report.accuracy !== null ? <><b className="display text-4xl">{report.accuracy.toFixed(1)}% correct</b>
+            <span className="subtle">{report.correct} of {report.settled.length} first picks · View record ↗</span></> : <b>Explore model performance →</b>}
+        </Link>
       </header>
-
-      <PublishedRecord report={buildTrackRecord(liveRecord, getForecastHistory(), forecasts?.season)} compact />
+      <nav aria-label="Game center views" className="game-tabs">
+        <Link href="/games"><CalendarDays size={17}/>Forecasts</Link>
+        <Link href="/results">Results</Link>
+        <Link href="/playoffs"><Trophy size={16}/>Playoffs</Link>
+      </nav>
 
       {nextDay ? <section id="home-games" aria-labelledby="home-games-title" className="mb-6 scroll-mt-20">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="home-games-title" className="text-sm">Next games · {dayLabel(nextDay[0])}</h2>
+          <h2 id="home-games-title" className="text-2xl">{dayLabel(nextDay[0])}</h2>
           <Link href={`/games?date=${nextDay[0]}`} className={`${sectionLink} inline-flex min-h-[44px] items-center underline underline-offset-4`}>Daily slate →</Link>
         </div>
-        <nav aria-label="Published game dates" className="mb-3 flex flex-wrap gap-2">
-          {days.slice(0, 4).map(([day]) => {
+        <nav aria-label="Published game dates" className="date-rail mb-4">
+          {days.slice(0, 7).map(([day]) => {
             const date = new Date(`${day}T12:00:00Z`)
             const weekday = date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })
             const number = Number(day.slice(-2))
@@ -126,15 +149,37 @@ export default function HomePage() {
         <details className="mt-2 border-t border-[var(--border-color)] text-xs text-[var(--text-secondary)]">
           <summary className="min-h-[44px] cursor-pointer py-3 font-numeric">Forecast timing &amp; coverage</summary>
         {forecasts ? <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-          {forecasts.season - 1}–{String(forecasts.season).slice(2)} regular season{preseason ? ' · preseason publication' : ''}.
+          {forecasts.season - 1}–{String(forecasts.season).slice(2)} NBA season{preseason ? ' · preseason publication' : ''}.
           {' '}Preseason exhibition forecasts are unavailable here.
           {liveRecord?.season === forecasts.season && liveRecord.n === 0 ? ' No settled regular-season forecasts yet.' : ''}
         </p> : null}
           <p className="pb-2 leading-relaxed">Published {stamp(forecasts!.generated_at)} · results used through {stamp(forecasts!.trained_through ?? undefined)}.
-            {' '}Published regular-season coverage only; confirmed live/final scores use the existing score feed. An unavailable score is never a zero. <Link href="/accuracy" className="text-[var(--accent-info)] underline underline-offset-4">Model record</Link>.</p>
+            {' '}Confirmed live and final scores come from the score feed. <Link href="/accuracy" className="text-[var(--accent-info)] underline underline-offset-4">Model record</Link>.</p>
         </details>
       </section> : <EmptyState />}
 
+      {projections && projections.games_played + projections.games_remaining > 0 && <section className="mb-6">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <h2 className="text-2xl">Playoff bubble</h2>
+          <Link href="/playoffs" className={sectionLink}>All teams →</Link>
+        </div>
+        <div className="grid gap-3 lg:grid-cols-2">
+          {['Eastern Conference','Western Conference'].map(conf => <div key={conf} className="card p-4">
+            <div className="eyebrow mb-2 flex justify-between"><span>{conf}</span><span>Make playoffs</span></div>
+            {projections.teams.filter(t => t.conference === conf).sort((a,b) => b.p_playoffs-a.p_playoffs || b.wins-a.wins).slice(6,10).map((t,i) => {
+              const mark = brand.get(t.team_id)
+              if (!mark) return null
+              return <Link key={t.team_id} className={`flex min-h-12 items-center gap-3 text-sm hover:underline ${i === 2 ? 'border-t border-dashed border-[var(--accent-warn)]' : ''}`} href={`/playoffs?team=${mark.abbreviation}`}>
+                <span className="subtle w-4">{i+7}</span><TeamLogo size={25} logo={mark.logo} abbreviation={mark.abbreviation}/>
+                <span className="min-w-0 flex-1 truncate">{t.name}</span>
+                <span className="meter hidden w-1/5 sm:block"><span style={{width: `${100*t.p_playoffs}%`}}/></span>
+                <b className="w-14 text-right tabular-nums">{pct(t.p_playoffs)}</b>
+              </Link>
+            })}
+          </div>)}
+        </div>
+        <p className="subtle mt-2">Teams nearest the projected eight in each conference, ranked by playoff probability.</p>
+      </section>}
       <RecentGames context={getGameContext()} teams={rated} />
 
       {explorer.length ? (
@@ -149,6 +194,7 @@ export default function HomePage() {
         </section>
       ) : null}
 
+      <PublishedRecord report={report} compact />
       <details id="home-season-outlook" className="border-t border-[var(--border-color)]">
         <summary className="min-h-[44px] cursor-pointer py-3 font-numeric text-sm text-[var(--text-secondary)]">Season outlook &amp; model evidence</summary>
         <div className="pt-3">

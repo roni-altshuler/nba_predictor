@@ -37,11 +37,12 @@ export default function GamesPage() {
     <div>
       <header className="mb-6">
         <p className="eyebrow">Season {forecasts.season - 1}–{String(forecasts.season).slice(-2)}</p>
-        <h1 className="mt-1 text-2xl sm:text-3xl">Games, one night at a time.</h1>
-        <p className="mt-3 text-sm text-[var(--text-secondary)]">Choose a slate. Open a matchup. Compare the published forecast with its evidence.</p>
+        <h1 className="display text-5xl">Game forecasts</h1>
+        <p className="mt-3 text-sm text-[var(--text-secondary)]">Open a matchup for predicted scores, team form and win probabilities.</p>
         <p className="mt-3 font-numeric text-xs text-[var(--text-tertiary)]">Forecast published {stamp(forecasts.generated_at)} · {forecasts.n_games.toLocaleString()} scheduled games</p>
       </header>
 
+      <div className="mb-4 flex flex-wrap gap-2"><Link href="/results" className="action">Final scores &amp; reviews →</Link><Link className="action" href="/playoffs">Playoff race</Link></div>
       <DailySlate games={forecasts.games} initialDay={easternDay(forecasts.games[0].date_utc)} />
 
       <SeasonCalendar weeks={weeks} />

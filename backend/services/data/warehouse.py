@@ -76,6 +76,15 @@ SEASON_TYPE_POSTSEASON = 3
 SEASON_TYPE_ALLSTAR = 4
 SEASON_TYPE_PLAY_IN = 5
 
+
+def counts_for_standings(season_type: int, phase: Optional[str]) -> bool:
+    """ESPN files the extra Cup final under regular play, including its original name."""
+    label = (phase or "").lower().replace(" - ", " ")
+    return season_type == SEASON_TYPE_REGULAR and not any(
+        name in label for name in ("cup championship", "in-season tournament championship")
+    )
+
+
 SEASON_TYPE_NAMES = {
     SEASON_TYPE_PRESEASON: "preseason",
     SEASON_TYPE_REGULAR: "regular-season",

@@ -81,8 +81,9 @@ jobs:
       - name: Rebuild the warehouse in full
         if: env.NEEDS_FULL_BUILD == 'true' || github.event.inputs.full_rebuild == 'true'
         run: |
-          python -m backend.scripts.build_warehouse --seasons 2004-2027
-          python -m backend.scripts.backfill_odds --seasons 2004-2027 --missing-only
+          season=$(python -c "from backend.services.espn.client import current_season; print(current_season())")
+          python -m backend.scripts.build_warehouse --seasons "2004-$season"
+          python -m backend.scripts.backfill_odds --seasons "2004-$season" --missing-only
 
       - name: Refresh the current season
         # Failed ingestion must retain the previously published forecasts,
@@ -125,7 +126,9 @@ jobs:
         # backfilled — a point missed is a point that never existed. It is
         # idempotent per Eastern day, so a re-run replaces today rather than
         # doubling it, and it must run AFTER the forecast it reads.
-        run: python -m backend.scripts.title_race --track
+        run: |
+          python -m backend.scripts.title_race --track
+          python -m backend.scripts.season_journey
 
       - name: Record today's injury report
         # ESPN keeps NO injury history, so this is the only record of it that

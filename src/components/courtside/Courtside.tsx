@@ -7,6 +7,7 @@ import { ProbabilityBar } from '@/components/forecast/ProbabilityBar'
 import { useFollowing } from '@/hooks/useFollowing'
 import type { GameForecasts, GameSide, TeamProjection } from '@/lib/artifacts'
 import { easternDay, validateForecasts, predictionRange } from '@/lib/courtside'
+import { competition, includesGame } from '@/lib/competitions'
 import { pct } from '@/lib/format'
 
 const chip = 'min-h-11 rounded-sm border px-3 py-2 text-xs font-numeric transition-colors'
@@ -179,7 +180,7 @@ export function Courtside({ initial, projections = [], directory = [], compact =
                   <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">Central {coverage}% of the model’s assumed normal distribution. Negative margin means {game.away.abbreviation} wins. These ranges describe game variability; their real-world coverage has not been validated.</p>
                 </div> : null}
                 <p className="mt-3 text-xs text-[var(--text-tertiary)]">Expected scores are averages, not an exact-score pick. {game.venue || 'Venue not published'}.</p>
-                {compact ? null : <div className="mt-5 border-t border-[var(--border-color)] pt-4">
+                {compact || !includesGame('regular', competition(game.season_type, game.phase), game.phase ?? '') ? null : <div className="mt-5 border-t border-[var(--border-color)] pt-4">
                   <h3 className="text-xs">What if they win?</h3>
                   <p className="mt-2 text-xs text-[var(--text-secondary)]">One game added to today’s record. Season odds stay at their published values.</p>
                   <div className="mt-3 flex flex-wrap gap-2">{(['away', 'home'] as const).map(side => <button key={side} aria-pressed={scenario === side} className={`${chip} ${scenario === side ? active : quiet}`} onClick={() => setScenario(side)}>{game[side].abbreviation} wins</button>)}</div>
@@ -201,7 +202,7 @@ export function Courtside({ initial, projections = [], directory = [], compact =
                 <span className="flex items-center gap-2"><TeamLogo {...g.away} size={24} /><span className="font-numeric text-sm">{g.away.abbreviation} <span className="text-[var(--text-tertiary)]">at</span> {g.home.abbreviation}</span><TeamLogo {...g.home} size={24} /></span>
                 <span className="mt-2 flex justify-between gap-2 font-numeric text-xs"><span>{pct(g.p_away)} / {pct(g.p_home)}</span><span className="text-[var(--text-tertiary)]">{new Date(g.date_utc).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })} ET</span></span>
               </button>)}</div>
-              <div className="mt-4 border-t border-[var(--border-color)] pt-4"><p className="eyebrow">Beyond tonight</p><div className="mt-3 flex flex-wrap gap-3 text-sm text-[var(--accent-info)]"><Link href="/season">Season outlook <LinkArrow /></Link><Link href="/bracket">Playoff paths <LinkArrow /></Link><Link href="/predict">Any matchup <LinkArrow /></Link></div></div>
+              <div className="mt-4 border-t border-[var(--border-color)] pt-4"><p className="eyebrow">Beyond tonight</p><div className="mt-3 flex flex-wrap gap-3 text-sm text-[var(--accent-info)]"><Link href="/season">Season outlook <LinkArrow /></Link><Link href="/playoffs">Playoff paths <LinkArrow /></Link><Link href="/predict">Any matchup <LinkArrow /></Link></div></div>
               <div className="mt-5 text-xs leading-relaxed text-[var(--text-secondary)]"><p>Ratings, recent form and schedule features inform this forecast. Confirmed lineups and injuries are not included.</p><Link href="/accuracy" className="mt-2 inline-block text-[var(--accent-info)]">See how the model measures up <LinkArrow /></Link></div>
             </div>
           </div>}

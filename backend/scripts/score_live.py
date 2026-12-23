@@ -680,6 +680,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                           args.devig, Path(args.log))
 
     _publish(Path(args.out_dir) / "live_record.json", report)
+    if Path(args.out_dir) == OUT_DIR:
+        _publish(OUT_DIR.parent / "history" / f"record_{season}.json", report)
     _print(report)
     return 0
 

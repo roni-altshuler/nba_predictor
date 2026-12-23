@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { LiveBadge } from '@/components/live/LiveBadge'
 import { StatTile } from '@/components/primitives/StatTile'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
+import { competitions, competition } from '@/lib/competitions'
 import type { GameForecast } from '@/lib/artifacts'
 import { periodLabel, type LiveScore } from '@/lib/espnLive'
 import { gameTime, moneyline, num, pct, signed, spread } from '@/lib/format'
@@ -79,7 +80,7 @@ export function GameCard({
         ) : finished ? (
           <span className="eyebrow text-[var(--text-secondary)]">Final</span>
         ) : (
-          <span className="eyebrow">{gameTime(game.date_utc)}</span>
+          <span className="eyebrow">{gameTime(game.date_utc)} · {competitions[competition(game.season_type, game.phase)]}</span>
         )}
         {value?.flagged ? (
           <span className="font-numeric text-[10px] uppercase tracking-[0.14em] text-[var(--accent-primary)]">

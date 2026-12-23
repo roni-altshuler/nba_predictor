@@ -28,8 +28,8 @@ async function checkedDiagnostics(collector) {
 }
 
 const content = {
-  '/': { heading: 'NBA games & scores' },
-  '/games': { heading: 'Games, one night at a time.' },
+  '/': { heading: 'Game center' },
+  '/games': { heading: 'Game forecasts' },
   '/games/401909088': { heading: 'Boston Celtics at Detroit Pistons' },
   '/games/401859967': { heading: 'Scoring by period' },
   '/teams/NY': { heading: 'New York Knicks' },

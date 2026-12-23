@@ -53,7 +53,10 @@ from typing import Dict, List, Optional, Sequence
 import numpy as np
 
 from backend.services.data.warehouse import (
+    counts_for_standings,
     SEASON_TYPE_PLAY_IN,
+    SEASON_TYPE_PRESEASON,
+    SEASON_TYPE_ALLSTAR,
     SEASON_TYPE_POSTSEASON,
     SEASON_TYPE_REGULAR,
     get_warehouse,
@@ -232,11 +235,7 @@ def build_season_file(
 
         # The NBA Cup final is a regular-season-typed game that does NOT
         # count in the standings. Counting it puts one franchise on 83.
-        counts_in_standings = (
-            season_type == SEASON_TYPE_REGULAR
-            and "cup championship" not in phase.lower()
-        )
-        if counts_in_standings:
+        if counts_for_standings(season_type, phase):
             for tid, scored, allowed, won, venue in (
                 (home, home_score, away_score, home_won, "home"),
                 (away, away_score, home_score, not home_won, "away"),
@@ -497,10 +496,7 @@ def build_context(rows: Sequence, franchises: Dict[int, Dict]) -> Dict:
         # and the league does not count it, so including it puts one
         # franchise on 83 games. It did, on the first run — New York read
         # 54-29 here against 53-29 on the standings page.
-        if (
-            int(row["season_type"]) == SEASON_TYPE_REGULAR
-            and "cup championship" not in str(row["phase"] or "").lower()
-        ):
+        if counts_for_standings(int(row["season_type"]), row["phase"]):
             for side, won in ((home, home_score > away_score), (away, away_score > home_score)):
                 bucket = records.setdefault(side, {"season": 0, "wins": 0, "losses": 0})
                 if int(row["season"]) != bucket["season"]:
@@ -516,6 +512,40 @@ def build_context(rows: Sequence, franchises: Dict[int, Dict]) -> Dict:
         "form": {k: v[-FORM_DEPTH:] for k, v in form.items()},
         "records": records,
     }
+
+
+def build_preseason(warehouse) -> Dict:
+    """Exhibitions include non-NBA opponents and stay outside ratings and standings."""
+    teams = {r["team_id"]: dict(r) for r in warehouse.conn.execute("SELECT * FROM teams")}
+    return {
+        row["game_id"]: {
+            **_exhibition(row, teams, "Preseason"),
+            "box_home": _box(row, "home"),
+            "box_away": _box(row, "away"),
+            "ot": int(row["overtimes"] or 0),
+        }
+        for row in warehouse.iter_games(season_types=(SEASON_TYPE_PRESEASON,))
+    }
+
+
+def _exhibition(row, teams, label: str) -> Dict:
+    event = {
+        "id": row["game_id"],
+        "date": row["date_utc"],
+        "season": int(row["season"]),
+        "phase": row["phase"] or "",
+        "label": label,
+        "venue": row["venue"],
+        "home_score": int(row["home_score"]),
+        "away_score": int(row["away_score"]),
+    }
+    for side in ("home", "away"):
+        team_id = int(row[f"{side}_team_id"])
+        event[side] = _allstar_side(teams.get(team_id), team_id)
+    if _quarters(row, "home") and _quarters(row, "away"):
+        event["q_home"] = _quarters(row, "home")
+        event["q_away"] = _quarters(row, "away")
+    return event
 
 
 def build_allstar(warehouse) -> Dict:
@@ -542,27 +572,11 @@ def build_allstar(warehouse) -> Dict:
         for r in warehouse.conn.execute("SELECT * FROM teams")
     }
     by_season: Dict[int, List[Dict]] = defaultdict(list)
-    for row in warehouse.iter_games():
+    for row in warehouse.iter_games(season_types=(SEASON_TYPE_REGULAR, SEASON_TYPE_ALLSTAR)):
         phase = row["phase"] or ""
-        if not _ALLSTAR_RE.search(phase):
+        if row["season_type"] != SEASON_TYPE_ALLSTAR and not _ALLSTAR_RE.search(phase):
             continue
-        home, away = int(row["home_team_id"]), int(row["away_team_id"])
-        event = {
-            "id": row["game_id"],
-            "date": row["date_utc"],
-            "season": int(row["season"]),
-            "phase": phase,
-            "label": _allstar_label(phase),
-            "venue": row["venue"],
-            "home": _allstar_side(teams.get(home), home),
-            "away": _allstar_side(teams.get(away), away),
-            "home_score": int(row["home_score"]),
-            "away_score": int(row["away_score"]),
-        }
-        quarters_home, quarters_away = _quarters(row, "home"), _quarters(row, "away")
-        if quarters_home and quarters_away:
-            event["q_home"] = quarters_home
-            event["q_away"] = quarters_away
+        event = _exhibition(row, teams, _allstar_label(phase))
         by_season[int(row["season"])].append(event)
 
     seasons = [
@@ -916,6 +930,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # EVERY season is built. `--from-season` decides only which files get
     # rewritten — the index and the game→season map are always complete, or
     # the archive loses the seasons whose files were left alone.
+    # In October the new season may only have exhibition results. Give it
+    # its own archive link before any regular-season standings exist.
+    preseason = build_preseason(warehouse)
+    for event in preseason.values():
+        by_season.setdefault(event["season"], [])
     seasons = sorted(by_season)
     rewrite = (
         {s for s in seasons if s >= args.from_season}
@@ -994,6 +1013,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     # rebuilding it from the current season alone would silently empty it
     # every morning the daily job runs.
     _publish(out_dir / "game_context.json", build_context(rows, franchises))
+    _publish(out_dir / "preseason.json", preseason)
     _publish(out_dir / "allstar.json", build_allstar(warehouse))
     _publish(out_dir / "upsets.json", build_upsets(scored_games))
     _publish(out_dir / "comebacks.json", build_comebacks(scored_games))

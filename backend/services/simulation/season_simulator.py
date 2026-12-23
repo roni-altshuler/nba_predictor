@@ -83,6 +83,8 @@ class TeamProjection:
     current_losses: int
     games_left: int
     elo: float
+    # Final wins -> (number of simulated seasons, number making the bracket).
+    qualification_by_wins: Optional[Dict[int, Tuple[int, int]]] = None
 
     def as_dict(self) -> Dict:
         return {
@@ -107,6 +109,7 @@ class TeamProjection:
             "current_losses": self.current_losses,
             "games_left": self.games_left,
             "elo": round(self.elo, 1),
+            "qualification_by_wins": self.qualification_by_wins,
         }
 
 
@@ -221,7 +224,7 @@ class SeasonSimulator:
         sims = self.simulations
         win_counts = np.zeros((sims, n_teams))
         seed_counts = defaultdict(lambda: np.zeros(n_teams))
-        playoff_counts = np.zeros(n_teams)
+        qualified = np.zeros((sims, n_teams), dtype=bool)
         play_in_counts = np.zeros(n_teams)
         top_seed_counts = np.zeros(n_teams)
         # Reaching a round means WINNING the previous one, so these are the
@@ -269,14 +272,11 @@ class SeasonSimulator:
                     seed_counts[rank][team] += 1
                 if order:
                     top_seed_counts[order[0]] += 1
-                for team in order[:DIRECT_PLAYOFF_SEEDS]:
-                    playoff_counts[team] += 1
                 for team in order[DIRECT_PLAYOFF_SEEDS:PLAY_IN_SEEDS]:
                     play_in_counts[team] += 1
 
                 bracket_seeds = self._resolve_play_in(order, elo, rng)
-                for team in bracket_seeds[DIRECT_PLAYOFF_SEEDS:]:
-                    playoff_counts[team] += 1
+                qualified[s, bracket_seeds] = True
                 winner, survivors = self._simulate_bracket(bracket_seeds, elo, rng)
                 if len(survivors) > 0:
                     for team in survivors[0]:
@@ -308,6 +308,9 @@ class SeasonSimulator:
                 for rank in sorted(seed_counts)
                 if seed_counts[rank][i] > 0
             }
+            wins = win_counts[:, i].astype(int)
+            outcomes = np.bincount(wins)
+            made = np.bincount(wins[qualified[:, i]], minlength=len(outcomes))
             projections.append(
                 TeamProjection(
                     team_id=tid,
@@ -317,7 +320,10 @@ class SeasonSimulator:
                     losses=float(REGULAR_SEASON_GAMES - win_counts[:, i].mean()),
                     wins_p10=float(np.percentile(win_counts[:, i], 10)),
                     wins_p90=float(np.percentile(win_counts[:, i], 90)),
-                    p_playoffs=float(playoff_counts[i] / sims),
+                    p_playoffs=float(qualified[:, i].mean()),
+                    qualification_by_wins={
+                        w: (int(n), int(made[w])) for w, n in enumerate(outcomes) if n
+                    },
                     p_play_in=float(play_in_counts[i] / sims),
                     p_top_seed=float(top_seed_counts[i] / sims),
                     p_conf_semis=float(conf_semis_counts[i] / sims),

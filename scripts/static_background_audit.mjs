@@ -39,8 +39,8 @@ async function scan(page, journey, label, capture = false) {
 }
 async function visit(page, route) {
   await page.goto(base + route)
-  const headings = { '/': 'NBA games & scores', '/teams/BOS': 'Boston Celtics',
-    '/games': 'Games, one night at a time.', '/games/401909088': 'Boston Celtics at Detroit Pistons',
+  const headings = { '/': 'Game center', '/teams/BOS': 'Boston Celtics',
+    '/games': 'Game forecasts', '/games/401909088': 'Boston Celtics at Detroit Pistons',
     '/games/401859967': 'Scoring by period', '/players/espn/900000001': 'Player profile unavailable',
     '/bracket': 'The road to the title', '/predict': 'Any two teams', '/accuracy': 'How often did our picks win?',
     '/seasons/2026': '2025-26 season' }
@@ -85,7 +85,7 @@ async function auditMoreMenu(page, journey) {
     await page.keyboard.press(key); await dialog.waitFor()
     await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter')
     await page.waitForURL(base + '/games')
-    await page.getByRole('heading', { name: 'Games, one night at a time.', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Game forecasts', exact: true }).waitFor()
     assert.equal(await trigger.evaluate(e => e === document.activeElement), false, `${key}: navigation does not reclaim trigger focus`)
     const destination = page.getByLabel('Game date', { exact: true })
     await destination.click()

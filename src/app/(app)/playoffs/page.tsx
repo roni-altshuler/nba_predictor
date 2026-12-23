@@ -1,7 +1,11 @@
+import { PlayoffRace, type RaceTeam } from '@/components/playoffs/PlayoffRace'
+import { seasonLabel } from '@/lib/competitions'
+import { getPlayoffRace } from '@/lib/history'
 import Link from 'next/link'
 
 import { TeamLabel } from '@/components/primitives/TeamLogo'
 import {
+  getGameForecasts,
   getPowerRatings,
   getSeasonProjections,
   type TeamProjection,
@@ -10,7 +14,6 @@ import { pct, stamp } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 export const metadata = { title: 'Playoff picture' }
-export const dynamic = 'force-static'
 
 const CONFERENCES = ['Eastern Conference', 'Western Conference'] as const
 
@@ -51,6 +54,21 @@ export default function PlayoffsPage() {
 
   const meta = new Map((ratings?.teams ?? []).map((t) => [t.team_id, t]))
 
+  const schedule = getGameForecasts()
+  const games = schedule?.season === projections.season ? schedule.games : []
+  const race: RaceTeam[] = projections.teams.flatMap(t => {
+    const team = meta.get(t.team_id)
+    if (!team || ratings?.season !== projections.season || team.name !== t.name) return []
+    const next = games.filter(g => g.home.team_id === t.team_id || g.away.team_id === t.team_id).slice(0, 3).map(g => {
+      const home = g.home.team_id === t.team_id
+      return { id: g.game_id, date: g.date_utc, probability: home ? g.p_home : g.p_away,
+        label: home ? `vs ${g.away.abbreviation}` : `at ${g.home.abbreviation}` }
+    })
+    return [{ ...t, code: team.abbreviation, logo: team.logo, next }]
+  })
+  const checkpoints = getPlayoffRace(projections.season).filter(p => p.generated_at <= projections.generated_at)
+  const firstGame = checkpoints.findIndex(p => p.games_played > 0)
+  const started = projections.games_played > 0 || projections.games_remaining > 0
   // The columns come from the artifact, not from a hard-coded league shape.
   const seeds = [
     ...new Set(
@@ -64,18 +82,22 @@ export default function PlayoffsPage() {
 
   return (
     <div>
-      <header className="mb-6">
-        <p className="eyebrow">
-          Season {projections.season} ·{' '}
-          {projections.simulations.toLocaleString()} simulations
-        </p>
-        <h1 className="mt-1 text-2xl">Playoff picture</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-          The chance each team finishes at every conference seed — 1–6
-          qualify directly, 7–10 enter the play-in.
-        </p>
+      <header className="arena-head">
+        <div>
+          <p className="eyebrow">NBA · {seasonLabel(projections.season)} · {projections.simulations.toLocaleString()} simulations</p>
+          <h1>Road to the playoffs</h1>
+        </div>
+        <Link className="action" href="/season">Season projections →</Link>
       </header>
-
+      {!started ? <p>Playoff projections will appear when the schedule is available.</p> :
+      <>
+      <p className="subtle mb-5">Select a team to explore its chances of making the final 16. The model plays out the regular season, play-in and bracket using team ratings. Updated {stamp(projections.generated_at)}.</p>
+      {projections.games_remaining === 0 && <p className="card mb-4 p-4">The regular season has ended. Simulations replay the postseason from the final standings. <Link className="underline" href={`/seasons/${projections.season}`}>See actual series results →</Link></p>}
+      {race.length === projections.teams.length && <PlayoffRace teams={race} year={projections.season}
+        points={checkpoints.slice(Math.max(0, firstGame - 1))}/>}
+      <details className="mb-6">
+        <summary className="mb-4 cursor-pointer text-lg font-bold">Full seed probabilities by conference</summary>
+        <p className="subtle mb-4">Seeds 1–6 qualify directly. Seeds 7–10 enter the play-in.</p>
       {CONFERENCES.map((conference) => {
         const members = projections.teams
           .filter((t) => t.conference === conference)
@@ -145,6 +167,8 @@ export default function PlayoffsPage() {
         )
       })}
 
+      </details>
+      </>}
       <p className="mt-4 font-numeric text-[10px] text-[var(--text-tertiary)]">
         model {projections.model_version} · generated{' '}
         {stamp(projections.generated_at)}

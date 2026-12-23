@@ -36,6 +36,7 @@ export interface TeamProjection {
   p_conference_title: number
   p_championship: number
   seed_distribution: Record<string, number>
+  qualification_by_wins?: Record<string, [number, number]>
   current_wins: number
   current_losses: number
   games_left: number
@@ -101,6 +102,8 @@ export interface ValueSurface {
 }
 
 export interface GameForecast {
+  season_type?: number
+  phase?: string | null
   game_id: string
   date_utc: string
   venue: string | null

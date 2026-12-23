@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ArchivedOdds } from '@/components/playoffs/PlayoffRace'
 import { TitleRaceChart } from '@/components/charts/TitleRaceChart'
 import { PlayoffBracket } from '@/components/playoffs/PlayoffBracket'
 import { BackLink } from '@/components/primitives/BackLink'
@@ -11,6 +12,8 @@ import {
   SEASON_TYPE_LABEL,
   getSeason,
   getSeasonTitleRace,
+  getLiveTitleRace,
+  getPlayoffRace,
   getSeasonsIndex,
   teamMetaFromStandings,
   type StandingRow,
@@ -48,7 +51,9 @@ export default async function SeasonPage({
   const label = `${value - 1}-${String(value).slice(2)}`
   const teams = teamMetaFromStandings(file.standings)
   const resolvedSeries = file.series.filter((s) => s.team_a && s.team_b)
-  const race = getSeasonTitleRace(value)
+  const live = getLiveTitleRace()
+  const race = live?.season === value ? live : getSeasonTitleRace(value)
+  const points = getPlayoffRace(value)
 
   // A handful of the season's most lopsided results — the games a reader
   // remembers, and the ones the model got most wrong.
@@ -68,7 +73,7 @@ export default async function SeasonPage({
         <BackLink href="/seasons" label="All seasons" />
         <h1 className="mt-2 text-2xl">{label} season</h1>
         <p className="mt-3 text-sm text-[var(--text-secondary)]">
-          {file.games.length.toLocaleString()} games
+          {file.games.length.toLocaleString()} competitive games
           {file.champion ? (
             <>
               {' · '}
@@ -78,8 +83,13 @@ export default async function SeasonPage({
             </>
           ) : null}
         </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link className="action" href={`/seasons/${value}/games`}>Explore all results →</Link>
+          {file.games.some(g => g.type === 3) && <Link className="action" href={`/seasons/${value}/games?competition=playoffs`}>Playoff games</Link>}
+        </div>
       </header>
 
+      {points.length > 1 && <ArchivedOdds points={points} teams={file.standings.map(t => ({ code: t.abbreviation, name: t.name }))}/>}
       {file.accuracy ? <AccuracyStrip accuracy={file.accuracy} /> : null}
 
       {CONFERENCES.map((conference) => {
@@ -104,7 +114,7 @@ export default async function SeasonPage({
                 </thead>
                 <tbody>
                   {members.map((team) => (
-                    <Row key={team.team_id} team={team} />
+                    <Row key={team.team_id} team={team} season={value} />
                   ))}
                 </tbody>
               </table>
@@ -118,7 +128,7 @@ export default async function SeasonPage({
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-sm">How the title race moved</h2>
             <span className="font-numeric text-[10px] uppercase tracking-[0.12em] text-[var(--accent-warn)]">
-              Backtest
+              {race.basis === 'live' ? 'Published' : 'Backtest'}
             </span>
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
@@ -183,7 +193,7 @@ export default async function SeasonPage({
             href={`/seasons/${value}/games`}
             className="font-numeric text-[11px] uppercase tracking-[0.12em] text-[var(--accent-info)]"
           >
-            Browse all {file.games.length.toLocaleString()} games
+            Browse all {file.games.length.toLocaleString()} competitive games
           </Link>
         </div>
         <div className="card divide-y divide-[var(--border-color)]">
@@ -217,7 +227,7 @@ export default async function SeasonPage({
   )
 }
 
-function Row({ team }: { team: StandingRow }) {
+function Row({ team, season }: { team: StandingRow; season: number }) {
   const rank = team.conference_rank ?? 0
   const tone =
     rank <= 6
@@ -230,7 +240,7 @@ function Row({ team }: { team: StandingRow }) {
       <td className={`numeric ${tone}`}>{rank || '—'}</td>
       <td>
         <Link
-          href={`/teams/${team.abbreviation}`}
+          href={`/seasons/${season}/games?team=${team.abbreviation}&competition=regular`}
           className="text-[var(--text-primary)] hover:underline"
         >
           <TeamLabel

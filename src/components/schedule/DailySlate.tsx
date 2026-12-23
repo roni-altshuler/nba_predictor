@@ -1,11 +1,13 @@
 'use client'
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 
 import { GameCard } from '@/components/forecast/GameCard'
 import type { GameForecast } from '@/lib/artifacts'
 import { easternDay } from '@/lib/courtside'
+import { competition, competitions, includesGame } from '@/lib/competitions'
 import { dayLabel } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -32,8 +34,10 @@ function SlateUrlSync({ restore }: { restore: () => void }) {
 
 /** One published day's games, with a shareable date/team and real history entries. */
 export function DailySlate({ games, initialDay }: { games: GameForecast[]; initialDay: string }) {
-  const [selection, setSelection] = useState({ day: initialDay, team: '' })
+  const [selection, setSelection] = useState({ day: initialDay, team: '', stage: '' })
   const [ready, setReady] = useState(false)
+  const stages = useMemo(() => Object.entries(competitions).filter(([key]) =>
+    games.some(g => includesGame(key, competition(g.season_type, g.phase), g.phase ?? ''))), [games])
   const teams = useMemo(() => [...new Map(games.flatMap(game => [game.home, game.away])
     .map(side => [side.abbreviation, side])).values()].sort((a, b) => a.name.localeCompare(b.name)), [games])
 
@@ -41,10 +45,11 @@ export function DailySlate({ games, initialDay }: { games: GameForecast[]; initi
     const params = new URLSearchParams(window.location.search)
     const day = params.get('date')
     const team = params.get('team') ?? ''
-    setSelection({ day: validSlateDay(day) ? day : initialDay,
+    const stage = params.get('competition') ?? ''
+    setSelection({ stage: stages.some(([key]) => key === stage) ? stage : '', day: validSlateDay(day) ? day : initialDay,
       team: teams.some(side => side.abbreviation === team) ? team : '' })
     setReady(true)
-  }, [initialDay, teams])
+  }, [initialDay, teams, stages])
 
   useEffect(() => {
     restore()
@@ -52,23 +57,26 @@ export function DailySlate({ games, initialDay }: { games: GameForecast[]; initi
     return () => window.removeEventListener('popstate', restore)
   }, [restore])
 
-  const select = (day: string, team = selection.team) => {
+  const select = (day: string, team = selection.team, stage = selection.stage) => {
     const url = new URL(window.location.href)
     url.searchParams.set('date', day)
     if (team) url.searchParams.set('team', team)
     else url.searchParams.delete('team')
+    if (stage) url.searchParams.set('competition', stage)
+    else url.searchParams.delete('competition')
     window.history.pushState(null, '', url)
-    setSelection({ day, team })
+    setSelection({ day, team, stage })
   }
   const byDay = useMemo(() => {
     const groups = new Map<string, GameForecast[]>()
     for (const game of games) {
+      if (!includesGame(selection.stage, competition(game.season_type, game.phase), game.phase ?? '')) continue
       if (selection.team && ![game.home.abbreviation, game.away.abbreviation].includes(selection.team)) continue
       const day = easternDay(game.date_utc)
       groups.set(day, [...(groups.get(day) ?? []), game])
     }
     return groups
-  }, [games, selection.team])
+  }, [games, selection.team, selection.stage])
   const dates = [...byDay.keys()].sort()
   const previous = dates.filter(day => day < selection.day).at(-1)
   const next = dates.find(day => day > selection.day)
@@ -94,6 +102,13 @@ export function DailySlate({ games, initialDay }: { games: GameForecast[]; initi
             </select>
           </label>
         </div>
+        {(stages.length > 1 || stages[0]?.[0] !== 'regular') && games.length > 0 && <div className="mt-3 flex flex-wrap gap-2">
+          {[['','All competitions'], ...stages].map(([key, label]) => <button key={key} className="action" aria-pressed={selection.stage === key} onClick={() => {
+            const match = games.find(g => (!selection.team || [g.home.abbreviation, g.away.abbreviation].includes(selection.team))
+              && includesGame(key, competition(g.season_type, g.phase), g.phase ?? ''))
+            select(match ? easternDay(match.date_utc) : selection.day, selection.team, key)
+          }}>{label}</button>)}
+        </div>}
         <div className="mt-3 grid grid-cols-[1fr_auto_1fr] gap-2 sm:flex">
           <button type="button" aria-label="Previous published slate" className={control} disabled={!previous}
             onClick={() => previous && select(previous)}>← Previous</button>
@@ -129,6 +144,7 @@ export function DailySlate({ games, initialDay }: { games: GameForecast[]; initi
         <h3 className="text-sm">No published games in this view</h3>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">This snapshot has no {selection.team ? `${selection.team} ` : ''}fixtures for this date.</p>
         <div className="mt-4 flex flex-wrap gap-2">
+          {selection.day < initialDay && <Link className="action" href={`/seasons/${+selection.day.slice(0,4) + Number(+selection.day.slice(5,7) >= 7)}/games?date=${selection.day}&team=${selection.team}`}>Check results for this date →</Link>}
           {next && <button type="button" className={control} onClick={() => select(next)}>Go to next published slate →</button>}
           {selection.team && <button type="button" className={control} onClick={() => select(selection.day, '')}>Show all teams</button>}
         </div>

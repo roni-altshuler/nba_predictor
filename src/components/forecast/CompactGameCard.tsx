@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { LiveBadge } from '@/components/live/LiveBadge'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
+import { competitions, competition } from '@/lib/competitions'
 import type { GameForecast } from '@/lib/artifacts'
 import { periodLabel, type LiveScore } from '@/lib/espnLive'
 import { gameTime, num, pct } from '@/lib/format'
@@ -15,24 +16,28 @@ export function CompactGameCard({ game, live }: { game: GameForecast; live?: Liv
   const favourite = game.p_home > game.p_away ? game.home : game.away
   const probability = game.p_home > game.p_away ? game.p_home : game.p_away
 
-  return <article aria-label={`${game.away.name} at ${game.home.name}`} data-game-id={game.game_id} className="card min-w-0 p-4">
+  return <article aria-label={`${game.away.name} at ${game.home.name}`} data-game-id={game.game_id} className="card game-tile min-w-0 p-4">
     <div className="mb-2 flex min-h-5 flex-wrap items-center justify-between gap-2 font-numeric text-[11px] text-[var(--text-secondary)]">
       {inPlay ? <span className="inline-flex items-center gap-2"><LiveBadge />{phase}</span>
         : finished ? <span>Final</span> : <span>Tip-off · {gameTime(game.date_utc)}</span>}
       {!haveScore ? <span data-score="pending">{inPlay || finished ? 'Score unavailable' : 'vs'}</span> : null}
     </div>
+    {game.season_type && competition(game.season_type, game.phase) !== 'regular' && <p className="eyebrow mb-1">{competitions[competition(game.season_type, game.phase)]}</p>}
     <div data-score={haveScore ? finished ? 'final' : 'live' : undefined}>
       {([game.away, game.home] as const).map((team, index) => <div key={team.team_id} className="flex items-center justify-between gap-2">
         <Link href={`/teams/${team.abbreviation}`} prefetch={false} aria-label={`${team.name} team page`} className="inline-flex min-h-[44px] min-w-0 items-center gap-3 text-sm font-medium hover:underline">
-          <TeamLogo logo={team.logo} name={team.name} abbreviation={team.abbreviation} size={30} />
-          <span>{team.name}</span>
+          <TeamLogo logo={team.logo} name={team.name} abbreviation={team.abbreviation} size={34} />
+          <span className="font-semibold">{team.name}</span>
         </Link>
-        {haveScore ? <span className="font-numeric text-base">{index ? live!.homeScore : live!.awayScore}</span> : null}
+        {haveScore ? <span className="font-numeric text-base">{index ? live!.homeScore : live!.awayScore}</span> : <span className="display text-xl" style={{color: favourite === team && game.p_home !== game.p_away ? 'var(--accent-primary-soft)' : 'var(--text-secondary)'}}>{pct(index ? game.p_home : game.p_away)}</span>}
       </div>)}
     </div>
+    <div aria-hidden="true" className="meter mt-3 flex gap-1">
+      {[game.p_away,game.p_home].map((n,i) => <span key={i} style={{width: `${n*100}%`, background: n > .5 ? 'var(--accent-primary-soft)' : 'var(--accent-info)'}}/>)}
+    </div>
     <p className="mt-3 text-xs text-[var(--text-secondary)]" data-prediction-summary>Pre-game · {game.p_home === game.p_away ? `Even matchup · ${pct(probability)} each` : `${favourite.abbreviation} favored · ${pct(probability)} win chance`}</p>
-    <div className="mt-3 border-t border-[var(--border-color)] pt-3">
-      <Link href={`/games/${game.game_id}`} prefetch={false} className="flex min-h-[44px] w-full items-center justify-between rounded-sm bg-[var(--text-primary)] px-3 font-numeric text-xs text-[var(--background)] transition-opacity hover:opacity-90">Open game <span aria-hidden="true">→</span></Link>
+    <div className="mt-3 border-t border-[var(--border-color)] pt-2">
+      <Link href={`/games/${game.game_id}`} prefetch={false} className="float-right flex min-h-[44px] items-center gap-2 text-sm font-bold hover:underline">Open game <span aria-hidden="true">→</span></Link>
       <details data-model-outlook={game.game_id}>
         <summary className="min-h-[44px] w-fit cursor-pointer py-3 font-numeric text-xs text-[var(--accent-info)]">Model outlook</summary>
         <div className="pb-2 text-xs leading-relaxed text-[var(--text-secondary)]">

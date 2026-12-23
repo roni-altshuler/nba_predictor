@@ -54,6 +54,7 @@ import numpy as np
 
 from backend.services.data.ingestion import read_status
 from backend.services.data.warehouse import (
+    counts_for_standings,
     SEASON_TYPE_PLAY_IN,
     SEASON_TYPE_POSTSEASON,
     SEASON_TYPE_REGULAR,
@@ -175,8 +176,7 @@ def current_standings(
     ):
         if as_of is not None and str(row["date_utc"]) >= as_of:
             continue
-        phase = (row["phase"] or "").lower()
-        if "cup championship" in phase:
+        if not counts_for_standings(int(row["season_type"]), row["phase"]):
             continue
         home, away = int(row["home_team_id"]), int(row["away_team_id"])
         if home not in franchises or away not in franchises:
@@ -210,12 +210,13 @@ def remaining_schedule(
     source = (
         warehouse.iter_games(seasons=[season], season_types=(SEASON_TYPE_REGULAR,))
         if as_of is not None
-        else warehouse.iter_scheduled(
-            seasons=[season], season_types=(SEASON_TYPE_REGULAR,)
-        )
+        else warehouse.iter_scheduled(seasons=[season], season_types=TRAIN_TYPES)
     )
     for row in source:
-        if as_of is not None and str(row["date_utc"]) < as_of:
+        if as_of is not None and (
+            str(row["date_utc"]) < as_of
+            or not counts_for_standings(int(row["season_type"]), row["phase"])
+        ):
             continue
         home, away = int(row["home_team_id"]), int(row["away_team_id"])
         if home not in franchises or away not in franchises:
@@ -224,7 +225,8 @@ def remaining_schedule(
             {
                 "game_id": row["game_id"],
                 "season": season,
-                "season_type": SEASON_TYPE_REGULAR,
+                "season_type": int(row["season_type"]),
+                "phase": row["phase"],
                 "date_utc": row["date_utc"],
                 "home_team_id": home,
                 "away_team_id": away,
@@ -316,6 +318,8 @@ def forecast_games(
         record = {
             "game_id": game["game_id"],
             "date_utc": game["date_utc"],
+            "season_type": game.get("season_type", SEASON_TYPE_REGULAR),
+            "phase": game.get("phase"),
             "venue": game["venue"],
             "neutral_site": bool(game["neutral_site"]),
             "home": _side(franchises[home], home, home_elo),
@@ -467,7 +471,7 @@ def append_forecast_log(
 
     **The warehouse is not a safe home for this on its own.** It is gitignored
     derived data, restored each morning from a release asset, and the daily
-    job falls back to `build_warehouse --seasons 2004-2027` if that download
+    job falls back to `build_warehouse --all` if that download
     ever fails. Every other table survives that: results, prices and ratings
     can all be fetched from ESPN again. **A record of what was forecast before
     a game cannot be.** One transient network failure would otherwise destroy
@@ -574,7 +578,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     model, builder, train_X = train_through(warehouse, franchises)
     standings = current_standings(warehouse, season, franchises)
-    remaining = remaining_schedule(warehouse, season, franchises)
+    fixtures = remaining_schedule(warehouse, season, franchises)
+    # The simulator generates its own play-in and bracket. Forecast confirmed
+    # postseason matchups individually without adding them to the 82-game race.
+    remaining = [g for g in fixtures if counts_for_standings(g["season_type"], g["phase"])]
+    if not remaining and not standings:
+        logger.warning("No regular-season schedule for %s yet. Retaining the last publication.", season)
+        return 0
     logger.info(
         "season %s: %d games banked, %d remaining",
         season,
@@ -657,7 +667,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     projections["measured"] = _measured_block()
     projections["ingestion"] = read_status()
 
-    games = forecast_games(model, builder, remaining, franchises, train_X)
+    games = forecast_games(model, builder, fixtures, franchises, train_X)
     priced = sum(1 for g in games if g.get("value"))
     flagged = sum(1 for g in games if (g.get("value") or {}).get("flagged"))
     # The append-only half. Everything above is overwritten next run; this is

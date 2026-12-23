@@ -227,7 +227,7 @@ export function getLiveTitleRace(): TitleRace | null {
 export function getSeasonTitleRace(season: number | string): TitleRace | null {
   const value = Number(season)
   if (!Number.isInteger(value)) return null
-  return readJson<TitleRace>(`title_race_${value}.json`)
+  return readJson<TitleRace>(`title_race_published_${value}.json`) ?? readJson<TitleRace>(`title_race_${value}.json`)
 }
 
 /**
@@ -511,4 +511,47 @@ export const SEASON_TYPE_LABEL: Record<number, string> = {
   3: 'Playoffs',
   4: 'All-Star',
   5: 'Play-in',
+}
+
+export type Exhibition = AllStarEvent & {
+  ot?: number
+  box_home?: Record<string, number>
+  box_away?: Record<string, number>
+}
+
+export function getPreseason() {
+  return readJson<Record<string, Exhibition>>('preseason.json') ?? {}
+}
+
+export interface PlayoffPoint {
+  date: string
+  generated_at: string
+  games_played: number
+  probabilities: Record<string, number>
+}
+
+export interface Pregame {
+  home: string
+  away: string
+  tipoff: string
+  committed_at: string
+  generated_at: string
+  version: string | null
+  p_home: number
+  exp_margin: number
+  exp_total: number
+}
+
+export function getPlayoffRace(season: number): PlayoffPoint[] {
+  const file = readJson<{season: number; days: Record<string, PlayoffPoint>}>(`playoff_race_${season}.json`)
+  return file?.season === season ? Object.values(file.days).sort((a, b) => a.date.localeCompare(b.date)) : []
+}
+
+export function getPregameArchive(season: number) {
+  const file = readJson<{season: number; games: Record<string, Pregame>}>(`pregame_${season}.json`)
+  return file?.season === season ? file.games : null
+}
+
+export function getRecordArchive(season: number) {
+  return readJson<unknown>(`record_${season}.json`)
 }

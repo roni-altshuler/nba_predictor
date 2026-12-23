@@ -18,7 +18,7 @@ const report = { at: new Date().toISOString(), chromium: browser.version(), base
 const collectors = []
 async function home(page) {
   await page.waitForURL(url => url.pathname === '/')
-  await page.getByRole('heading', { name: 'NBA games & scores', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Game center', exact: true }).waitFor()
   await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('hardwood.navstack') || '[]').at(-1) === '/')
   assert.deepEqual(await page.locator('#home-games article').evaluateAll(es => es.map(e => e.dataset.gameId)), games.map(g => g.game_id))
 }
