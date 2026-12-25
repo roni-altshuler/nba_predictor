@@ -3,7 +3,7 @@
   "simulations": 20000,
   "games_played": 452,
   "games_remaining": 778,
-  "generated_at": "2026-12-24T17:33:44+00:00",
+  "generated_at": "2026-12-25T17:31:14+00:00",
   "teams": [
     {
       "team_id": 2,
@@ -4310,7 +4310,7 @@
       }
     }
   ],
-  "model_version": "2026.08.1+db34cd29",
+  "model_version": "2026.08.1+0dd6aa7e",
   "config": {
     "features": [
       "elo_diff",
@@ -4347,9 +4347,9 @@
     "shock_sd": 0.10390415232135632,
     "sims": 20000,
     "season": 2027,
-    "margin_sd": 12.660109646572877,
+    "margin_sd": 12.660109646572876,
     "total_sd": 18.980225805218055,
-    "artifact_sha256": "e55392f4b06d907cfa78e62a5cbb47d16913bcc6aa2d5fd9f4916773d14ab093"
+    "artifact_sha256": "20f977a08cda532597e0815318a5dc2d436c47a400f0ee7da678caa964572e66"
   },
   "measured": {
     "available": true,
@@ -4373,11 +4373,11 @@
   "ingestion": {
     "source": "espn",
     "status": "ok",
-    "attempted_at": "2026-12-24T17:33:37+00:00",
+    "attempted_at": "2026-12-25T17:31:06+00:00",
     "seasons": [
       2027
     ],
-    "last_success_at": "2026-12-24T17:33:37+00:00",
+    "last_success_at": "2026-12-25T17:31:06+00:00",
     "event_count": 1298,
     "warehouse_updated": true,
     "error": null,
