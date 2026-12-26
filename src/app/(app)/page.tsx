@@ -181,7 +181,7 @@ export default function HomePage() {
         </div>
         <p className="subtle mt-2">Teams nearest the projected eight in each conference, ranked by playoff probability.</p>
       </section>}
-      <RecentGames context={getGameContext()} teams={rated} />
+      <RecentGames context={getGameContext()} teams={rated} season={ratings?.season} />
 
       {explorer.length ? (
         <section id="home-teams" className="mb-8 scroll-mt-20">

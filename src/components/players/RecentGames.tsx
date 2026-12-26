@@ -1,8 +1,11 @@
 import Link from 'next/link'
 
+import { RestorePlayerFocus } from '@/components/players/RestorePlayerFocus'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { PowerRating } from '@/lib/artifacts'
 import { providerId } from '@/lib/athleteIdentity'
+import { rosterFor } from '@/lib/people'
+import { seasonLabel } from '@/lib/competitions'
 import type { GameContext, Meeting } from '@/lib/history'
 
 /** Deduplicate published final results; never infer players, scores or freshness. */
@@ -20,14 +23,24 @@ export function latestCompletedGames(context: GameContext | null): Meeting[] {
   return [...games.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || a.id.localeCompare(b.id)).slice(0, 3)
 }
 
-export function RecentGames({ context, teams }: { context: GameContext | null; teams: PowerRating[] }) {
+export function RecentGames({ context, teams, season }: { context: GameContext | null; teams: PowerRating[]; season?: number }) {
+  const rosters = teams.flatMap(team => {
+    const snapshot = season && rosterFor(season, team)
+    return snapshot ? [snapshot] : []
+  })
   const games = latestCompletedGames(context)
   const byAbbr = new Map(teams.map(team => [team.abbreviation, team]))
-  return <section id="home-players" aria-labelledby="home-players-title" className="mb-8 scroll-mt-20">
+  return <section id="home-players" tabIndex={-1} aria-labelledby="home-players-title" className="mb-8 scroll-mt-20">
+    <RestorePlayerFocus id="home-players" />
     <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="home-players-title" className="text-sm">Players &amp; box scores</h2>
       <Link href="/seasons" className="inline-flex min-h-[44px] items-center font-numeric text-xs text-[var(--accent-info)] underline underline-offset-4">Browse completed seasons →</Link>
     </div>
+    {rosters.length > 0 && <nav aria-label="Roster snapshots" className="mb-4 flex flex-wrap gap-2">
+      {rosters.map(r => <Link key={r.teamId} prefetch={false} className="action" href={`/teams/${r.team}#team-players`}>
+        {r.team} · {seasonLabel(r.season)} roster · {r.asOf}
+      </Link>)}
+    </nav>}
     <p className="mb-3 text-xs text-[var(--text-secondary)]">Start with the last completed games in the archive. Player lines are available when ESPN supplies them.</p>
     {games.length ? <div className="grid gap-3 lg:grid-cols-3">
       {games.map(game => <Link key={game.id} href={`/games/${game.id}#player-box-scores`} prefetch={false} className="card block p-4">

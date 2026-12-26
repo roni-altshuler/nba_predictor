@@ -3,7 +3,10 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource/barlow-condensed/latin-700.css'
 import './globals.css'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hardwood-predictor.vercel.app'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nba-predictor-iota.vercel.app'
+
+const description = 'NBA win probabilities before tipoff, a record of first picks and postgame comparisons from the archive.'
+const shareIcon = '/icons/icon-512x512.png'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -11,8 +14,7 @@ export const metadata: Metadata = {
     default: 'Hardwood — Calibrated NBA forecasting',
     template: '%s · Hardwood',
   },
-  description:
-    'Calibrated NBA game and season forecasting, scored against the closing line on 14,600 priced games.',
+  description,
   manifest: '/manifest.json',
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'Hardwood' },
   // Chrome probes /favicon.ico before it reads these tags, so the .ico is
@@ -30,16 +32,15 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Hardwood',
     title: 'Hardwood — Calibrated NBA forecasting',
-    description:
-      'Calibrated NBA game and season forecasting, scored against the closing line.',
+    description,
     url: siteUrl,
-    images: [{ url: '/brand/og-default.png', width: 1200, height: 630, alt: 'Hardwood' }],
+    images: [{ url: shareIcon, width: 512, height: 512, alt: 'Hardwood' }],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Hardwood — Calibrated NBA forecasting',
-    description: 'Calibrated NBA forecasting, scored against the closing line.',
-    images: ['/brand/og-default.png'],
+    description,
+    images: [shareIcon],
   },
 }
 

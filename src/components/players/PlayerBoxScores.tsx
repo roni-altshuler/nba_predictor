@@ -21,11 +21,11 @@ import type { GameBoxScore, TeamBoxScore } from '@/lib/espn'
  * the game, and dropping those players makes a nine-man rotation look like a
  * choice rather than an injury list.
  */
-export function PlayerBoxScores({ box, gameDate, enableProfiles = true }: { box: GameBoxScore; gameDate: string; enableProfiles?: boolean }) {
+export function PlayerBoxScores({ box, gameDate, enableProfiles = true, showLeaders = true }: { box: GameBoxScore; gameDate: string; enableProfiles?: boolean; showLeaders?: boolean }) {
   return (
-    <div id="player-box-scores" className="mb-6 scroll-mt-20 space-y-6">
+    <div className="mb-6 space-y-6">
       {box.teams.map((team) => (
-        <TeamPlayers key={team.teamId} team={team} gameId={box.gameId} enableProfiles={enableProfiles} />
+        <TeamPlayers key={team.teamId} team={team} gameId={box.gameId} enableProfiles={enableProfiles} showLeaders={showLeaders} />
       ))}
       {enableProfiles ? <details className="card p-4">
         <summary className="min-h-[44px] cursor-pointer font-numeric text-xs text-[var(--accent-info)]">Compare player lines</summary>
@@ -35,7 +35,7 @@ export function PlayerBoxScores({ box, gameDate, enableProfiles = true }: { box:
   )
 }
 
-function TeamPlayers({ team, gameId, enableProfiles }: { team: TeamBoxScore; gameId: string; enableProfiles: boolean }) {
+function TeamPlayers({ team, gameId, enableProfiles, showLeaders }: { team: TeamBoxScore; gameId: string; enableProfiles: boolean; showLeaders: boolean }) {
   const played = team.players.filter((p) => !p.didNotPlay)
   const out = team.players.filter((p) => p.didNotPlay)
 
@@ -52,7 +52,7 @@ function TeamPlayers({ team, gameId, enableProfiles }: { team: TeamBoxScore; gam
           {team.displayName ?? team.abbreviation}
         </h2>
         <div className="flex flex-wrap gap-x-5 gap-y-1">
-          {team.leaders.map((leader) => (
+          {showLeaders && team.leaders.map((leader) => (
             <span key={leader.label} className="text-[11px]">
               <span className="text-[var(--text-tertiary)]">{leader.label} </span>
               <PlayerName identity={enableProfiles ? leader.identity : null} gameId={gameId} teamId={team.teamId} name={leader.fullName} />{' '}

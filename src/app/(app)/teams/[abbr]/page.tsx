@@ -4,19 +4,23 @@ import { notFound } from 'next/navigation'
 import { RatingHistoryChart } from '@/components/charts/RatingHistoryChart'
 import { BackLink } from '@/components/primitives/BackLink'
 import { StatTile } from '@/components/primitives/StatTile'
+import { RestorePlayerFocus } from '@/components/players/RestorePlayerFocus'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
+import { RosterSnapshot } from '@/components/players/SeasonPeople'
 import { TeamSchedule } from '@/components/schedule/TeamSchedule'
 import { getGameForecasts, getPowerRatings, getSeasonProjections } from '@/lib/artifacts'
-import { gameDate, pct } from '@/lib/format'
-import {
-  getRatingHistory,
-  getSeason,
-  getSeasonsIndex,
-  teamMetaFromStandings,
-} from '@/lib/history'
+import { seasonLabel } from '@/lib/competitions'
+import { pct, signed } from '@/lib/format'
+import { getRatingHistory, getSeason } from '@/lib/history'
+import { finalsFor } from '@/lib/people'
 import { teamScheduleGames } from '@/lib/teamSchedule'
+import { timestamp } from '@/lib/trackRecord'
 
 export const dynamic = 'force-static'
+
+const resultDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric',
+})
 
 export function generateStaticParams() {
   const ratings = getPowerRatings()
@@ -48,13 +52,15 @@ export default async function TeamPage({
   if (!team || !ratings) notFound()
 
   const projections = getSeasonProjections()
-  const projection = projections?.teams.find((t) => t.team_id === team.team_id)
+  const projection = projections?.season === ratings.season
+    ? projections.teams.find(t => t.team_id === team.team_id && t.name === team.name)
+    : undefined
 
-  const forecasts = getGameForecasts()
+  const slate = getGameForecasts()
+  const forecasts = slate?.season === ratings.season ? slate : null
   const upcoming = teamScheduleGames(forecasts?.games ?? [], team.team_id)
 
   const history = getRatingHistory()
-  const seasonsIndex = getSeasonsIndex()
 
   // The league band for the emphasis chart: 10th/90th percentile per season,
   // computed from the same rating history so it cannot disagree with the line.
@@ -69,16 +75,25 @@ export default async function TeamPage({
       return { low: at(0.1), high: at(0.9) }
     }) ?? []
 
-  // Last completed season's record for this franchise.
-  const latestSeason = seasonsIndex?.seasons[0]?.season
-  const lastSeasonFile = latestSeason ? getSeason(latestSeason) : null
-  const lastRecord = lastSeasonFile?.standings.find(
-    (s) => s.abbreviation === team.abbreviation,
-  )
-  const playerGames = (lastSeasonFile?.games ?? [])
-    .filter(g => g.home_id === team.team_id || g.away_id === team.team_id)
-    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id))
-    .slice(0, 3)
+  // The newest archive can be this season in progress or last season before opening night.
+  const archives = [ratings.season, ratings.season - 1].flatMap(season => {
+    const file = getSeason(season)
+    const previous = season < ratings.season
+    if (file?.season !== season || (previous && !file.champion)) return []
+    const record = file.standings.find(s => s.team_id === team.team_id && s.abbreviation === team.abbreviation)
+    if (!record || record.played <= 0) return []
+    const label = previous ? 'Last season' : file.champion ? 'Completed season' : 'Current season'
+    const games = file.games.filter(g => g.season === season && timestamp(g.date) && (
+      (g.home_id === record.team_id && g.home === record.abbreviation) ||
+      (g.away_id === record.team_id && g.away === record.abbreviation)
+    ))
+    return [{ season, label, record, games }]
+  })
+  const completed = archives.flatMap(archive => archive.games)
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || b.id.localeCompare(a.id))
+  const playerGames = completed.slice(0, 3)
+  const finalsGame = completed.find(g => finalsFor(g))
+  const resultsSeason = playerGames[0]?.season
 
   return (
     <div>
@@ -97,13 +112,13 @@ export default async function TeamPage({
               {team.conference} · power rating #{team.rank}
             </p>
             <p className="mt-2 font-numeric text-xs text-[var(--text-secondary)]">
-              {ratings.season - 1}–{String(ratings.season).slice(2)} regular-season outlook
+              {seasonLabel(ratings.season)} regular-season outlook
             </p>
           </div>
         </div>
         <nav aria-label="Team sections" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--border-color)] pt-2 font-numeric text-xs text-[var(--accent-info)]">
           <Link className="action" href={`/playoffs?team=${team.abbreviation}`}>Playoff path</Link>
-          {latestSeason && <Link className="action" href={`/seasons/${latestSeason}/games?team=${team.abbreviation}`}>Game results</Link>}
+          {resultsSeason && <Link className="action" href={`/seasons/${resultsSeason}/games?team=${team.abbreviation}`}>Game results{resultsSeason !== ratings.season && ` · ${seasonLabel(resultsSeason)}`}</Link>}
           <a href="#team-schedule" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Schedule</a>
           <a href="#team-season-outlook" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Season</a>
           <a href="#team-players" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Players</a>
@@ -154,41 +169,47 @@ export default async function TeamPage({
         season={forecasts?.season ?? null} generatedAt={forecasts?.generated_at ?? null}
         trainedThrough={forecasts?.trained_through} />
 
-      {lastRecord ? (
-        <section className="mb-8">
-          <h2 className="mb-3 text-sm">
-            Last season ·{' '}
+      {archives.map(({ season, label, record }) => (
+        <section key={season} aria-labelledby={`team-record-${season}`} className="mb-8">
+          <h2 id={`team-record-${season}`} className="mb-3 text-sm">
+            {label} ·{' '}
             <Link
-              href={`/seasons/${latestSeason}`}
+              href={`/seasons/${season}`}
               className="text-[var(--accent-info)] hover:underline"
             >
-              {(latestSeason ?? 0) - 1}-{String(latestSeason).slice(2)}
-            </Link>
+              {seasonLabel(season)}
+            </Link> · Regular season
           </h2>
-          <div className="card grid grid-cols-2 gap-4 p-4 sm:grid-cols-5">
-            <StatTile label="Record">{`${lastRecord.wins}–${lastRecord.losses}`}</StatTile>
-            <StatTile label="Home">{`${lastRecord.home_wins}–${lastRecord.home_losses}`}</StatTile>
-            <StatTile label="Away">{`${lastRecord.away_wins}–${lastRecord.away_losses}`}</StatTile>
-            <StatTile label="Net rating">
-              {`${lastRecord.net_rating > 0 ? '+' : ''}${lastRecord.net_rating.toFixed(1)}`}
-            </StatTile>
+          <div className="card grid grid-cols-2 gap-4 p-4 sm:grid-cols-3 lg:grid-cols-5">
+            <StatTile label="Record">{`${record.wins}–${record.losses}`}</StatTile>
+            <StatTile label="Home">{`${record.home_wins}–${record.home_losses}`}</StatTile>
+            <StatTile label="Away">{`${record.away_wins}–${record.away_losses}`}</StatTile>
+            <StatTile label="Point differential per game">{signed(record.point_diff / record.played)}</StatTile>
             <StatTile label="Conference">
-              {`#${lastRecord.conference_rank ?? '—'}`}
+              {record.conference_rank ? `#${record.conference_rank}` : '—'}
             </StatTile>
           </div>
         </section>
-      ) : null}
+      ))}
 
       <section aria-labelledby="team-players" className="mb-8">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="team-players" className="scroll-mt-20 text-sm">Explore players</h2>
-          <p className="font-numeric text-[11px] text-[var(--text-tertiary)]">Current roster unavailable</p>
-        </div>
-        <p className="mb-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">Open a completed game, then select a player in its ESPN box score. These are game-specific team assignments, rather than a current roster.</p>
+        <h2 id="team-players" tabIndex={-1} className="mb-3 scroll-mt-20 text-sm">Explore players</h2>
+        <RestorePlayerFocus id="team-players" />
+        <RosterSnapshot season={ratings.season} team={team} />
+        {finalsGame && (
+          <Link href={`/games/${finalsGame.id}#player-box-scores`} prefetch={false} className="action mb-4">
+            {seasonLabel(finalsGame.season)} Finals · {finalsGame.away} at {finalsGame.home} · Game leaders →
+          </Link>
+        )}
+        <p className="mb-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+          Open a completed game to see its players and stats when ESPN has a box score.
+        </p>
         {playerGames.length ? <div className="grid gap-3 sm:grid-cols-3">{playerGames.map(game => (
-          <Link key={game.id} href={`/games/${game.id}#player-box-scores`} prefetch={false} className="card flex flex-col gap-3 p-4">
-            <span className="font-numeric text-[11px] text-[var(--text-tertiary)]">{gameDate(game.date)} · final</span>
+          <Link key={game.id} href={`/games/${game.id}#player-box-scores`} prefetch={false} className="card flex min-w-0 flex-col gap-3 p-4">
+            <span className="font-numeric text-[11px] text-[var(--text-tertiary)]">{seasonLabel(game.season)} · Final</span>
+            <time dateTime={game.date} className="text-sm">{resultDate.format(new Date(game.date))} ET</time>
             <span className="font-numeric text-sm">{game.away} {game.away_score} – {game.home_score} {game.home}</span>
+            <span className="break-words text-xs text-[var(--text-secondary)]">{game.venue?.trim() || 'Venue unavailable'}</span>
             <span className="mt-auto text-xs text-[var(--accent-info)]">Player box score →</span>
           </Link>
         ))}</div> : <p className="card p-4 text-sm text-[var(--text-secondary)]">No completed games are published for this team.</p>}

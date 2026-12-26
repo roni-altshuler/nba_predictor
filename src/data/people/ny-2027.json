@@ -1,0 +1,31 @@
+{
+  "credit": "Wikipedia contributors",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "checked": "2026-12-26",
+  "source": "https://en.wikipedia.org/w/index.php?title=Template:New_York_Knicks_roster&oldid=1393038758",
+  "season": 2027,
+  "teamId": 20,
+  "team": "NY",
+  "name": "New York Knicks",
+  "asOf": "2026-12-23",
+  "coach": "enwiki:Mike_Brown_(basketball,_born_1970)",
+  "players": [
+    {"id": "enwiki:Jaden_Akins", "number": "14", "position": "G", "twoWay": true},
+    {"id": "enwiki:Jose_Alvarado_(basketball)", "number": "5", "position": "G", "twoWay": false},
+    {"id": "enwiki:OG_Anunoby", "number": "8", "position": "G/F", "twoWay": false},
+    {"id": "enwiki:Mikal_Bridges", "number": "25", "position": "G/F", "twoWay": false},
+    {"id": "enwiki:Jalen_Brunson", "number": "11", "position": "G", "twoWay": false},
+    {"id": "enwiki:Jordan_Clarkson", "number": "00", "position": "G", "twoWay": false},
+    {"id": "enwiki:Pacôme_Dadiet", "number": "4", "position": "F", "twoWay": false},
+    {"id": "enwiki:Mohamed_Diawara", "number": "51", "position": "F", "twoWay": false},
+    {"id": "enwiki:Andre_Drummond", "number": "0", "position": "C", "twoWay": false},
+    {"id": "enwiki:Josh_Hart", "number": "3", "position": "G", "twoWay": false},
+    {"id": "enwiki:Dalton_Knecht", "number": "1", "position": "F", "twoWay": true},
+    {"id": "enwiki:Tyler_Kolek_(basketball)", "number": "13", "position": "G", "twoWay": false},
+    {"id": "enwiki:Miles_McBride", "number": "2", "position": "G", "twoWay": false},
+    {"id": "enwiki:Tyler_Nickel", "number": "55", "position": "F", "twoWay": true},
+    {"id": "enwiki:Landry_Shamet", "number": "44", "position": "G", "twoWay": false},
+    {"id": "enwiki:Karl-Anthony_Towns", "number": "32", "position": "F/C", "twoWay": false},
+    {"id": "enwiki:James_Wiseman", "number": "35", "position": "C", "twoWay": false}
+  ]
+}

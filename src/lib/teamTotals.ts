@@ -4,15 +4,29 @@ import type { ArchiveGame, SeasonFile } from '@/lib/history'
 
 const counts = ['fgm', 'fga', 'fg3m', 'fg3a', 'ftm', 'fta', 'reb', 'ast']
 
-function validStored(t: Record<string, number> | undefined, points: number) {
-  return !!t && counts.every(key => Number.isSafeInteger(t[key]) && t[key] >= 0)
+function validCounts(t: Record<string, number>) {
+  return counts.every(key => Number.isSafeInteger(t[key]) && t[key] >= 0)
     && t.fg3m <= t.fgm && t.fgm <= t.fga && t.fg3m <= t.fg3a && t.fg3a <= t.fga
-    && t.ftm <= t.fta && 2 * t.fgm + t.fg3m + t.ftm === points
+    && t.ftm <= t.fta
+}
+
+/** The review and stored table must agree on whether the pair can be shown. */
+export function storedTeamTotals(game: ArchiveGame) {
+  const { box_away: away, box_home: home } = game
+  if (!away || !home || counts.some(key => away[key] == null || home[key] == null)) {
+    return { status: 'missing' } as const
+  }
+  if (!validCounts(away) || !validCounts(home)) return { status: 'invalid' } as const
+  const points = (t: Record<string, number>) => 2 * t.fgm + t.fg3m + t.ftm
+  if (points(away) !== game.away_score || points(home) !== game.home_score) {
+    return { status: 'score-mismatch' } as const
+  }
+  return { status: 'valid', away, home } as const
 }
 
 /** Pick one source for the whole table. Player lines can arrive without totals. */
 export function resolveTeamTotals(game: ArchiveGame, season: SeasonFile, box: GameBoxScore | null) {
-  const stored = validStored(game.box_away, game.away_score) && validStored(game.box_home, game.home_score)
+  const stored = storedTeamTotals(game).status === 'valid'
   const fallback = { stored, provider: null, conflict: false }
   if (!box || box.teams.length < 2) return fallback
 

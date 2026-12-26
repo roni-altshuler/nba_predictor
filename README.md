@@ -56,6 +56,6 @@ python3 -m pytest \
 
 ## License
 
-Third-party data and artwork have separate terms. Forecasts are estimates and do not constitute betting advice.
+The [two dated roster snapshots and 2026 Finals tables](docs/REAL_DATA.md#sources-and-reuse) adapt material by Wikipedia contributors under CC BY-SA 4.0. Other third-party data and artwork have separate terms. Forecasts are estimates and do not constitute betting advice.
 
 [MIT license for the project code](LICENSE)

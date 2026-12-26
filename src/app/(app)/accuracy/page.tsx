@@ -94,8 +94,9 @@ export default function AccuracyPage() {
       </div>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-sm">Against the closing line</h2>
-        <div className="card overflow-x-auto" tabIndex={0} role="region" aria-label="Closing-line forecast comparison">
+        <h2 className="mb-3 text-sm">Against historical market prices</h2>
+        <p className="subtle mb-3">Odds observation times are unverified. These prices may differ from those available at prediction time.</p>
+        <div className="card overflow-x-auto" tabIndex={0} role="region" aria-label="Historical market comparison">
           <table>
             <thead>
               <tr>
@@ -108,7 +109,7 @@ export default function AccuracyPage() {
               </tr>
             </thead>
             <tbody>
-              <Row label="Market (closing line)" summary={paired.market} baseline={paired.market?.brier} highlight />
+              <Row label="Market (archived odds)" summary={paired.market} baseline={paired.market?.brier} highlight />
               <Row label="This model" summary={paired.model} baseline={paired.market?.brier} />
               <Row label="Elo only" summary={paired.elo_only} baseline={paired.market?.brier} />
               <Row label="Constant base rate" summary={paired.constant_base_rate} baseline={paired.market?.brier} />
@@ -123,14 +124,8 @@ export default function AccuracyPage() {
         </p>
         {boot.mean_diff !== undefined ? (
           <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-            Paired bootstrap: {num(boot.mean_diff, 5)}, 95% CI
-            [{num(boot.ci_low, 5)}, {num(boot.ci_high, 5)}] — the market is
-            better and the interval excludes zero.{' '}
-            <strong className="text-[var(--text-secondary)]">
-              That is the expected and wanted result:
-            </strong>{' '}
-            this model carries no market features, so beating the close would
-            mean a bug in the harness, not an edge.
+            Model minus market Brier score · {num(boot.mean_diff, 5)}, 95% paired bootstrap interval
+            [{num(boot.ci_low, 5)}, {num(boot.ci_high, 5)}]. Positive values favor the market.
           </p>
         ) : null}
       </section>

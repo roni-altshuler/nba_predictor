@@ -14,7 +14,7 @@ Start with the [README](../README.md) for installation. The [model and data refe
 
 ## Compare players and teams
 
-A player link uses `/players/espn/[id]?game=[event]&team=[espn-team]`. The event and team give the player line its context. Where available, profiles show the reported team name, jersey and position beside a separately normalized franchise name. Historical teams can have different names today. A missing reported name stays missing. A profile without a game explains what context is needed. Player cards use initials or jersey fallbacks. The project has no verified portrait coverage, current roster, season averages or career database. See [profiles](PLAYER_PROFILES_2026-10.md).
+A player link uses `/players/espn/[id]?game=[event]&team=[espn-team]`. The event and team give the player line its context. Where available, profiles show the reported team name, jersey and position beside a separately normalized franchise name. Historical teams can have different names today. A missing reported name stays missing. A profile without a game explains what context is needed. Player cards use initials or jersey fallbacks. The [dated NY and SA roster snapshots and five 2026 Finals recaps](REAL_DATA.md) are separate from ESPN profiles. The project has no verified portrait coverage, league-wide live rosters, season averages or career database. See [profiles](PLAYER_PROFILES_2026-10.md).
 
 On a completed game, expand **Compare player lines** to compare two players from the same available summary. Swap, open a profile or share the selection. Reported shooting strings and true zeros stay intact. Missing cells and a reason for sitting out are distinct. At least two usable identities are needed for a comparison. The underlying box score can still be useful with fewer players. These observations describe one game and make no adjustment for pace, role or opponent. See [comparison checks](GAME_COMPARISON_2026-10.md).
 
@@ -63,3 +63,11 @@ Browsing and local regression tests use the committed artifacts. Restoring the w
 4. [Rehearsal](../backend/scripts/rehearse.py) and [ablation](../backend/scripts/ablate_features.py) test the publishing path and feature groups. The [history-window experiment](../backend/scripts/experiment_history_window.py) and [boundary comparison](../backend/scripts/compare_feature_boundary.py) are offline studies. The [September audit](IMPROVEMENT_AUDIT_2026-09-18.md) covers the rejected window change and repairs for season-opener Elo and future schedule load. Older forecasts remain frozen.
 
 Next.js and the matching lint configuration are pinned at 15.5.27 in this revision. [October maintenance](NEXT_MAINTENANCE_2026-10.md) and the [quality roadmap](QUALITY_ROADMAP_2026-10.md) record earlier work. Dependency advisories, source permissions, deployment headroom and rollback readiness require a fresh check before a release.
+
+## Release acceptance
+
+A release remains open until a signed-out visitor can reach the approved production artifact and use the advertised features on desktop and mobile.
+
+1. If listed, start with the [portfolio](https://www.ronialtshuler.com/projects#nba_predictor). Follow its repository link. Test GitHub About → Website and the rendered README → Demo independently, plus Track record and Results. Verify their final destinations and the visible content at the [canonical site](https://nba-predictor-iota.vercel.app/). Check the page and share metadata URLs and image responses.
+2. Match the serving alias, deployment ID, tested source SHA and artifact fingerprints. Reconcile the season, ingestion health and age, forecast generation, published grades, pending counts and withheld estimates with those exact artifacts. Check release-specific features and missing-data states, including keyboard navigation and phone layouts.
+3. Record the UTC check time, paths, redirects, browsers, results and any remaining gaps. Correct stale public metadata at its source under the applicable authorization. Retest affected links. A merged commit or a successful build alone cannot verify the public release.

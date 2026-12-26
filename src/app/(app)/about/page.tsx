@@ -54,10 +54,9 @@ export default function AboutPage() {
         <p className="eyebrow">Method</p>
         <h1 className="mt-1 text-2xl">How it works</h1>
         <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-          A margin-and-total model over every NBA game since 2004, refit
-          monthly, and scored against the closing line on named games. It is
-          behind the market by a published margin, and that is the result the
-          design predicts rather than a disappointment.
+          Hardwood estimates the scoring margin and total before tipoff.
+          We grade the first eligible pick for each game. A separate historical
+          test compares the model with archived market prices on the same games.
         </p>
       </header>
 
@@ -67,12 +66,12 @@ export default function AboutPage() {
             label="Games scored"
             className="card p-3"
             valueClassName="mt-1 text-xl"
-            hint="priced, paired against the close"
+            hint="paired with a historical price"
           >
             {paired.n?.toLocaleString() ?? '—'}
           </StatTile>
           <StatTile
-            label="Gap to the close"
+            label="Gap to market"
             className="card p-3"
             valueClassName="mt-1 text-xl"
             hint="Brier, lower is better"
@@ -282,8 +281,8 @@ export default function AboutPage() {
 
           <Section n={7} id="benchmark" title="The market is the benchmark">
             <Lead>
-              Any accuracy claim is stated as a paired score against the
-              closing line on named games, or it is not stated.
+              Both scores use the same historical games. The archive lacks verified
+              odds timestamps, so it cannot establish the price at prediction time.
             </Lead>
             <div className="card my-4 overflow-x-auto">
               <table>
@@ -297,7 +296,7 @@ export default function AboutPage() {
                 <tbody>
                   <tr>
                     <td className="text-[var(--text-primary)]">
-                      Market (closing line)
+                      Market (archived odds)
                     </td>
                     <td className="numeric text-right text-[var(--text-primary)]">
                       {num(paired.market?.brier, 4)}
@@ -319,11 +318,8 @@ export default function AboutPage() {
               </table>
             </div>
             <p>
-              The model is behind, and that is the honest and expected result.
-              It carries no market features at all. A model with none that beat
-              the closing line would be announcing a bug in the harness rather
-              than an edge, and this project treats that outcome as a reason to
-              audit rather than to celebrate.
+              Lower Brier scores indicate smaller probability errors. The model
+              uses no market inputs.
             </p>
             <p>
               <Link href="/accuracy" className="text-[var(--accent-info)] hover:underline">
@@ -390,12 +386,10 @@ export default function AboutPage() {
             <ul className="ml-4 list-disc space-y-1.5">
               <li>
                 <strong className="text-[var(--text-secondary)]">
-                  No injury or roster data.
+                  No injury or roster inputs to forecasts.
                 </strong>{' '}
-                The model knows nothing about trades, the draft, or who is
-                playing. This is the largest single gap, and it is why
-                preseason title odds stay more concentrated than a real futures
-                market.
+                Dated roster snapshots and final game leaders are for browsing.
+                They cannot establish who was available at prediction time.
               </li>
               <li>
                 <strong className="text-[var(--text-secondary)]">
