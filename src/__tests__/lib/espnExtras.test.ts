@@ -1,4 +1,4 @@
-import { getEspnInjuries, getEspnWinProbability } from '@/lib/espn'
+import { getEspnBoxScore, getEspnInjuries, getEspnWinProbability } from '@/lib/espn'
 
 /**
  * The two ESPN reads added for the game page.
@@ -309,5 +309,27 @@ describe('getEspnInjuries', () => {
   it.each([undefined, null, '', 'bad', '2026-02-30', '2025-02-29', '2026-13-01', '2026-10-14T25:00Z', '2026-10-14T12:60Z', '2026-10-14T12:30', '10/14/2026', 1792000000000, {}])('does not invent a date for an absent or invalid provider value: %p', async (date) => {
     fetchMock.mockReturnValue(ok({ injuries: [{ displayName: 'Boston Celtics', injuries: [{ athlete: { displayName: 'A' }, status: 'Out', date, details: { returnDate: date } }] }] }))
     expect((await teamReports(['Boston Celtics']))[0].entries[0]).toMatchObject({ date: null, returnDate: null })
+  })
+})
+
+describe('offline validation builds', () => {
+  afterEach(() => { jest.restoreAllMocks() })
+
+  it.each([
+    { GITHUB_ACTIONS: 'true', HARDWOOD_OFFLINE_BUILD: '' },
+    { GITHUB_ACTIONS: '', HARDWOOD_OFFLINE_BUILD: '1' },
+  ])('skips provider requests while prerendering with %o', async options => {
+    jest.replaceProperty(process, 'env', { ...process.env, ...options, NEXT_PHASE: 'phase-production-build' })
+    expect(await getEspnBoxScore('401859967')).toBeNull()
+    expect(await getEspnWinProbability('401859967')).toBeNull()
+    expect(await getEspnInjuries(['New York Knicks'])).toEqual({ status: 'unavailable', reason: 'offline' })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('keeps the existing runtime path separate from validation', async () => {
+    jest.replaceProperty(process, 'env', { ...process.env, GITHUB_ACTIONS: 'true', NEXT_PHASE: 'phase-production-server' })
+    fetchMock.mockResolvedValue({ ok: false })
+    expect(await getEspnInjuries(['New York Knicks'])).toEqual({ status: 'unavailable', reason: 'http' })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

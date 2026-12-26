@@ -59,6 +59,13 @@ const INJURIES =
  */
 const TIMEOUT_MS = 8_000
 
+// GitHub's validation build and local offline checks use only the archive.
+// Keep optional runtime responses separate from validation artifacts.
+function offlineBuild() {
+  return process.env.NEXT_PHASE === 'phase-production-build' &&
+    (process.env.GITHUB_ACTIONS === 'true' || process.env.HARDWOOD_OFFLINE_BUILD === '1')
+}
+
 /**
  * One summary fetch, shared by every consumer of it on this page.
  *
@@ -69,6 +76,7 @@ const TIMEOUT_MS = 8_000
  * that happen to agree today.
  */
 async function summary(gameId: string): Promise<any | null> {
+  if (offlineBuild()) return null
   try {
     const response = await fetch(`${SUMMARY}?event=${encodeURIComponent(gameId)}`, {
       cache: 'force-cache',
@@ -329,7 +337,7 @@ export interface TeamInjuries {
 
 export type InjuryReportData =
   | { status: 'available'; teams: TeamInjuries[] }
-  | { status: 'unavailable'; reason: 'http' | 'request' | 'payload' }
+  | { status: 'unavailable'; reason: 'http' | 'request' | 'payload' | 'offline' }
 
 /**
  * Who is unavailable, as ESPN reports it right now.
@@ -365,6 +373,7 @@ const INJURIES_REVALIDATE_SECONDS = 21_600
 export async function getEspnInjuries(
   teamNames: string[],
 ): Promise<InjuryReportData> {
+  if (offlineBuild()) return { status: 'unavailable', reason: 'offline' }
   let response: Response
   try {
     response = await fetch(INJURIES, {

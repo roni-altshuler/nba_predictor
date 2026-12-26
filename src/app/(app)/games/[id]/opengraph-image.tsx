@@ -103,7 +103,7 @@ export default async function Image({
             {card.footer}
           </div>
           <div style={{ display: 'flex', color: MUTED, fontSize: 20 }}>
-            Scored against the closing line
+            NBA forecasts and game reviews
           </div>
         </div>
       </div>

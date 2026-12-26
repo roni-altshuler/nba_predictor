@@ -71,7 +71,7 @@ try {
     await pair(page, keys.guard, keys.forward)
     assert.equal(await region.getByRole('columnheader', { name: 'QA Guard', exact: true }).count(), 1)
     assert.equal(await region.getByRole('columnheader', { name: 'QA Forward', exact: true }).count(), 1)
-    assert.equal(await page.locator('#player-box-scores > section:not(#game-line-comparison) table').count(), 2)
+    assert.equal(await page.locator('#player-box-scores [role=region][aria-label$="player box score"] table').count(), 2)
     await noOverflow(page); await axe(page)
     assert.equal(await region.locator('img').count(), 0)
     assert.equal(await region.evaluate(element => element.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length), 0)

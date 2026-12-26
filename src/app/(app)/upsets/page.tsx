@@ -90,9 +90,8 @@ export default function UpsetsPage() {
       <section className="mb-10">
         <h2 className="mb-1 text-sm">Where it disagreed with the market</h2>
         <p className="mb-3 max-w-2xl text-xs leading-relaxed text-[var(--text-tertiary)]">
-          The widest gaps between this model and the closing line, with the
-          result attached — the only games where the two forecasters are
-          distinguishable at all.
+          The largest gaps between model estimates and archived prices, alongside
+          final results. The archive lacks verified odds timestamps.
         </p>
         <details className="mb-4 max-w-2xl">
           <summary className="cursor-pointer font-numeric text-[10px] uppercase tracking-[0.12em] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]">

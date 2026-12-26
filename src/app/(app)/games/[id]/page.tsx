@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { finalsFor } from '@/lib/people'
+import { FinalsLeaders } from '@/components/players/SeasonPeople'
 import { PlayerBoxScores } from '@/components/players/PlayerBoxScores'
 import { WinProbabilityChart } from '@/components/charts/WinProbabilityChart'
 import { LiveGameStrip } from '@/components/live/LiveGameStrip'
@@ -251,7 +253,9 @@ function ExhibitionGame({
       </section>
       {event.box_home && event.box_away && <BoxScore game={{ ...event, home: event.home.name, away: event.away.name }}/>}
       {box ? (
-        <PlayerBoxScores box={box} gameDate={event.date} enableProfiles={false} />
+        <div id="player-box-scores" tabIndex={-1} className="scroll-mt-20">
+          <PlayerBoxScores box={box} gameDate={event.date} enableProfiles={false} />
+        </div>
       ) : (
         <section id="player-box-scores" className="card scroll-mt-20 p-4">
           <h2 className="text-sm">No player box score</h2>
@@ -421,18 +425,17 @@ function PlayedGame({
         </div>
       ) : null}
 
-      {playerBox ? (
-        <PlayerBoxScores box={playerBox} gameDate={game.date} />
-      ) : (
-        <section id="player-box-scores" className="card mb-6 scroll-mt-20 p-4">
-          <h2 className="text-sm">No player box score</h2>
-          <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-            Player lines are read from ESPN when this page is built and the
-            request did not come back — the result, periods and forecast
-            above are unaffected.
-          </p>
-        </section>
-      )}
+      <div id="player-box-scores" tabIndex={-1} className="scroll-mt-20">
+        <FinalsLeaders game={game} games={seasonFile.games} />
+        {playerBox ? (
+          <PlayerBoxScores box={playerBox} gameDate={game.date} showLeaders={!finalsFor(game)} />
+        ) : (
+          <section className="card mb-6 p-4">
+            <h2 className="text-sm">No player box score</h2>
+            <p className="subtle mt-2">The full ESPN player lines were unavailable when this page was prepared.</p>
+          </section>
+        )}
+      </div>
 
       <SeriesHistory away={game.away} home={game.home} excludeId={game.id} />
     </div>

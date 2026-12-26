@@ -1,0 +1,299 @@
+{
+  "credit": "Wikipedia contributors",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "checked": "2026-12-26",
+  "source": "https://en.wikipedia.org/w/index.php?title=2026_NBA_Finals&oldid=1389879573",
+  "season": 2026,
+  "seriesId": "2026:18v24",
+  "teams": {
+    "NY": {
+      "teamId": 20,
+      "coach": "enwiki:Mike_Brown_(basketball,_born_1970)",
+      "players": [
+        {"id": "enwiki:Jalen_Brunson", "games": 5, "starts": 5, "ppg": 32.6},
+        {"id": "enwiki:OG_Anunoby", "games": 5, "starts": 5, "ppg": 21.2},
+        {"id": "enwiki:Karl-Anthony_Towns", "games": 5, "starts": 5, "ppg": 13.0},
+        {"id": "enwiki:Mikal_Bridges", "games": 5, "starts": 5, "ppg": 10.4},
+        {"id": "enwiki:Josh_Hart", "games": 5, "starts": 5, "ppg": 7.6},
+        {"id": "enwiki:Landry_Shamet", "games": 5, "starts": 0, "ppg": 6.8},
+        {"id": "enwiki:Jose_Alvarado_(basketball)", "games": 5, "starts": 0, "ppg": 4.2},
+        {"id": "enwiki:Mitchell_Robinson", "games": 5, "starts": 0, "ppg": 3.6},
+        {"id": "enwiki:Jordan_Clarkson", "games": 4, "starts": 0, "ppg": 3.5},
+        {"id": "enwiki:Miles_McBride", "games": 5, "starts": 0, "ppg": 2.2},
+        {"id": "enwiki:Ariel_Hukporti", "games": 2, "starts": 0, "ppg": 0.0},
+        {"id": "enwiki:Jeremy_Sochan", "games": 3, "starts": 0, "ppg": 0.0}
+      ]
+    },
+    "SA": {
+      "teamId": 27,
+      "coach": "enwiki:Mitch_Johnson",
+      "players": [
+        {"id": "enwiki:Victor_Wembanyama", "games": 5, "starts": 5, "ppg": 26.0},
+        {"id": "enwiki:Stephon_Castle", "games": 5, "starts": 5, "ppg": 14.6},
+        {"id": "enwiki:De'Aaron_Fox", "games": 5, "starts": 5, "ppg": 12.8},
+        {"id": "enwiki:Devin_Vassell", "games": 5, "starts": 5, "ppg": 12.8},
+        {"id": "enwiki:Julian_Champagnie", "games": 5, "starts": 5, "ppg": 11.0},
+        {"id": "enwiki:Dylan_Harper", "games": 5, "starts": 0, "ppg": 18.0},
+        {"id": "enwiki:Keldon_Johnson", "games": 5, "starts": 0, "ppg": 4.4},
+        {"id": "enwiki:Carter_Bryant_(basketball)", "games": 5, "starts": 0, "ppg": 1.8},
+        {"id": "enwiki:Luke_Kornet", "games": 5, "starts": 0, "ppg": 0.6},
+        {"id": "enwiki:Harrison_Barnes", "games": 2, "starts": 0, "ppg": 0.0}
+      ]
+    }
+  },
+  "games": [
+    {
+      "gameId": "401859963",
+      "gameNumber": 1,
+      "day": "2026-06-03",
+      "venue": "Frost Bank Center",
+      "away": "NY",
+      "home": "SA",
+      "awayScore": 105,
+      "homeScore": 95,
+      "awayLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Jalen_Brunson"
+          ],
+          "value": 30
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Josh_Hart"
+          ],
+          "value": 15
+        },
+        "assists": {
+          "ids": [
+            "enwiki:Josh_Hart"
+          ],
+          "value": 6
+        }
+      },
+      "homeLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 26
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 12
+        },
+        "assists": {
+          "ids": [
+            "enwiki:De'Aaron_Fox"
+          ],
+          "value": 5
+        }
+      }
+    },
+    {
+      "gameId": "401859964",
+      "gameNumber": 2,
+      "day": "2026-06-05",
+      "venue": "Frost Bank Center",
+      "away": "NY",
+      "home": "SA",
+      "awayScore": 105,
+      "homeScore": 104,
+      "awayLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Karl-Anthony_Towns"
+          ],
+          "value": 21
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Karl-Anthony_Towns"
+          ],
+          "value": 13
+        },
+        "assists": {
+          "ids": [
+            "enwiki:Mikal_Bridges",
+            "enwiki:Jalen_Brunson"
+          ],
+          "value": 6
+        }
+      },
+      "homeLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 29
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Devin_Vassell",
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 9
+        },
+        "assists": {
+          "ids": [
+            "enwiki:De'Aaron_Fox",
+            "enwiki:Devin_Vassell"
+          ],
+          "value": 5
+        }
+      }
+    },
+    {
+      "gameId": "401859965",
+      "gameNumber": 3,
+      "day": "2026-06-08",
+      "venue": "Madison Square Garden",
+      "away": "SA",
+      "home": "NY",
+      "awayScore": 115,
+      "homeScore": 111,
+      "awayLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 32
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Dylan_Harper"
+          ],
+          "value": 9
+        },
+        "assists": {
+          "ids": [
+            "enwiki:De'Aaron_Fox"
+          ],
+          "value": 8
+        }
+      },
+      "homeLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Jalen_Brunson"
+          ],
+          "value": 32
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Josh_Hart"
+          ],
+          "value": 9
+        },
+        "assists": {
+          "ids": [
+            "enwiki:Jalen_Brunson"
+          ],
+          "value": 5
+        }
+      }
+    },
+    {
+      "gameId": "401859966",
+      "gameNumber": 4,
+      "day": "2026-06-10",
+      "venue": "Madison Square Garden",
+      "away": "SA",
+      "home": "NY",
+      "awayScore": 106,
+      "homeScore": 107,
+      "awayLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 24
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 13
+        },
+        "assists": {
+          "ids": [
+            "enwiki:De'Aaron_Fox"
+          ],
+          "value": 7
+        }
+      },
+      "homeLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Jalen_Brunson"
+          ],
+          "value": 36
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Karl-Anthony_Towns"
+          ],
+          "value": 10
+        },
+        "assists": {
+          "ids": [
+            "enwiki:Jalen_Brunson"
+          ],
+          "value": 7
+        }
+      }
+    },
+    {
+      "gameId": "401859967",
+      "gameNumber": 5,
+      "day": "2026-06-13",
+      "venue": "Frost Bank Center",
+      "away": "NY",
+      "home": "SA",
+      "awayScore": 94,
+      "homeScore": 90,
+      "awayLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Jalen_Brunson"
+          ],
+          "value": 45
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Josh_Hart"
+          ],
+          "value": 11
+        },
+        "assists": {
+          "ids": [
+            "enwiki:Mikal_Bridges"
+          ],
+          "value": 4
+        }
+      },
+      "homeLeaders": {
+        "points": {
+          "ids": [
+            "enwiki:Dylan_Harper"
+          ],
+          "value": 25
+        },
+        "rebounds": {
+          "ids": [
+            "enwiki:Victor_Wembanyama"
+          ],
+          "value": 14
+        },
+        "assists": {
+          "ids": [
+            "enwiki:De'Aaron_Fox"
+          ],
+          "value": 5
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "credit": "Wikipedia contributors",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "checked": "2026-12-26",
+  "source": "https://en.wikipedia.org/w/index.php?title=Template:San_Antonio_Spurs_roster&oldid=1392571248",
+  "season": 2027,
+  "teamId": 27,
+  "team": "SA",
+  "name": "San Antonio Spurs",
+  "asOf": "2026-12-20",
+  "coach": "enwiki:Mitch_Johnson",
+  "players": [
+    {"id": "enwiki:Harrison_Barnes", "number": "40", "position": "F", "twoWay": false},
+    {"id": "enwiki:Maliq_Brown", "number": "15", "position": "F", "twoWay": true},
+    {"id": "enwiki:Carter_Bryant_(basketball)", "number": "11", "position": "F", "twoWay": false},
+    {"id": "enwiki:Stephon_Castle", "number": "5", "position": "G", "twoWay": false},
+    {"id": "enwiki:Julian_Champagnie", "number": "30", "position": "F", "twoWay": false},
+    {"id": "enwiki:De'Aaron_Fox", "number": "4", "position": "G", "twoWay": false},
+    {"id": "enwiki:Ja'Kobi_Gillespie", "number": "17", "position": "G", "twoWay": true},
+    {"id": "enwiki:Dylan_Harper", "number": "2", "position": "G", "twoWay": false},
+    {"id": "enwiki:Tobias_Harris", "number": "23", "position": "F", "twoWay": false},
+    {"id": "enwiki:Keldon_Johnson", "number": "3", "position": "G/F", "twoWay": false},
+    {"id": "enwiki:David_Jones_García", "number": "25", "position": "G", "twoWay": true},
+    {"id": "enwiki:Luke_Kornet", "number": "7", "position": "F/C", "twoWay": false},
+    {"id": "enwiki:Jordan_McLaughlin", "number": "0", "position": "G", "twoWay": false},
+    {"id": "enwiki:Jayden_Quaintance", "number": "22", "position": "F", "twoWay": false},
+    {"id": "enwiki:Tarris_Reed_Jr.", "number": "10", "position": "C", "twoWay": false},
+    {"id": "enwiki:Devin_Vassell", "number": "24", "position": "G/F", "twoWay": false},
+    {"id": "enwiki:Victor_Wembanyama", "number": "1", "position": "F/C", "twoWay": false}
+  ]
+}

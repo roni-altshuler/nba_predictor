@@ -117,7 +117,7 @@ export function PlayerProfileView({ profile }: { profile: PlayerProfile }) {
             </div>
           ))}
         </dl>
-        <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[var(--text-tertiary)]">Franchise references use normalized names, which may be modern names for historical games. The published archive has no verified roster or career dataset. A game’s team and position do not establish current membership; partial game coverage does not establish season averages.</p>
+        <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[var(--text-tertiary)]">Franchise references use normalized names, which may be modern names for historical games. Dated lists on selected team pages cannot establish current membership. The archive lacks full career records and partial game coverage cannot establish season averages.</p>
       </section>
       {game ? <p className="text-xs text-[var(--text-tertiary)]">Results archive published {game.archivePublishedAt ? date(game.archivePublishedAt) : 'at an unavailable time'}. Player lines are read separately from ESPN.</p> : null}
     </article>

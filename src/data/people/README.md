@@ -1,0 +1,5 @@
+# Sample attribution
+
+`ny-2027.json`, `sa-2027.json`, `finals-2026.json` and the shared `people.json` name index adapt selected tables by Wikipedia contributors. The sources are the [New York roster](https://en.wikipedia.org/w/index.php?title=Template:New_York_Knicks_roster&oldid=1393038758), [San Antonio roster](https://en.wikipedia.org/w/index.php?title=Template:San_Antonio_Spurs_roster&oldid=1392571248) and [2026 Finals](https://en.wikipedia.org/w/index.php?title=2026_NBA_Finals&oldid=1389879573).
+
+Selected fields were converted to JSON, names indexed by article title, and game and team references matched to the local archive. The license applies to the Wikipedia adaptations. Local game and team identifiers link existing archive entries. This notice grants no rights to provider databases, APIs, branding or artwork. Retain this credit and the [CC BY-SA 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/) on the adaptations. See [source notes, dates and scope](../../../docs/REAL_DATA.md).
