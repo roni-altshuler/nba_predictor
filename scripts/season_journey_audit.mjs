@@ -5,19 +5,29 @@ import assert from 'node:assert/strict'
 
 const base = process.env.QA_BASE || 'http://127.0.0.1:3249'
 const json = async path => JSON.parse(await readFile('backend/data/' + path + '.json', 'utf8'))
-const schedule = await json('predictions/game_forecasts')
+// Exercise the served schedule. Raw older exports may still carry late calls.
+const response = await fetch(new URL('/api/v1/games', base))
+assert.equal(response.status, 200)
+const schedule = await response.json()
+for (const game of schedule.games) {
+  assert.ok(Date.parse(schedule.generated_at) < Date.parse(game.date_utc), game.game_id)
+}
 const current = (await json('history/seasons')).seasons[0].season
 const file = await json('history/season_' + current)
 const pregame = await json('history/pregame_' + current).catch(() => ({ games: {} }))
 const recent = file.games.findLast(g => pregame.games[g.id] && g.q_home && !g.ot)
-const browser = await chromium.launch()
+const browser = await chromium.launch({ executablePath: process.env.QA_BROWSER })
 const issues = []
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: width > 500 ? 960 : 844 }, reducedMotion: 'reduce' })
     page.setDefaultTimeout(90000)
     page.on('pageerror', e => issues.push([page.url(),String(e)]))
-    await page.route('**/api/live**', r => r.abort())
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url())
+      return url.origin === new URL(base).origin && !url.pathname.startsWith('/api/live')
+        ? route.continue() : route.abort()
+    })
     async function visit(path) {
       const res = await page.goto(base + path, { waitUntil: 'domcontentloaded' })
       assert.equal(res.status(), 200, path)
@@ -42,6 +52,16 @@ try {
       await page.getByRole('button',{name:'More', exact:true}).click()
       await page.getByRole('dialog').getByRole('link',{name:'Games',exact:true}).waitFor()
       await page.keyboard.press('Escape')
+    }
+    const withheld = schedule.withheld?.find(game => !file.games.some(g => g.id === game.game_id))
+    if (withheld) {
+      assert.equal('p_home' in withheld || 'value' in withheld || 'elo' in withheld.home, false)
+      await visit('/games/' + withheld.game_id)
+      await page.getByRole('heading', { name: 'Forecast unavailable for this update' }).waitFor()
+      assert.equal(await page.locator('#forecast').count(), 0)
+      await scan('withheld')
+      await page.locator('main a[href="/accuracy#published-record"]').click()
+      await page.locator('#published-record').waitFor()
     }
     if (schedule.games.length) {
       await visit('/games/' + schedule.games[0].game_id)

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { TeamLogo } from '@/components/primitives/TeamLogo'
-import type { GameForecast, GameWeek } from '@/lib/artifacts'
+import type { GameForecast, GameWeek, SlateGame } from '@/lib/artifacts'
 import { pct } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -80,7 +80,13 @@ export function WeekCalendar({ week }: { week: GameWeek }) {
  * or a colour alone at this size, where a bar would be four pixels of hue
  * carrying the only number on the chip.
  */
-function GameChip({ game }: { game: GameForecast }) {
+function GameChip({ game }: { game: SlateGame }) {
+  if (!('p_home' in game)) {
+    return <Link href={`/games/${game.game_id}`} className="block rounded-sm p-1.5 text-xs hover:underline">
+      {time(game.date_utc)} · {game.away.abbreviation} at {game.home.abbreviation}
+      <span className="block text-[var(--text-secondary)]">Forecast unavailable</span>
+    </Link>
+  }
   const homeFavoured = game.p_home >= 0.5
   const favourite = homeFavoured ? game.home : game.away
 

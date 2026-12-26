@@ -40,7 +40,7 @@ export function MatchupHeader({ game, generatedAt, trainedThrough, records }: {
         <ProbabilityBar homeLabel={game.home.abbreviation} awayLabel={game.away.abbreviation} pHome={game.p_home} />
       </div>
       <dl className="mt-4 grid gap-3 border-t border-[var(--border-color)] pt-4 text-xs sm:grid-cols-2">
-        <div><dt className="text-[var(--text-tertiary)]">Forecast published</dt><dd className="mt-1 font-numeric">{stamp(generatedAt)}</dd></div>
+        <div><dt className="text-[var(--text-tertiary)]">Forecast generated</dt><dd className="mt-1 font-numeric">{stamp(generatedAt)}</dd></div>
         <div><dt className="text-[var(--text-tertiary)]">Results used through</dt><dd className="mt-1 font-numeric">{stamp(trainedThrough ?? undefined)}</dd></div>
       </dl>
       <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">Pre-game snapshot; injuries and roster changes are not inputs to these probabilities.</p>

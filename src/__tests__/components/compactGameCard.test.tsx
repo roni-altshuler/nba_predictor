@@ -63,3 +63,17 @@ test('compact slate keeps every supplied game instead of truncating after four',
   expect(view.container.querySelectorAll('article[data-game-id]')).toHaveLength(7)
   expect(screen.getAllByRole('link', { name: 'Open game' })).toHaveLength(7)
 })
+
+test('a schedule-only game preserves the score and detail link without a model outlook', () => {
+  const { game_id, date_utc, home, away } = game
+  const fixture = { game_id, date_utc, home, away }
+  const view = render(<CompactGameCard game={fixture} live={overlay({ awayScore: 48, homeScore: 39 })} />)
+  expect(screen.getByText('48')).toBeInTheDocument()
+  expect(screen.getByText('39')).toBeInTheDocument()
+  expect(screen.getByText('Forecast unavailable for this update')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Open game' })).toHaveAttribute('href', '/games/' + game_id)
+  expect(view.container.textContent).not.toMatch(/%|favored|Model outlook|Projected score/)
+  view.rerender(<LiveSlate games={[fixture]} compact />)
+  expect(screen.queryByText('48')).toBeNull()
+  expect(view.container.textContent).not.toMatch(/%|favored|Model outlook|Projected score/)
+})

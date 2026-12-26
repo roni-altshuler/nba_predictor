@@ -11,6 +11,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from backend.services.forecast.cutoff import pregame_tip, timestamp
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'backend' / 'data'
 HISTORY = DATA / 'history'
@@ -43,14 +45,20 @@ def checkpoint(projection, ratings):
 
 def remember_games(saved, schedule, committed):
     """Only retain near-tip calls verifiably committed before the advertised start."""
-    generated = instant(schedule['generated_at'])
-    if generated > committed:
+    generated = timestamp(schedule.get('generated_at'))
+    if generated is None or generated > committed:
         return
+    # An explicit hold or a conflicting in-play duplicate must also win when
+    # recovering older schedules. Never replace an earlier admissible call.
+    blocked = {g['game_id'] for g in schedule.get('withheld', [])}
+    blocked.update(g['game_id'] for g in schedule['games'] if pregame_tip(g, generated) is None)
     for game in schedule['games']:
+        key = game['game_id']
+        if key in blocked:
+            continue
         tip = instant(game['date_utc'])
         if committed >= tip or tip - generated > timedelta(days=3):
             continue
-        key = game['game_id']
         if key in saved and instant(saved[key]['generated_at']) >= generated:
             continue
         saved[key] = dict(home=game['home']['abbreviation'], away=game['away']['abbreviation'],

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useId, useState } from 'react'
 import { RECENT_WINDOW, type RecordedPick } from '@/lib/trackRecord'
 import { stamp } from '@/lib/format'
@@ -50,7 +51,7 @@ function Timeline({ rows }: { rows: RecordedPick[] }) {
     <input id={`${id}-game`} type="range" min={1} max={rows.length} value={Math.min(selected + 1, rows.length)} onChange={e => setSelected(Number(e.target.value) - 1)} className="min-h-[44px] w-full" aria-valuetext={`Game ${point.settledSoFar}: ${stamp(point.actualStart)}. Cumulative ${point.correctSoFar} of ${point.settledSoFar} correct. Recent ${point.recentCorrect} of ${point.recentSettled} correct.`} />
     <output htmlFor={`${id}-game`} className="block rounded-sm border border-[var(--border-color)] p-3 text-sm leading-relaxed text-[var(--text-secondary)]" aria-live="polite">
       <strong className="text-[var(--text-primary)]">{stamp(point.actualStart)}</strong> · {point.away} at {point.home}. Cumulative {percent(point.accuracy!)} · {point.correctSoFar} of {point.settledSoFar} correct. Recent form {percent(point.recentAccuracy!)} · {point.recentCorrect} of {point.recentSettled} (up to {RECENT_WINDOW} settled games). Saved model: {point.version ?? 'unavailable'}.
-      {' '}<a href={`#pick-${point.id}`} className="inline-flex min-h-[44px] items-center text-[var(--accent-info)] underline underline-offset-4">Inspect this pick in the history</a>
+      {' '}<Link href={`#pick-${point.id}`} className="inline-flex min-h-[44px] items-center text-[var(--accent-info)] underline underline-offset-4">Inspect this pick in the history</Link>
     </output>
     <figcaption id={`${id}-caption`} className="mt-3 text-xs leading-relaxed text-[var(--text-tertiary)]">Every point includes all eligible results up to that game. Recent form uses at most the last {RECENT_WINDOW} settled games, including the selected game; its actual count is shown. Partial weeks are not averaged. Lines can fall as well as rise. Version marks indicate a change between recorded calls, not release dates or proof that an update helped. The full history below provides the same counts without using the chart.</figcaption>
   </figure>

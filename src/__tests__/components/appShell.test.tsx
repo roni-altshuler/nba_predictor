@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { AppShell } from '@/components/shell/AppShell'
 
 let mockPathname = '/'
@@ -43,6 +43,20 @@ describe.each([false, true])('More sheet with reduced motion %s', reduced => {
     expect(more).toHaveFocus()
   })
 
+  test('Tab and Shift+Tab keep keyboard access to Games inside the sheet', () => {
+    render(chrome())
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    const panel = screen.getByRole('dialog')
+    const links = within(panel).getAllByRole('link')
+    const games = within(panel).getByRole('link', { name: 'Games' })
+    fireEvent.keyDown(panel, { key: 'Tab', shiftKey: true })
+    expect(links.at(-1)).toHaveFocus()
+    fireEvent.keyDown(document, { key: 'Tab' })
+    expect(games).toHaveFocus()
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
+    expect(links.at(-1)).toHaveFocus()
+  })
+
   test('a shell rerender preserves the focused menu link', () => {
     const view = render(chrome())
     fireEvent.click(screen.getByRole('button', { name: 'More' }))
@@ -51,6 +65,26 @@ describe.each([false, true])('More sheet with reduced motion %s', reduced => {
     link.focus()
     view.rerender(chrome('Updated page'))
     expect(link).toHaveFocus()
+  })
+
+  test('resizing transfers the focused destination from More to the desktop sidebar', () => {
+    const original = window.matchMedia
+    const desktop = Object.assign(new EventTarget(), { matches: false })
+    window.matchMedia = () => desktop as MediaQueryList
+    try {
+      render(chrome())
+      const more = screen.getByRole('button', { name: 'More' })
+      fireEvent.click(more)
+      const link = within(screen.getByRole('dialog')).getByRole('link', { name: 'Ratings' })
+      link.focus()
+      link.blur()
+      desktop.matches = true
+      act(() => { desktop.dispatchEvent(new Event('change')) })
+      expect(more).toHaveAttribute('aria-expanded', 'false')
+      expect(within(screen.getByRole('complementary')).getByRole('link', { name: 'Ratings' })).toHaveFocus()
+    } finally {
+      window.matchMedia = original
+    }
   })
 
   test('navigation closure and exit cleanup preserve destination focus', async () => {
@@ -93,4 +127,15 @@ describe.each([false, true])('More sheet with reduced motion %s', reduced => {
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(focus).not.toHaveBeenCalled()
   })
+})
+
+test('Escape from a season returns focus to the disclosure', () => {
+  render(<AppShell seasons={[{ season: 2026, label: '2025–26', champion: null }]}>Today</AppShell>)
+  const trigger = screen.getByRole('button', { name: 'Show the season list' })
+  fireEvent.click(trigger)
+  const season = screen.getByRole('link', { name: '2025–26' })
+  season.focus()
+  fireEvent.keyDown(season, { key: 'Escape' })
+  expect(trigger).toHaveFocus()
+  expect(trigger).toHaveAttribute('aria-expanded', 'false')
 })

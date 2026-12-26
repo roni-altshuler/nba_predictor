@@ -46,11 +46,13 @@ export function LiveGameStrip({
   dateUtc,
   homeAbbr,
   awayAbbr,
+  scoresOnly = false,
 }: {
   gameId: string
   dateUtc: string
   homeAbbr: string
   awayAbbr: string
+  scoresOnly?: boolean
 }) {
   const [summary, setSummary] = useState<LiveSummary | null>(null)
 
@@ -133,7 +135,7 @@ export function LiveGameStrip({
         </p>
       ) : null}
 
-      {summary.espnHomeWinProbability !== null ? (
+      {!scoresOnly && summary.espnHomeWinProbability !== null ? (
         <p className="mt-3 border-t border-[var(--border-color)] pt-3 text-[11px] leading-relaxed">
           <span className="font-numeric uppercase tracking-[0.12em] text-[var(--accent-info)]">
             ESPN win probability
