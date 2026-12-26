@@ -5,6 +5,7 @@ import {
   getGameForecasts,
   getSeasonProjections,
   groupByWeek,
+  scheduleGames,
 } from '@/lib/artifacts'
 import { stamp } from '@/lib/format'
 import { easternDay } from '@/lib/courtside'
@@ -18,7 +19,8 @@ export default function GamesPage() {
   const forecasts = getGameForecasts()
   const projections = getSeasonProjections()
 
-  if (!forecasts || !forecasts.games.length) {
+  const schedule = forecasts ? scheduleGames(forecasts) : []
+  if (!forecasts || !schedule.length) {
     return (
       <div className="card p-6">
         <h1 className="text-sm">No forecasts published</h1>
@@ -30,7 +32,7 @@ export default function GamesPage() {
     )
   }
 
-  const weeks = groupByWeek(forecasts.games, forecasts.season_start)
+  const weeks = groupByWeek(schedule, forecasts.season_start)
   const anchored = weeks[0]?.anchored ?? false
 
   return (
@@ -39,11 +41,11 @@ export default function GamesPage() {
         <p className="eyebrow">Season {forecasts.season - 1}–{String(forecasts.season).slice(-2)}</p>
         <h1 className="display text-5xl">Game forecasts</h1>
         <p className="mt-3 text-sm text-[var(--text-secondary)]">Open a matchup for predicted scores, team form and win probabilities.</p>
-        <p className="mt-3 font-numeric text-xs text-[var(--text-tertiary)]">Forecast published {stamp(forecasts.generated_at)} · {forecasts.n_games.toLocaleString()} scheduled games</p>
+        <p className="mt-3 font-numeric text-xs text-[var(--text-tertiary)]">Generated {stamp(forecasts.generated_at)} · {forecasts.n_games.toLocaleString()} forecasts for {schedule.length.toLocaleString()} scheduled games</p>
       </header>
 
       <div className="mb-4 flex flex-wrap gap-2"><Link href="/results" className="action">Final scores &amp; reviews →</Link><Link className="action" href="/playoffs">Playoff race</Link></div>
-      <DailySlate games={forecasts.games} initialDay={easternDay(forecasts.games[0].date_utc)} />
+      <DailySlate games={schedule} initialDay={easternDay(schedule[0].date_utc)} />
 
       <SeasonCalendar weeks={weeks} />
 

@@ -121,6 +121,14 @@ export interface GameForecast {
   value?: ValueSurface
 }
 
+/** Identity and scheduling only. Never carry a withheld prediction into a client prop. */
+export interface WithheldGame extends Pick<GameForecast, 'game_id' | 'date_utc' | 'season_type' | 'phase'> {
+  home: Omit<GameSide, 'elo'>
+  away: Omit<GameSide, 'elo'>
+}
+
+export type SlateGame = GameForecast | WithheldGame
+
 export interface GameForecasts {
   season: number
   /** First regular-season tip-off, played or scheduled. Anchors week 1. */
@@ -135,6 +143,13 @@ export interface GameForecasts {
   n_flagged: number
   min_edge: number
   games: GameForecast[]
+  withheld?: WithheldGame[]
+}
+
+/** Only schedule views opt into fixtures without an eligible probability. */
+export function scheduleGames(forecasts: GameForecasts): SlateGame[] {
+  return [...forecasts.games, ...(forecasts.withheld ?? [])]
+    .sort((a, b) => Date.parse(a.date_utc) - Date.parse(b.date_utc))
 }
 
 export interface PowerRating {
@@ -396,7 +411,7 @@ export interface GameWeek {
   week: number
   start: string
   end: string
-  days: Array<[string, GameForecast[]]>
+  days: Array<[string, SlateGame[]]>
   games: number
   anchored: boolean
 }
@@ -423,7 +438,7 @@ function addDays(day: string, count: number): string {
 }
 
 export function groupByWeek(
-  games: GameForecast[],
+  games: SlateGame[],
   seasonStart?: string | null,
 ): GameWeek[] {
   const days = groupByDay(games)
@@ -457,8 +472,8 @@ export function groupByWeek(
 }
 
 /** Games grouped by their Eastern calendar date, in schedule order. */
-export function groupByDay(games: GameForecast[]): Array<[string, GameForecast[]]> {
-  const buckets = new Map<string, GameForecast[]>()
+export function groupByDay(games: SlateGame[]): Array<[string, SlateGame[]]> {
+  const buckets = new Map<string, SlateGame[]>()
   for (const game of games) {
     // Bucketed on the US Eastern day, matching how the league itself talks
     // about a slate. A UTC bucket splits a normal evening across two dates.

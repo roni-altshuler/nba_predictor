@@ -18,10 +18,12 @@ import json
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+
+from backend.services.forecast.cutoff import split_forecasts
 
 logger = logging.getLogger(__name__)
 
@@ -103,6 +105,20 @@ def ratings() -> Dict[str, Any]:
     return _require(PREDICTIONS / "power_ratings.json", "power ratings")
 
 
+def _game_slate():
+    payload = _require(PREDICTIONS / "game_forecasts.json", "game forecasts")
+    if (not isinstance(payload, dict) or not isinstance(payload.get("games"), list)
+            or type(payload.get("season")) is not int or not isinstance(payload.get("model_version"), str)):
+        raise HTTPException(status_code=503, detail="Invalid forecast publication")
+    withheld = payload.get("withheld")
+    try:
+        rows, schedule = split_forecasts(payload["games"], payload.get("generated_at"),
+                                         withheld if isinstance(withheld, list) else [])
+    except ValueError as exc:
+        raise HTTPException(status_code=503, detail="Invalid forecast publication") from exc
+    return payload, rows, schedule
+
+
 @app.get("/v1/games")
 def games(
     limit: int = Query(100, ge=1, le=2000),
@@ -110,19 +126,20 @@ def games(
     team: Optional[str] = Query(None, description="filter by abbreviation"),
     flagged_only: bool = Query(False, description="only games with a value flag"),
 ) -> Dict[str, Any]:
-    """Upcoming game forecasts, with the value surface where priced."""
-    payload = _require(PREDICTIONS / "game_forecasts.json", "game forecasts")
-    rows: List[Dict[str, Any]] = payload.get("games", [])
+    """Page eligible forecasts. The separate withheld list has no estimates or prices."""
+    payload, rows, withheld = _game_slate()
 
     if team:
         wanted = team.upper()
-        rows = [
-            g
-            for g in rows
-            if g["home"]["abbreviation"] == wanted or g["away"]["abbreviation"] == wanted
-        ]
+
+        def matches(g):
+            return g["home"]["abbreviation"] == wanted or g["away"]["abbreviation"] == wanted
+
+        rows = [g for g in rows if matches(g)]
+        withheld = [g for g in withheld if matches(g)]
     if flagged_only:
         rows = [g for g in rows if (g.get("value") or {}).get("flagged")]
+        withheld = []
 
     window = rows[offset : offset + limit]
     return {
@@ -130,17 +147,22 @@ def games(
         "generated_at": payload.get("generated_at"),
         "model_version": payload.get("model_version"),
         "total": len(rows),
+        "n_games": len(rows),
+        "n_priced": sum(1 for g in rows if g.get("value")),
+        "n_flagged": sum(1 for g in rows if (g.get("value") or {}).get("flagged")),
         "offset": offset,
         "limit": limit,
         "games": window,
+        "withheld": withheld,
     }
 
 
 @app.get("/v1/games/{game_id}")
 def game(game_id: str) -> Dict[str, Any]:
-    payload = _require(PREDICTIONS / "game_forecasts.json", "game forecasts")
-    for row in payload.get("games", []):
-        if str(row.get("game_id")) == str(game_id):
+    """Return the eligible forecast or only the schedule if the cutoff was missed."""
+    _, rows, withheld = _game_slate()
+    for row in rows + withheld:
+        if row["game_id"] == game_id:
             return row
     raise HTTPException(status_code=404, detail=f"no forecast for game {game_id}")
 

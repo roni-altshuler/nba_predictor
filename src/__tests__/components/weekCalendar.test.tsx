@@ -78,3 +78,12 @@ describe('WeekCalendar', () => {
     ).toBeInTheDocument()
   })
 })
+
+it('retains the detail link without implying a favorite for withheld fixtures', () => {
+  const { game_id, home, away, date_utc } = game('held', '2026-10-21T00:00:00+00:00')
+  const week: GameWeek = { ...WEEK, days: [['2026-10-20', [{ game_id, home, away, date_utc }]]], games: 1 }
+  render(<WeekCalendar week={week} />)
+  const link = screen.getByRole('link', { name: /AWY at HOM.*Forecast unavailable/ })
+  expect(link).toHaveAttribute('href', '/games/held')
+  expect(link.textContent).not.toMatch(/%|favoured/)
+})

@@ -189,6 +189,10 @@
 }
 
 html { scroll-behavior: smooth; }
+@media (max-width: 767px) {
+  /* Keep the focused game control clear of the fixed navigation. */
+  html { scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
 
 body {
   background-color: var(--background);

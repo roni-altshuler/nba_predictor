@@ -16,6 +16,7 @@ import {
   getPowerRatings,
   getSeasonProjections,
   groupByDay,
+  scheduleGames,
 } from '@/lib/artifacts'
 import { dayLabel, pct, stamp } from '@/lib/format'
 import { getGameContext } from '@/lib/history'
@@ -32,7 +33,7 @@ export default function HomePage() {
   const projections = getSeasonProjections()
   const ratings = getPowerRatings()
 
-  const days = forecasts ? groupByDay(forecasts.games) : []
+  const days = forecasts ? groupByDay(scheduleGames(forecasts)) : []
   const nextDay = days[0]
   const liveRecord = getLiveRecord()
   const report = buildTrackRecord(liveRecord, getForecastHistory(), forecasts?.season)
@@ -153,7 +154,7 @@ export default function HomePage() {
           {' '}Preseason exhibition forecasts are unavailable here.
           {liveRecord?.season === forecasts.season && liveRecord.n === 0 ? ' No settled regular-season forecasts yet.' : ''}
         </p> : null}
-          <p className="pb-2 leading-relaxed">Published {stamp(forecasts!.generated_at)} · results used through {stamp(forecasts!.trained_through ?? undefined)}.
+          <p className="pb-2 leading-relaxed">Generated {stamp(forecasts!.generated_at)} · results used through {stamp(forecasts!.trained_through ?? undefined)}.
             {' '}Confirmed live and final scores come from the score feed. <Link href="/accuracy" className="text-[var(--accent-info)] underline underline-offset-4">Model record</Link>.</p>
         </details>
       </section> : <EmptyState />}
@@ -163,9 +164,9 @@ export default function HomePage() {
           <h2 className="text-2xl">Playoff bubble</h2>
           <Link href="/playoffs" className={sectionLink}>All teams →</Link>
         </div>
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {['Eastern Conference','Western Conference'].map(conf => <div key={conf} className="card p-4">
-            <div className="eyebrow mb-2 flex justify-between"><span>{conf}</span><span>Make playoffs</span></div>
+            <div className="eyebrow mb-2 flex flex-wrap justify-between gap-x-2"><span>{conf}</span><span>Make playoffs</span></div>
             {projections.teams.filter(t => t.conference === conf).sort((a,b) => b.p_playoffs-a.p_playoffs || b.wins-a.wins).slice(6,10).map((t,i) => {
               const mark = brand.get(t.team_id)
               if (!mark) return null

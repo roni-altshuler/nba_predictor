@@ -117,7 +117,7 @@ export function AppShell({
             Hardwood
           </span>
         </Link>
-        <nav className="side-links flex flex-1 flex-col gap-px overflow-y-auto p-3">
+        <nav id="desktop-navigation" className="side-links flex flex-1 flex-col gap-px overflow-y-auto p-3">
           {NAV.map((item) =>
             item.menu ? (
               <SeasonsMenu
@@ -284,20 +284,47 @@ function MoreSheet({
   onNavigate: () => void
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
+  const focusedHref = useRef(MOBILE_MORE[0].href)
   const isPresent = useIsPresent()
 
   useEffect(() => {
     if (!isPresent) return
+    // Rotation can hide the sheet before the media event, leaving focus on body.
+    const desktop = window.matchMedia?.('(min-width: 768px)')
+    function closeIfDesktop() {
+      if (!desktop?.matches) return
+      onNavigate()
+      document.querySelector<HTMLAnchorElement>(
+        `#desktop-navigation a[href="${focusedHref.current}"]`,
+      )?.focus()
+    }
+    if (desktop?.matches) return closeIfDesktop()
+    desktop?.addEventListener('change', closeIfDesktop)
     panelRef.current?.focus({ preventScroll: true })
     function onKey(event: KeyboardEvent) {
+      if (desktop?.matches) return
       if (event.key === 'Escape') {
         event.preventDefault()
         onDismiss()
+      } else if (event.key === 'Tab') {
+        const panel = panelRef.current
+        const links = panel?.querySelectorAll<HTMLAnchorElement>('a[href]')
+        if (!panel || !links?.length) return
+        const first = links[0], last = links[links.length - 1]
+        const active = document.activeElement
+        if (active === panel || !panel.contains(active) || active === (event.shiftKey ? first : last)) {
+          event.preventDefault()
+          const next = event.shiftKey ? last : first
+          next.focus()
+        }
       }
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [isPresent, onDismiss])
+    return () => {
+      desktop?.removeEventListener('change', closeIfDesktop)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [isPresent, onDismiss, onNavigate])
 
   return (
     <div
@@ -324,7 +351,7 @@ function MoreSheet({
         aria-modal="true"
         aria-label="More pages"
         tabIndex={-1}
-        className="absolute bottom-[calc(52px+env(safe-area-inset-bottom,0px))] left-0 right-0 border-t border-[var(--border-color)] bg-[var(--nav-bg)] p-3 outline-none"
+        className="absolute bottom-[calc(59px+env(safe-area-inset-bottom,0px))] left-0 right-0 max-h-[calc(100dvh-59px-env(safe-area-inset-bottom,0px))] overflow-y-auto overscroll-contain border-t border-[var(--border-color)] bg-[var(--nav-bg)] p-3 outline-none"
         initial={reduced ? false : { y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={reduced ? undefined : { y: 24, opacity: 0 }}
@@ -336,6 +363,7 @@ function MoreSheet({
               key={item.href}
               href={item.href}
               onClick={onNavigate}
+              onFocus={() => { focusedHref.current = item.href }}
               tabIndex={isPresent ? undefined : -1}
               aria-current={isActive(pathname, item.href) ? 'page' : undefined}
               className={cn(
@@ -373,6 +401,7 @@ function SeasonsMenu({
 }) {
   const inside = isActive(pathname, item.href)
   const [open, setOpen] = useState(inside)
+  const toggle = useRef<HTMLButtonElement>(null)
 
   // Follow the route: navigating into the archive opens the list, and
   // navigating away closes it rather than leaving it hanging open over an
@@ -386,7 +415,9 @@ function SeasonsMenu({
   useEffect(() => {
     if (!open) return
     function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key !== 'Escape') return
+      if (document.activeElement?.closest('#seasons-menu')) toggle.current?.focus()
+      setOpen(false)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -431,6 +462,7 @@ function SeasonsMenu({
         </Link>
         <button
           type="button"
+          ref={toggle}
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="seasons-menu"

@@ -16,17 +16,16 @@ import { easternDay } from '@/lib/courtside'
 import { GameOutlook } from '@/components/forecast/GameOutlook'
 import { InjuryReport } from '@/components/schedule/InjuryReport'
 import { ShootingContextSection } from '@/components/scouting/ShootingContextSection'
-import { getGameForecasts } from '@/lib/artifacts'
+import { getGameForecasts, scheduleGames } from '@/lib/artifacts'
 import {
   getEspnBoxScore,
   getEspnInjuries,
   getEspnWinProbability,
   type GameBoxScore,
-  type TeamBoxScore,
   type InjuryReportData,
   type WinProbability,
 } from '@/lib/espn'
-import { moneyline, num, pct, signed, spread } from '@/lib/format'
+import { gameDate, gameTime, moneyline, num, pct, signed, spread, stamp } from '@/lib/format'
 import {
   SEASON_TYPE_LABEL,
   formFor,
@@ -42,6 +41,7 @@ import {
   type Meeting,
   type SeasonFile,
 } from '@/lib/history'
+import { resolveTeamTotals } from '@/lib/teamTotals'
 import { cn } from '@/lib/utils'
 
 export const dynamic = 'force-static'
@@ -64,7 +64,7 @@ export function generateStaticParams() {
   // Prerender only the upcoming slate — the pages anyone is actually
   // browsing before the season starts. Everything else renders on request.
   const forecasts = getGameForecasts()
-  return (forecasts?.games ?? []).slice(0, 60).map((g) => ({ id: g.game_id }))
+  return (forecasts ? scheduleGames(forecasts) : []).slice(0, 60).map((g) => ({ id: g.game_id }))
 }
 
 export async function generateMetadata({
@@ -82,6 +82,7 @@ export async function generateMetadata({
   }
   const forecasts = getGameForecasts()
   const upcoming = forecasts?.games.find((g) => g.game_id === id)
+    ?? forecasts?.withheld?.find((g) => g.game_id === id)
   if (upcoming) {
     return { title: `${upcoming.away.abbreviation} at ${upcoming.home.abbreviation}` }
   }
@@ -141,6 +142,30 @@ export default async function GamePage({
     return <UpcomingGame game={upcoming} injuries={injuries}
       gameSeason={forecasts.season}
       generatedAt={forecasts.generated_at} trainedThrough={forecasts.trained_through} />
+  }
+
+  const fixture = forecasts?.withheld?.find((g) => g.game_id === id)
+  if (fixture && forecasts) {
+    return <div>
+      <BackLink href={`/games?date=${easternDay(fixture.date_utc)}`} label="Daily slate" />
+      <header className="my-6">
+        <p className="eyebrow">Listed start · {gameDate(fixture.date_utc)} · {gameTime(fixture.date_utc)}</p>
+        <h1 className="mt-2 text-3xl">{fixture.away.name} at {fixture.home.name}</h1>
+      </header>
+      <LiveGameStrip scoresOnly gameId={id} dateUtc={fixture.date_utc}
+        homeAbbr={fixture.home.abbreviation} awayAbbr={fixture.away.abbreviation} />
+      <section className="card p-5">
+        <h2 className="text-xl">Forecast unavailable for this update</h2>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed text-[var(--text-secondary)]">
+          We could not verify that the {stamp(forecasts.generated_at)} update was made before tip-off.
+          Any earlier saved pick stays in the model record.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link className="action" href="/accuracy#published-record">Model record →</Link>
+          <Link className="action" href="/results">Results →</Link>
+        </div>
+      </section>
+    </div>
   }
 
   notFound()
@@ -256,6 +281,11 @@ function PlayedGame({
   winProbability?: WinProbability | null
 }) {
   const teams = teamMetaFromStandings(standings)
+  const totals = resolveTeamTotals(game, seasonFile, box)
+  // Do not repeat rejected summary totals in the player table footers.
+  const playerBox = box && !totals.provider
+    ? { ...box, teams: box.teams.map(team => ({ ...team, totals: {} })) }
+    : box
   const homeWon = game.home_score > game.away_score
   const margin = Math.abs(game.home_score - game.away_score)
   // The head-to-head surface knows current franchises only, so an archived
@@ -378,27 +408,30 @@ function PlayedGame({
 
       </details>
 
-      {box ? (
-        <>
-          <TeamComparison box={box} />
-          <PlayerBoxScores box={box} gameDate={game.date} />
-        </>
+      {totals.conflict && (
+        <p className="mb-2 text-xs text-[var(--accent-warn)]">
+          ESPN team totals conflict with the archived game and have been omitted.
+        </p>
+      )}
+      {totals.provider ? (
+        <TeamComparison {...totals.provider} />
+      ) : totals.stored ? (
+        <div className="mb-6">
+          <BoxScore game={game} />
+        </div>
+      ) : null}
+
+      {playerBox ? (
+        <PlayerBoxScores box={playerBox} gameDate={game.date} />
       ) : (
-        <>
-          <section id="player-box-scores" className="card mb-6 scroll-mt-20 p-4">
-            <h2 className="text-sm">No player box score</h2>
-            <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-              Player lines are read from ESPN when this page is built and the
-              request did not come back — the result, periods and forecast
-              above are unaffected.
-            </p>
-          </section>
-          {game.box_home && game.box_away ? (
-            <div className="mb-6">
-              <BoxScore game={game} />
-            </div>
-          ) : null}
-        </>
+        <section id="player-box-scores" className="card mb-6 scroll-mt-20 p-4">
+          <h2 className="text-sm">No player box score</h2>
+          <p className="mt-2 text-[11px] leading-relaxed text-[var(--text-tertiary)]">
+            Player lines are read from ESPN when this page is built and the
+            request did not come back — the result, periods and forecast
+            above are unaffected.
+          </p>
+        </section>
       )}
 
       <SeriesHistory away={game.away} home={game.home} excludeId={game.id} />
@@ -511,7 +544,7 @@ function RecordedForecast({
   )
 }
 
-/** Warehouse box columns, used only when ESPN cannot be reached. */
+/** Stored box columns for games without usable summary totals. */
 const BOX_ROWS: Array<[string, string]> = [
   ['fgm', 'FG made'], ['fga', 'FG att'], ['fg3m', '3P made'], ['fg3a', '3P att'],
   ['ftm', 'FT made'], ['fta', 'FT att'], ['reb', 'Rebounds'],
@@ -519,29 +552,7 @@ const BOX_ROWS: Array<[string, string]> = [
   ['blk', 'Blocks'], ['tov', 'Turnovers'], ['pf', 'Fouls'],
 ]
 
-/**
- * Team totals, side by side, from the SUMMARY endpoint.
- *
- * **This replaced a table that had one row in it.** The warehouse's team
- * columns were parsed with the summary endpoint's stat names while the
- * warehouse is built from the scoreboard, which spells them differently —
- * exactly one column matched, `assists`, so every archived game rendered a
- * "team box score" consisting of the assist count. The loader is fixed for
- * future ingests, but the complete set was already arriving here with the
- * player lines, so this reads it from there and needs no re-ingest at all.
- *
- * The percentage rows are derived from made and attempted rather than read
- * from the feed's own `FG%`, so a shooting line and its percentage can never
- * disagree on the same row.
- */
-function TeamComparison({ box }: { box: GameBoxScore }) {
-  if (box.teams.length < 2) return null
-  const [first, second] = box.teams
-  const labels = first.labels.filter(
-    (label) => label !== 'MIN' && label !== '+/-',
-  )
-  if (!labels.length) return null
-
+function TeamComparison({ away: first, home: second, labels }: NonNullable<ReturnType<typeof resolveTeamTotals>['provider']>) {
   const shooting: Array<[string, string]> = [
     ['FG', 'Field goals'],
     ['3PT', 'Three-pointers'],
@@ -568,7 +579,6 @@ function TeamComparison({ box }: { box: GameBoxScore }) {
             {labels.map((label) => {
               const a = first.totals[label]
               const b = second.totals[label]
-              if (a === undefined && b === undefined) return null
               const shot = shooting.find(([key]) => key === label)
               return (
                 <tr key={label}>
@@ -589,6 +599,7 @@ function TeamComparison({ box }: { box: GameBoxScore }) {
           </tbody>
         </table>
       </div>
+      <p className="mt-2 text-[11px] text-[var(--text-tertiary)]">Source · ESPN game summary</p>
     </section>
   )
 }
@@ -641,9 +652,7 @@ function BoxScore({ game }: { game: Pick<ArchiveGame, 'home' | 'away' | 'box_hom
         </table>
       </div>
       <p className="mt-2 text-[11px] text-[var(--text-tertiary)]">
-        From the stored warehouse columns, which the scoreboard fills only
-        partly — the complete set arrives from ESPN when that request
-        succeeds.
+        Source · Stored game box score
       </p>
     </section>
   )

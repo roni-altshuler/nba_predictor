@@ -4,8 +4,9 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 
+import { CompactGameCard } from '@/components/forecast/CompactGameCard'
 import { GameCard } from '@/components/forecast/GameCard'
-import type { GameForecast } from '@/lib/artifacts'
+import type { SlateGame } from '@/lib/artifacts'
 import { easternDay } from '@/lib/courtside'
 import { competition, competitions, includesGame } from '@/lib/competitions'
 import { dayLabel } from '@/lib/format'
@@ -33,7 +34,7 @@ function SlateUrlSync({ restore }: { restore: () => void }) {
 }
 
 /** One published day's games, with a shareable date/team and real history entries. */
-export function DailySlate({ games, initialDay }: { games: GameForecast[]; initialDay: string }) {
+export function DailySlate({ games, initialDay }: { games: SlateGame[]; initialDay: string }) {
   const [selection, setSelection] = useState({ day: initialDay, team: '', stage: '' })
   const [ready, setReady] = useState(false)
   const stages = useMemo(() => Object.entries(competitions).filter(([key]) =>
@@ -68,7 +69,7 @@ export function DailySlate({ games, initialDay }: { games: GameForecast[]; initi
     setSelection({ day, team, stage })
   }
   const byDay = useMemo(() => {
-    const groups = new Map<string, GameForecast[]>()
+    const groups = new Map<string, SlateGame[]>()
     for (const game of games) {
       if (!includesGame(selection.stage, competition(game.season_type, game.phase), game.phase ?? '')) continue
       if (selection.team && ![game.home.abbreviation, game.away.abbreviation].includes(selection.team)) continue
@@ -139,7 +140,9 @@ export function DailySlate({ games, initialDay }: { games: GameForecast[]; initi
         <p className="font-numeric text-xs text-[var(--text-secondary)]">{slate.length} published {slate.length === 1 ? 'game' : 'games'}{selection.team ? ` · ${selection.team}` : ''}</p>
       </div>
       {slate.length ? <div className="grid gap-4 lg:grid-cols-2">
-        {slate.map(game => <GameCard key={game.game_id} game={game} />)}
+        {slate.map(game => 'p_home' in game
+          ? <GameCard key={game.game_id} game={game} />
+          : <CompactGameCard key={game.game_id} game={game} />)}
       </div> : <div className="card p-6">
         <h3 className="text-sm">No published games in this view</h3>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">This snapshot has no {selection.team ? `${selection.team} ` : ''}fixtures for this date.</p>
@@ -149,7 +152,7 @@ export function DailySlate({ games, initialDay }: { games: GameForecast[]; initi
           {selection.team && <button type="button" className={control} onClick={() => select(selection.day, '')}>Show all teams</button>}
         </div>
       </div>}
-      <p className="mt-3 text-xs text-[var(--text-tertiary)]">Published pre-game probabilities. This slate does not imply live scores or confirmed player availability.</p>
+      <p className="mt-3 text-xs text-[var(--text-tertiary)]">Only forecasts generated before the listed start are shown. Scores and lineups may be unavailable.</p>
     </section>
   )
 }

@@ -7,9 +7,9 @@ Writes into `backend/data/predictions/`:
 
 * `season_projections.json` — every franchise's projected record, seed
   distribution, playoff/conference/championship odds
-* `game_forecasts.json`     — every remaining scheduled game: win
-  probability, expected margin and total, and the value surface where a
-  price exists
+* `game_forecasts.json`     — eligible pregame probabilities, expected
+  margins and totals, prices where available, and a separate list of
+  withheld fixtures containing only schedule metadata
 * `power_ratings.json`      — current Elo, for the ratings page
 * `playoff_bracket.json`    — the projected postseason: the modal occupant
   of each seed, the four first-round series priced by exact enumeration, and
@@ -63,7 +63,8 @@ from backend.services.data.warehouse import (
 from backend.services.data.espn_loader import NBA_COMPETITION_ID
 from backend.services.espn.client import current_season
 from backend.services.forecast.version import model_version
-from backend.services.forecast.history import read_history, utc
+from backend.services.forecast.cutoff import pregame_tip, split_forecasts, timestamp
+from backend.services.forecast.history import read_history
 from backend.services.playoffs.projection import (
     assign_projected_seeds,
     project_first_round,
@@ -422,6 +423,8 @@ def record_provenance(
     thing it can honestly attest to, and closing line value has to measure
     from a price somebody could actually have taken.
     """
+    generated = timestamp(generated_at)
+    games = [g for g in games if pregame_tip(g, generated) is not None]
     stamped = [
         {
             "fixture_uid": game["game_id"],
@@ -491,6 +494,7 @@ def append_forecast_log(
     payload = _read_log(path)
     forecasts: Dict[str, Dict] = payload.setdefault("forecasts", {})
 
+    generated = timestamp(generated_at)
     added = 0
     for game in games:
         game_id = str(game["game_id"])
@@ -498,7 +502,7 @@ def append_forecast_log(
             continue
         # A forecast stamped after tip-off is not a forecast. It cannot be
         # scored as one later, so it is not written as one now.
-        if utc(generated_at) >= utc(game["date_utc"]):
+        if pregame_tip(game, generated) is None:
             continue
         value = game.get("value") or {}
         forecasts[game_id] = {
@@ -614,7 +618,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         for tid, info in franchises.items()
     }
 
-    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     config = {
         "features": list(FEATURE_NAMES),
         "feature_pipeline": "season-boundary-and-schedule-v2",
@@ -644,7 +647,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         teams=teams_for_sim,
         standings=standings,
         remaining=[(g["home_team_id"], g["away_team_id"]) for g in remaining],
-        generated_at=generated_at,
+        generated_at="",  # Stamp the completed slate and simulation together below.
     )
 
     out_dir = Path(args.out_dir)
@@ -661,13 +664,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         return 1
 
+    # In-progress fixtures still contribute to later games' rest and load.
+    # A fixture without a usable time cannot be placed on that timeline.
+    dated = [f for f in fixtures if timestamp(f.get("date_utc")) is not None]
+    estimates = forecast_games(model, builder, dated, franchises, train_X)
+    generated_at = datetime.now(timezone.utc).isoformat()
+    result.generated_at = generated_at
+    games, withheld = split_forecasts(estimates, generated_at)
+
     projections = result.as_dict()
     projections["model_version"] = version
     projections["config"] = config
     projections["measured"] = _measured_block()
     projections["ingestion"] = read_status()
 
-    games = forecast_games(model, builder, fixtures, franchises, train_X)
     priced = sum(1 for g in games if g.get("value"))
     flagged = sum(1 for g in games if (g.get("value") or {}).get("flagged"))
     # The append-only half. Everything above is overwritten next run; this is
@@ -713,6 +723,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             "n_flagged": flagged,
             "min_edge": MIN_EDGE,
             "games": games,
+            "withheld": withheld,
         },
     )
 

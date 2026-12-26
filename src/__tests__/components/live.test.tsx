@@ -311,6 +311,23 @@ describe('LiveGameStrip', () => {
     unmount()
   })
 
+  it('keeps the live score without referring to a withheld pregame estimate', async () => {
+    jest.setSystemTime(new Date('2026-10-20T23:45:00Z'))
+    ;(global.fetch as jest.Mock).mockResolvedValue(jsonResponse({
+      header: { id: '401800001', competitions: [{
+        status: { period: 2, type: { state: 'in', completed: false } },
+        competitors: [{ homeAway: 'home', score: '40' }, { homeAway: 'away', score: '45' }],
+      }] },
+      winprobability: [{ homeWinPercentage: 0.44, playId: '1' }],
+    }))
+    const { unmount } = render(<LiveGameStrip scoresOnly gameId="401800001"
+      dateUtc="2026-10-20T23:00:00Z" homeAbbr="BOS" awayAbbr="DET" />)
+    await act(async () => {})
+    expect(screen.getByText('DET 45 – 40 BOS')).toBeInTheDocument()
+    expect(screen.queryByText(/win probability|forecast below|44.0%/i)).toBeNull()
+    unmount()
+  })
+
   it('shows the archive hand-off line after the final buzzer, then stops polling', async () => {
     jest.setSystemTime(new Date('2026-10-21T02:30:00Z'))
     ;(global.fetch as jest.Mock).mockResolvedValue(

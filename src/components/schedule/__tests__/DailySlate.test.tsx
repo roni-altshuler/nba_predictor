@@ -79,3 +79,13 @@ test('competition navigation finds an upcoming playoff game and keeps the filter
   expect(window.location.search).toContain('competition=finals')
   expect(screen.getByRole('link', {name: new RegExp(finals.away.name)})).toHaveAttribute('href', '/games/future-final')
 })
+
+test('the only game on a filtered day stays navigable even if its forecast missed tip', () => {
+  const { game_id, date_utc, home, away } = games[0]
+  window.history.replaceState(null, '', '/games?date=2026-10-20&team=BOS')
+  const view = render(<DailySlate games={[{ game_id, date_utc, home, away }]} initialDay="2026-10-20" />)
+  expect(screen.getByText('1 published game · BOS')).toBeInTheDocument()
+  expect(screen.getByText('Forecast unavailable for this update')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Open game' })).toHaveAttribute('href', '/games/' + game_id)
+  expect(view.container.textContent).not.toMatch(/%|favored|Model outlook|Projected score/)
+})
