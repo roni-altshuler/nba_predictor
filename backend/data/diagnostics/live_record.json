@@ -1,63 +1,63 @@
 {
-  "n": 453,
+  "n": 458,
   "basis": "live",
   "note": "Every forecast below was written to the warehouse before its tip-off, and this is the earliest such forecast for each game. It is NOT the walk-forward on the same page and the two are never merged.",
   "first_tipoff": "2026-10-20T19:00:00+00:00",
-  "last_tipoff": "2026-12-24T03:30:00+00:00",
-  "median_lead_hours": 2193.85,
+  "last_tipoff": "2026-12-26T03:30:00+00:00",
+  "median_lead_hours": 2216.85,
   "model": {
-    "n": 453,
-    "brier": 0.2380237391130309,
-    "log_loss": 0.6709723174141622,
-    "accuracy": 0.6026490066225165,
-    "ece": 0.05424214790286979,
-    "mean_predicted": 0.5384716754966887,
-    "base_rate": 0.5033112582781457
+    "n": 458,
+    "brier": 0.23806477086372488,
+    "log_loss": 0.6710329287353404,
+    "accuracy": 0.6026200873362445,
+    "ece": 0.05545721834061133,
+    "mean_predicted": 0.5384409737991266,
+    "base_rate": 0.5
   },
   "margin": {
-    "n": 453,
-    "mae": 11.843315673289183,
-    "rmse": 15.13782766747152,
-    "bias": 0.8534128035320089,
-    "median_ae": 9.675,
-    "mean_actual": 0.9845474613686535,
-    "mean_predicted": 1.8379602649006623
+    "n": 458,
+    "mae": 11.895558951965066,
+    "rmse": 15.229768596618605,
+    "bias": 0.846890829694323,
+    "median_ae": 9.6735,
+    "mean_actual": 0.9890829694323144,
+    "mean_predicted": 1.8359737991266376
   },
   "total": {
-    "n": 453,
-    "mae": 15.425871964679912,
-    "rmse": 19.245843334372598,
-    "bias": 2.9431788079470205,
-    "median_ae": 13.580000000000013,
-    "mean_actual": 225.14790286975716,
-    "mean_predicted": 228.09108167770418
+    "n": 458,
+    "mae": 15.430764192139739,
+    "rmse": 19.24256490565828,
+    "bias": 3.0168340611353717,
+    "median_ae": 13.590000000000003,
+    "mean_actual": 225.03711790393012,
+    "mean_predicted": 228.05395196506552
   },
   "paired_vs_market": {
-    "n": 453,
+    "n": 458,
     "devig": "shin",
     "model": {
-      "n": 453,
-      "brier": 0.2380237391130309,
-      "log_loss": 0.6709723174141622,
-      "accuracy": 0.6026490066225165,
-      "ece": 0.05424214790286979,
-      "mean_predicted": 0.5384716754966887,
-      "base_rate": 0.5033112582781457
+      "n": 458,
+      "brier": 0.23806477086372488,
+      "log_loss": 0.6710329287353404,
+      "accuracy": 0.6026200873362445,
+      "ece": 0.05545721834061133,
+      "mean_predicted": 0.5384409737991266,
+      "base_rate": 0.5
     },
     "market": {
-      "n": 453,
-      "brier": 0.20954369424356417,
-      "log_loss": 0.6045952829131799,
-      "accuracy": 0.6600441501103753,
-      "ece": 0.05610366313988612,
-      "mean_predicted": 0.5375664098790905,
-      "base_rate": 0.5033112582781457
+      "n": 458,
+      "brier": 0.20962805932788509,
+      "log_loss": 0.6048187558948203,
+      "accuracy": 0.6593886462882096,
+      "ece": 0.05902675509263605,
+      "mean_predicted": 0.5374167644220238,
+      "base_rate": 0.5
     },
-    "gap_to_market": 0.02848,
+    "gap_to_market": 0.02844,
     "bootstrap": {
-      "mean_diff": 0.02848,
-      "ci_low": 0.01747,
-      "ci_high": 0.03941,
+      "mean_diff": 0.02844,
+      "ci_low": 0.01737,
+      "ci_high": 0.03959,
       "iterations": 5000
     },
     "verdict": "market_better"
@@ -99,13 +99,13 @@
     {
       "model_version": "2026.08.1+943bde8b",
       "horizon": "over_7_days",
-      "n": 422,
-      "brier": 0.235286352725,
-      "log_loss": 0.6645188417130271,
-      "accuracy": 0.6113744075829384,
-      "ece": 0.046450876777251175,
-      "mean_predicted": 0.539920644549763,
-      "base_rate": 0.5071090047393365
+      "n": 427,
+      "brier": 0.2353624170663536,
+      "log_loss": 0.6646594210188943,
+      "accuracy": 0.6112412177985949,
+      "ece": 0.04784539344262293,
+      "mean_predicted": 0.5398707470725995,
+      "base_rate": 0.5035128805620609
     },
     {
       "model_version": "2026.08.1+dc61ab3b",
@@ -132,13 +132,13 @@
     "note": "CLV, not profit, is the headline. At this sample size realised return is dominated by variance and says close to nothing about whether an edge existed; whether the price moved toward us converges far sooner. ROI is printed for completeness and should not be read as a result."
   },
   "season": 2027,
-  "generated_at": "2026-12-25T17:31:38+00:00",
+  "generated_at": "2026-12-26T16:48:15+00:00",
   "coverage": {
-    "settled_games": 453,
-    "scored_games": 453,
+    "settled_games": 458,
+    "scored_games": 458,
     "without_eligible_forecast": 0,
     "without_eligible_forecast_ids": [],
-    "pending_forecasts": 778
+    "pending_forecasts": 773
   },
   "games": [
     {
@@ -7840,6 +7840,91 @@
       "home_won": true,
       "margin": 5,
       "total": 223,
+      "clv": null
+    },
+    {
+      "game_id": "401909097",
+      "tipoff_utc": "2026-12-25T17:00:00+00:00",
+      "generated_at": "2026-08-16T15:09:09+00:00",
+      "model_version": "2026.08.1+943bde8b",
+      "home_team": "NY",
+      "away_team": "SA",
+      "lead_hours": 3145.85,
+      "p_home": 0.625619,
+      "exp_margin": 4.544,
+      "exp_total": 216.14,
+      "date_utc": "2026-12-25T17:00:00+00:00",
+      "home_won": false,
+      "margin": -2,
+      "total": 184,
+      "clv": null
+    },
+    {
+      "game_id": "401909098",
+      "tipoff_utc": "2026-12-25T19:30:00+00:00",
+      "generated_at": "2026-08-16T15:09:09+00:00",
+      "model_version": "2026.08.1+943bde8b",
+      "home_team": "BOS",
+      "away_team": "MIA",
+      "lead_hours": 3148.35,
+      "p_home": 0.641215,
+      "exp_margin": 5.068,
+      "exp_total": 237.52,
+      "date_utc": "2026-12-25T19:30:00+00:00",
+      "home_won": true,
+      "margin": 46,
+      "total": 216,
+      "clv": null
+    },
+    {
+      "game_id": "401909099",
+      "tipoff_utc": "2026-12-25T22:00:00+00:00",
+      "generated_at": "2026-08-16T15:09:09+00:00",
+      "model_version": "2026.08.1+943bde8b",
+      "home_team": "LAL",
+      "away_team": "PHI",
+      "lead_hours": 3150.85,
+      "p_home": 0.597118,
+      "exp_margin": 3.605,
+      "exp_total": 214.54,
+      "date_utc": "2026-12-25T22:00:00+00:00",
+      "home_won": false,
+      "margin": -22,
+      "total": 230,
+      "clv": null
+    },
+    {
+      "game_id": "401909100",
+      "tipoff_utc": "2026-12-26T01:00:00+00:00",
+      "generated_at": "2026-08-16T15:09:09+00:00",
+      "model_version": "2026.08.1+943bde8b",
+      "home_team": "MIN",
+      "away_team": "OKC",
+      "lead_hours": 3153.85,
+      "p_home": 0.425292,
+      "exp_margin": -1.879,
+      "exp_total": 224.31,
+      "date_utc": "2026-12-26T01:00:00+00:00",
+      "home_won": false,
+      "margin": -7,
+      "total": 221,
+      "clv": null
+    },
+    {
+      "game_id": "401909101",
+      "tipoff_utc": "2026-12-26T03:30:00+00:00",
+      "generated_at": "2026-08-16T15:09:09+00:00",
+      "model_version": "2026.08.1+943bde8b",
+      "home_team": "GS",
+      "away_team": "DEN",
+      "lead_hours": 3156.35,
+      "p_home": 0.389053,
+      "exp_margin": -3.058,
+      "exp_total": 230.94,
+      "date_utc": "2026-12-26T03:30:00+00:00",
+      "home_won": false,
+      "margin": -8,
+      "total": 224,
       "clv": null
     }
   ]
