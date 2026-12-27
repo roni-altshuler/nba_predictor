@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { RestorePlayerFocus } from '@/components/players/RestorePlayerFocus'
+import { RestoreSectionFocus } from '@/components/primitives/RestoreSectionFocus'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { PowerRating } from '@/lib/artifacts'
 import { providerId } from '@/lib/athleteIdentity'
@@ -31,7 +31,7 @@ export function RecentGames({ context, teams, season }: { context: GameContext |
   const games = latestCompletedGames(context)
   const byAbbr = new Map(teams.map(team => [team.abbreviation, team]))
   return <section id="home-players" tabIndex={-1} aria-labelledby="home-players-title" className="mb-8 scroll-mt-20">
-    <RestorePlayerFocus id="home-players" />
+    <RestoreSectionFocus id="home-players" />
     <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="home-players-title" className="text-sm">Players &amp; box scores</h2>
       <Link href="/seasons" className="inline-flex min-h-[44px] items-center font-numeric text-xs text-[var(--accent-info)] underline underline-offset-4">Browse completed seasons →</Link>
