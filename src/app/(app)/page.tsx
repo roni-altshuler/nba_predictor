@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Activity, CalendarDays, ChevronRight, Trophy } from 'lucide-react'
+import { RestoreSectionFocus } from '@/components/primitives/RestoreSectionFocus'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { PublishedRecord } from '@/components/accuracy/PublishedRecord'
 
@@ -132,7 +133,8 @@ export default function HomePage() {
         <Link href="/playoffs"><Trophy size={16}/>Playoffs</Link>
       </nav>
 
-      {forecasts && days.length ? <section id="home-games" aria-labelledby="home-games-title" className="mb-6 scroll-mt-20">
+      {forecasts && days.length ? <section id="home-games" tabIndex={-1} aria-labelledby="home-games-title" className="mb-6 scroll-mt-20">
+        <RestoreSectionFocus id="home-games" />
         <HomeSlate days={days.slice(0, 7)} publication={publicationOf(forecasts)}
           laterStarts={days.slice(7).map(([, rows]) => Date.parse(rows[rows.length - 1].date_utc))} />
         <details className="mt-2 border-t border-[var(--border-color)] text-xs text-[var(--text-secondary)]">
@@ -172,9 +174,10 @@ export default function HomePage() {
       <RecentGames context={getGameContext()} teams={rated} season={ratings?.season} />
 
       {explorer.length ? (
-        <section id="home-teams" className="mb-8 scroll-mt-20">
+        <section id="home-teams" tabIndex={-1} aria-labelledby="home-teams-title" className="mb-8 scroll-mt-20">
+          <RestoreSectionFocus id="home-teams" />
           <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="text-sm">Teams</h2>
+            <h2 id="home-teams-title" className="text-sm">Teams</h2>
             <span className="font-numeric text-[11px] uppercase tracking-[0.12em] text-[var(--text-tertiary)]">
               {projections ? 'projected record' : 'elo'}
             </span>
@@ -233,7 +236,8 @@ export default function HomePage() {
 }
 
 function EmptyState() {
-  return <section id="home-games" className="card mb-6 scroll-mt-20 p-4" aria-labelledby="home-unavailable">
+  return <section id="home-games" tabIndex={-1} className="card mb-6 scroll-mt-20 p-4" aria-labelledby="home-unavailable">
+    <RestoreSectionFocus id="home-games" />
     <h2 id="home-unavailable" className="text-sm">Published schedule unavailable</h2>
     <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">No games are available in this publication. This does not mean a zero win chance or a completed game.</p>
     <div className="mt-3 flex flex-wrap gap-4 text-xs text-[var(--accent-info)]">

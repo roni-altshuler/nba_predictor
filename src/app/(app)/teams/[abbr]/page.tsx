@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { RatingHistoryChart } from '@/components/charts/RatingHistoryChart'
 import { BackLink } from '@/components/primitives/BackLink'
 import { StatTile } from '@/components/primitives/StatTile'
-import { RestorePlayerFocus } from '@/components/players/RestorePlayerFocus'
+import { RestoreSectionFocus } from '@/components/primitives/RestoreSectionFocus'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { RosterSnapshot } from '@/components/players/SeasonPeople'
 import { TeamSchedule } from '@/components/schedule/TeamSchedule'
@@ -194,7 +194,7 @@ export default async function TeamPage({
 
       <section aria-labelledby="team-players" className="mb-8">
         <h2 id="team-players" tabIndex={-1} className="mb-3 scroll-mt-20 text-sm">Explore players</h2>
-        <RestorePlayerFocus id="team-players" />
+        <RestoreSectionFocus id="team-players" />
         <RosterSnapshot season={ratings.season} team={team} />
         {finalsGame && (
           <Link href={`/games/${finalsGame.id}#player-box-scores`} prefetch={false} className="action mb-4">

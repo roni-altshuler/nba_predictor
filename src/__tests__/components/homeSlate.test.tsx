@@ -30,10 +30,21 @@ test('preseason publication and zero settled regular-season forecasts are honest
   expect(screen.queryByRole('article', { name: 'Selected matchup' })).not.toBeInTheDocument()
 })
 
+test.each(['games', 'teams', 'players'])('the %s shortcut targets a named, focusable section without adding a tab stop', item => {
+  const id = 'home-' + item
+  render(<HomePage />)
+  const shortcuts = screen.getByRole('navigation', { name: 'Explore Hardwood' })
+  expect(within(shortcuts).getByRole('link', { name: new RegExp(item, 'i') })).toHaveAttribute('href', '#' + id)
+  const target = document.getElementById(id)
+  expect(target).toHaveAttribute('tabindex', '-1')
+  expect(target).toHaveAccessibleName()
+})
+
 test('missing and empty publications show useful browsing links without manufactured games', () => {
   jest.mocked(getGameForecasts).mockReturnValue(null)
   const view = render(<HomePage />)
   expect(screen.getByRole('heading', { name: 'Published schedule unavailable' })).toBeInTheDocument()
+  expect(screen.getByRole('region', { name: 'Published schedule unavailable' })).toHaveAttribute('tabindex', '-1')
   expect(screen.getByRole('link', { name: 'Completed seasons →' })).toHaveAttribute('href', '/seasons')
   expect(view.container.querySelector('[data-game-id]')).toBeNull()
   jest.mocked(getGameForecasts).mockReturnValue({ ...forecast, games: [] })
