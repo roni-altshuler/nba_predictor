@@ -61,3 +61,10 @@ export function stamp(iso: string | undefined): string {
     dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC',
   }) + ' UTC'
 }
+
+/** A late Eastern fixture can tip on the next UTC date. */
+export function utcTip(iso: string): string {
+  const date = new Date(iso)
+  const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  return `${day} ${date.toISOString().slice(11, 16)} UTC`
+}

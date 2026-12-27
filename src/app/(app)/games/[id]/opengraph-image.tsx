@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 
+import { stamp } from '@/lib/format'
 import { getGameForecasts } from '@/lib/artifacts'
 import { getArchivedGame } from '@/lib/history'
 
@@ -153,13 +154,14 @@ function describe(id: string): Card {
     }
   }
 
-  const upcoming = getGameForecasts()?.games.find((g) => g.game_id === id)
+  const forecasts = getGameForecasts()
+  const upcoming = forecasts?.games.find((g) => g.game_id === id)
   if (upcoming) {
     const favourite =
       upcoming.p_home >= 0.5 ? upcoming.home : upcoming.away
     const probability = Math.max(upcoming.p_home, upcoming.p_away)
     return {
-      eyebrow: 'Forecast',
+      eyebrow: `Saved estimate · ${stamp(forecasts?.generated_at)}`,
       away: upcoming.away.abbreviation,
       home: upcoming.home.abbreviation,
       joiner: 'at',

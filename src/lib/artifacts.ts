@@ -130,6 +130,7 @@ export interface WithheldGame extends Pick<GameForecast, 'game_id' | 'date_utc' 
 export type SlateGame = GameForecast | WithheldGame
 
 export interface GameForecasts {
+  ingestion?: unknown
   season: number
   /** First regular-season tip-off, played or scheduled. Anchors week 1. */
   season_start?: string | null

@@ -18,6 +18,7 @@ import { easternDay } from '@/lib/courtside'
 import { GameOutlook } from '@/components/forecast/GameOutlook'
 import { InjuryReport } from '@/components/schedule/InjuryReport'
 import { ShootingContextSection } from '@/components/scouting/ShootingContextSection'
+import { publicationOf, type Publication } from '@/lib/ingestion'
 import { getGameForecasts, scheduleGames } from '@/lib/artifacts'
 import {
   getEspnBoxScore,
@@ -143,7 +144,7 @@ export default async function GamePage({
     ])
     return <UpcomingGame game={upcoming} injuries={injuries}
       gameSeason={forecasts.season}
-      generatedAt={forecasts.generated_at} trainedThrough={forecasts.trained_through} />
+      publication={publicationOf(forecasts)} />
   }
 
   const fixture = forecasts?.withheld?.find((g) => g.game_id === id)
@@ -151,7 +152,7 @@ export default async function GamePage({
     return <div>
       <BackLink href={`/games?date=${easternDay(fixture.date_utc)}`} label="Daily slate" />
       <header className="my-6">
-        <p className="eyebrow">Listed start · {gameDate(fixture.date_utc)} · {gameTime(fixture.date_utc)}</p>
+        <p className="eyebrow">Listed start · {gameDate(fixture.date_utc)} · {gameTime(fixture.date_utc)} · {stamp(fixture.date_utc)}</p>
         <h1 className="mt-2 text-3xl">{fixture.away.name} at {fixture.home.name}</h1>
       </header>
       <LiveGameStrip scoresOnly gameId={id} dateUtc={fixture.date_utc}
@@ -667,18 +668,16 @@ function UpcomingGame({
   game,
   gameSeason,
   injuries,
-  generatedAt,
-  trainedThrough,
+  publication,
 }: {
   game: NonNullable<ReturnType<typeof getGameForecasts>>['games'][number]
   gameSeason: number
   injuries: InjuryReportData
-  generatedAt: string
-  trainedThrough?: string | null
+  publication: Publication
 }) {
   return (
     <div>
-      <MatchupHeader game={game} generatedAt={generatedAt} trainedThrough={trainedThrough}
+      <MatchupHeader game={game} publication={publication}
         records={{ home: recordLine(game.home.abbreviation), away: recordLine(game.away.abbreviation) }} />
 
       {/* Client island: silent until this event is actually happening, then

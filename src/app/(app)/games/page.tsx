@@ -7,7 +7,7 @@ import {
   groupByWeek,
   scheduleGames,
 } from '@/lib/artifacts'
-import { stamp } from '@/lib/format'
+import { publicationOf } from '@/lib/ingestion'
 import { easternDay } from '@/lib/courtside'
 import Link from 'next/link'
 
@@ -41,11 +41,11 @@ export default function GamesPage() {
         <p className="eyebrow">Season {forecasts.season - 1}–{String(forecasts.season).slice(-2)}</p>
         <h1 className="display text-5xl">Game forecasts</h1>
         <p className="mt-3 text-sm text-[var(--text-secondary)]">Open a matchup for predicted scores, team form and win probabilities.</p>
-        <p className="mt-3 font-numeric text-xs text-[var(--text-tertiary)]">Generated {stamp(forecasts.generated_at)} · {forecasts.n_games.toLocaleString()} forecasts for {schedule.length.toLocaleString()} scheduled games</p>
+        <p className="mt-3 font-numeric text-xs text-[var(--text-tertiary)]">{forecasts.n_games.toLocaleString()} forecasts for {schedule.length.toLocaleString()} scheduled games</p>
       </header>
 
       <div className="mb-4 flex flex-wrap gap-2"><Link href="/results" className="action">Final scores &amp; reviews →</Link><Link className="action" href="/playoffs">Playoff race</Link></div>
-      <DailySlate games={schedule} initialDay={easternDay(schedule[0].date_utc)} />
+      <DailySlate games={schedule} publication={publicationOf(forecasts)} initialDay={easternDay(schedule[0].date_utc)} />
 
       <SeasonCalendar weeks={weeks} />
 
@@ -60,10 +60,6 @@ export default function GamesPage() {
       ) : null}
 
       <EvidencePanel measured={projections?.measured} />
-
-      <p className="mt-4 font-numeric text-[10px] text-[var(--text-tertiary)]">
-        model {forecasts.model_version} · generated {stamp(forecasts.generated_at)}
-      </p>
     </div>
   )
 }

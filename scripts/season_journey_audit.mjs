@@ -97,7 +97,12 @@ try {
     }
     if (recent) {
       await visit('/games/' + recent.id)
-      await page.getByText('Latest saved pregame forecast').waitFor()
+      const review = page.locator('#game-review')
+      if (await review.getByText('First saved forecast', {exact:true}).count()) {
+        await review.getByText(/Later estimates are excluded/).waitFor()
+      } else {
+        await review.getByText('Saved pregame forecast', {exact:true}).waitFor()
+      }
       await page.getByRole('button',{name:/^Q2/}).click()
       await page.getByText(/End of Q2/).waitFor()
       await scan('review')

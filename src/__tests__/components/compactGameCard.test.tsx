@@ -17,7 +17,7 @@ test('schedule links reach real teams and matchup; projected numbers stay in a c
   expect(screen.getByRole('link', { name: `${game.home.name} team page` })).toHaveAttribute('href', `/teams/${game.home.abbreviation}`)
   expect(screen.getByRole('link', { name: 'Open game' })).toHaveAttribute('href', `/games/${game.game_id}`)
   expect(view.container.querySelector('[data-score="pending"]')).toHaveTextContent('vs')
-  expect(view.container.querySelector('[data-prediction-summary]')).toHaveTextContent(`Pre-game · DET favored · ${(game.p_home * 100).toFixed(1)}% win chance`)
+  expect(view.container.querySelector('[data-prediction-summary]')).toHaveTextContent(`Saved pregame estimate · DET favored · ${(game.p_home * 100).toFixed(1)}% win chance`)
   expect(view.container.querySelector('[data-prediction-summary]')?.closest('details')).toBeNull()
   expect(view.container.querySelector('details')).not.toHaveAttribute('open')
   expect(screen.getByText(/published win chance/).closest('details')).toBe(view.container.querySelector('details'))

@@ -11,7 +11,7 @@ export function SeasonCalendar({ weeks }: { weeks: GameWeek[] }) {
   return <details className="card mt-8 p-4" onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary className="flex min-h-[44px] cursor-pointer items-center gap-3 text-sm text-[var(--text-secondary)]">Full season calendar <span className="ml-auto font-numeric text-xs text-[var(--text-tertiary)]">{weeks.length} weeks</span></summary>
     {expanded && <div>
-      <p className="my-3 text-xs text-[var(--text-secondary)]">Weekly view · all game times are Eastern. Open a week to load its fixtures.</p>
+      <p className="my-3 text-xs text-[var(--text-secondary)]">Saved estimates · all game times are Eastern. Open a week for its fixtures.</p>
       {weeks.map(week => <details key={week.week} id={`week-${week.week}`} open={openWeeks.includes(week.week)} className="mb-4"
         onToggle={event => {
           const open = event.currentTarget.open

@@ -4,6 +4,10 @@ Before tipoff, Hardwood estimates each NBA team's chance of winning. The record 
 
 [Demo](https://nba-predictor-iota.vercel.app/) &emsp; [Track record](https://nba-predictor-iota.vercel.app/accuracy) &emsp; [Results](https://nba-predictor-iota.vercel.app/results)
 
+## Upcoming games
+
+Open **Forecasts** for the next listed tip, saved estimates, UTC times and source freshness. Shared dates stay selected. The demo may lag this revision. [Forecast timing](docs/PREGAME_CUTOFF.md)
+
 ## How to read the record
 
 **2026–27 · 25 Dec 2026, 17:31 UTC**
@@ -12,7 +16,7 @@ Hardwood picked **273 of 453 winners (60.3%)**. Another 778 first picks were awa
 
 A 70% forecast should win about seven times in ten over many similar games. We measure probability error with the Brier score, where lower is better. First picks scored **0.2380** against **0.2393** for a simple Elo baseline. Ten weeks of games leave the difference inconclusive.
 
-A review can show a later estimate without changing the first pick. On 25 December the demo labeled a late Spurs–Knicks update as pregame. The code here keeps that matchup visible and withholds the late estimate. The demo may still show the earlier behavior.
+A review can show a later estimate without changing the first pick. On 25 December the demo labeled a late Spurs–Knicks update as pregame. The code here keeps that matchup visible and withholds the late estimate. Later estimates never replace the first pick.
 
 [Snapshot](https://github.com/roni-altshuler/nba_predictor/blob/8ed011c49ef12252dc95c974b68493cdcca9327d/backend/data/diagnostics/live_record.json) &emsp; [Validation](docs/VALIDATION.md) &emsp; [Cutoff rules](docs/PREGAME_CUTOFF.md)
 

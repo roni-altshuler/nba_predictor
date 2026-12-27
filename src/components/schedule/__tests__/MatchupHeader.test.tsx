@@ -9,6 +9,7 @@ import openingSlate from './fixtures/opening-slate.json'
 jest.mock('next/navigation', () => ({ useRouter: () => ({ back: jest.fn() }) }))
 
 const game = openingSlate[2] as GameForecast
+const publication = { generated: '2026-10-06T06:20:00Z', lastSuccess: null, resultsThrough: null, version: '', sourceStatus: 'unknown' }
 
 beforeEach(() => {
   window.history.replaceState({ marker: 'next-state' }, '', `/games/${game.game_id}?source=slate`)
@@ -16,13 +17,12 @@ beforeEach(() => {
 })
 
 test('renders one matchup with scalar forecast timing and the correct Eastern parent', () => {
-  const generatedAt = '2026-10-06T06:20:00Z'
   const trainedThrough = '2026-06-15T01:00:00Z'
-  render(<MatchupHeader game={game} generatedAt={generatedAt} trainedThrough={trainedThrough}
+  render(<MatchupHeader game={game} publication={{ ...publication, resultsThrough: trainedThrough }}
     records={{ home: '2025–26 · 62–20', away: '2025–26 · 64–18' }} />)
   expect(screen.getByRole('heading', { name: `${game.away.name} at ${game.home.name}` })).toBeInTheDocument()
-  expect(screen.getByText(stamp(generatedAt))).toBeInTheDocument()
-  expect(screen.getByText(stamp(trainedThrough))).toBeInTheDocument()
+  expect(screen.getByText(stamp(publication.generated))).toBeInTheDocument()
+  expect(screen.getByText(/Results through/)).toHaveTextContent(stamp(trainedThrough))
   expect(screen.getByRole('link', { name: 'Daily slate' })).toHaveAttribute('href', '/games?date=2026-10-20')
   expect(screen.getByText('2025–26 · 62–20')).toBeInTheDocument()
   const timing = screen.getByText('Win chances & forecast timing').closest('details')!
@@ -73,8 +73,9 @@ test('a shared player-comparison deep link reveals its new optional disclosure',
 })
 
 test('keeps an absent results cutoff explicit', () => {
-  render(<MatchupHeader game={game} generatedAt="2026-10-06T06:20:00Z" trainedThrough={null} records={{}} />)
-  expect(screen.getByText('Results used through').nextElementSibling).toHaveTextContent('unknown')
+  render(<MatchupHeader game={game} publication={publication} records={{}} />)
+  expect(screen.getByText(/Freshness unverified/)).toBeInTheDocument()
+  expect(screen.getByText(/Results through/)).toHaveTextContent('unknown')
   expect(screen.getAllByText('Record unavailable')).toHaveLength(2)
 })
 
