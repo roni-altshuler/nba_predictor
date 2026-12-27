@@ -89,3 +89,19 @@ test('the only game on a filtered day stays navigable even if its forecast misse
   expect(screen.getByRole('link', { name: 'Open game' })).toHaveAttribute('href', '/games/' + game_id)
   expect(view.container.textContent).not.toMatch(/%|favored|Model outlook|Projected score/)
 })
+
+test('an explicit date keeps earlier forecasts accessible after their listed starts', () => {
+  jest.useFakeTimers({ now: Date.parse(games[1].date_utc) })
+  try {
+    window.history.replaceState(null, '', '/games?date=2026-10-20')
+    render(<DailySlate games={games} initialDay="2026-10-20" />)
+    expect(screen.getAllByText(/Listed start passed/)).toHaveLength(2)
+    expect(screen.getByLabelText('Game date')).toHaveValue('2026-10-20')
+    expect(screen.getByText(/Oct 21 01:30 UTC/)).toHaveTextContent('9:30 PM ET')
+    act(() => { jest.advanceTimersByTime(Date.parse(games[2].date_utc) - Date.now()) })
+    expect(screen.getByText(/No upcoming games remain/)).toBeInTheDocument()
+    expect(screen.getAllByText(/Listed start passed/)).toHaveLength(3)
+  } finally {
+    jest.useRealTimers()
+  }
+})

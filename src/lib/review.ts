@@ -2,9 +2,14 @@ import { getForecastHistory, getLiveRecord } from './artifacts'
 import { type ArchiveGame, getRecordArchive, getPregameArchive, type Pregame } from './history'
 import { buildTrackRecord, timestamp } from './trackRecord'
 
+// Conflicting revision times in the Christmas archive. Remove only after
+// reconciling the original forecast commits. See docs/PREGAME_CUTOFF.md.
+const heldRevisions = new Set(['401909098', '401909099', '401909100', '401909101'])
+const reviewHold = (game: ArchiveGame) => game.season === 2027 && heldRevisions.has(game.id)
+
 /** Match both teams and the actual start, including rescheduled fixtures. */
 export function verifiedPregame(game: ArchiveGame, call?: Pregame) {
-  if (!call || call.home !== game.home || call.away !== game.away ||
+  if (reviewHold(game) || !call || call.home !== game.home || call.away !== game.away ||
     ![call.generated_at, call.tipoff, call.committed_at, game.date].every(timestamp) ||
     ![call.p_home, call.exp_margin, call.exp_total].every(Number.isFinite) ||
     call.p_home < 0 || call.p_home > 1 || call.exp_total < Math.abs(call.exp_margin)) return
@@ -26,6 +31,6 @@ export function seasonReviews(season: number) {
       pick.actualStart && Date.parse(pick.actualStart) === Date.parse(game.date) &&
       pick.margin === game.home_score - game.away_score && pick.total === game.home_score + game.away_score ? pick : undefined
     const source = recent ? 'Published' : first ? 'Original' : game.p_model !== undefined ? 'Backtest' : undefined
-    return { recent, first, source, p: recent?.p_home ?? first?.probability ?? game.p_model } as const
+    return { recent, first, held: reviewHold(game), source, p: recent?.p_home ?? first?.probability ?? game.p_model } as const
   }
 }

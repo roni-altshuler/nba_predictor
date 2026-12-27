@@ -42,3 +42,20 @@ test('a valid pair keeps shooting percentages and genuine zero counts', () => {
   expect(screen.getByText('Assists').parentElement).toHaveTextContent('14Assists0')
   expect(screen.queryByText('Stored team stats unavailable')).toBeNull()
 })
+
+test.each(['401909098', '401909099', '401909100', '401909101'])(
+  'game %s keeps the original pick and excludes the disputed near-tip revisions', id => {
+    const archived = getArchivedGame(id)!
+    render(<GameReview game={archived.game} />)
+    expect(screen.getByText('First saved forecast')).toBeInTheDocument()
+    expect(screen.getByText(/Later estimates are excluded/)).toBeInTheDocument()
+    expect(screen.getByText(/uses the first pick/)).toHaveTextContent('Aug 16, 2026')
+    expect(screen.queryByText(/Dec 2[45], 2026/)).toBeNull()
+  })
+
+test('the preceding game retains the eligible review and withholds the late update', () => {
+  render(<GameReview game={getArchivedGame('401909097')!.game} />)
+  expect(screen.getByText('Saved pregame forecast')).toBeInTheDocument()
+  expect(screen.getByText(/Dec 24, 2026/)).toBeInTheDocument()
+  expect(screen.queryByText(/Dec 25, 2026/)).toBeNull()
+})

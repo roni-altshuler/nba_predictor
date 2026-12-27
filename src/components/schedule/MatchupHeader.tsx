@@ -5,21 +5,22 @@ import { BackLink } from '@/components/primitives/BackLink'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { GameForecast } from '@/lib/artifacts'
 import { easternDay } from '@/lib/courtside'
-import { dayLabel, gameTime, stamp } from '@/lib/format'
+import { dayLabel, gameTime } from '@/lib/format'
+import type { Publication } from '@/lib/ingestion'
+import { MatchupTiming } from './ForecastTiming'
 import { MatchupSections } from './MatchupSections'
 
 /** Render the preview on the server; only navigation needs client JavaScript. */
-export function MatchupHeader({ game, generatedAt, trainedThrough, records }: {
+export function MatchupHeader({ game, publication, records }: {
   game: GameForecast
-  generatedAt: string
-  trainedThrough?: string | null
+  publication: Publication
   records: { home?: string; away?: string }
 }) {
   const day = easternDay(game.date_utc)
   return <header className="mb-6">
     <BackLink href={`/games?date=${day}`} label="Daily slate" className="inline-flex min-h-[44px] items-center gap-2 font-numeric text-xs text-[var(--accent-info)] hover:underline" />
     <div className="card mt-2 p-4 sm:p-6">
-      <p className="eyebrow">Matchup preview · {dayLabel(day)} · {gameTime(game.date_utc)}</p>
+      <p className="eyebrow">Listed matchup · {dayLabel(day)} · {gameTime(game.date_utc)}</p>
       <h1 className="mt-3 text-lg leading-relaxed sm:text-2xl">{game.away.name} <span className="text-[var(--text-tertiary)]">at</span> {game.home.name}</h1>
       <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         {[game.away, game.home].map((side, index) => <div key={side.team_id} className={index ? 'col-start-3 text-right' : 'col-start-1'}>
@@ -33,17 +34,17 @@ export function MatchupHeader({ game, generatedAt, trainedThrough, records }: {
         <span className="col-start-2 row-start-1 mt-4 self-start font-numeric text-xs text-[var(--text-tertiary)]" data-score="pending">vs</span>
       </div>
       <p className="mt-4 text-xs text-[var(--text-secondary)]">{game.venue ?? 'Venue unavailable'}</p>
+      <MatchupTiming publication={publication} start={game.date_utc} />
       <details className="mt-4 border-t border-[var(--border-color)]">
         <summary className="min-h-[44px] cursor-pointer py-3 font-numeric text-xs text-[var(--accent-info)]">Win chances &amp; forecast timing</summary>
       <div className="pt-2">
-        <p className="eyebrow mb-3">Published win probability</p>
+        <p className="eyebrow mb-3">Saved win probability</p>
         <ProbabilityBar homeLabel={game.home.abbreviation} awayLabel={game.away.abbreviation} pHome={game.p_home} />
       </div>
-      <dl className="mt-4 grid gap-3 border-t border-[var(--border-color)] pt-4 text-xs sm:grid-cols-2">
-        <div><dt className="text-[var(--text-tertiary)]">Forecast generated</dt><dd className="mt-1 font-numeric">{stamp(generatedAt)}</dd></div>
-        <div><dt className="text-[var(--text-tertiary)]">Results used through</dt><dd className="mt-1 font-numeric">{stamp(trainedThrough ?? undefined)}</dd></div>
+      <dl className="mt-4 border-t border-[var(--border-color)] pt-4 text-xs">
+        <div><dt className="text-[var(--text-tertiary)]">Elo ratings at forecast</dt><dd className="mt-1 font-numeric">{game.away.abbreviation} {Math.round(game.away.elo)} · {game.home.abbreviation} {Math.round(game.home.elo)}</dd></div>
       </dl>
-      <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">Pre-game snapshot; injuries and roster changes are not inputs to these probabilities.</p>
+      <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">Ratings, observed form and schedule inform the estimate. Injuries and confirmed lineups are excluded.</p>
       </details>
     </div>
     <MatchupSections />

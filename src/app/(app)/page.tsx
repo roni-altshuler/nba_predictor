@@ -5,7 +5,8 @@ import { PublishedRecord } from '@/components/accuracy/PublishedRecord'
 
 import { BarLadder, type BarLadderRow } from '@/components/charts/BarLadder'
 import { EvidencePanel } from '@/components/evidence/EvidencePanel'
-import { LiveSlate } from '@/components/live/LiveSlate'
+import { HomeSlate } from '@/components/schedule/HomeSlate'
+import { publicationOf } from '@/lib/ingestion'
 import { RecentGames } from '@/components/players/RecentGames'
 import { StatTile } from '@/components/primitives/StatTile'
 import { TeamExplorer, type ExplorerRow } from '@/components/teams/TeamExplorer'
@@ -18,7 +19,7 @@ import {
   groupByDay,
   scheduleGames,
 } from '@/lib/artifacts'
-import { dayLabel, pct, stamp } from '@/lib/format'
+import { pct } from '@/lib/format'
 import { getGameContext } from '@/lib/history'
 import { buildTrackRecord } from '@/lib/trackRecord'
 
@@ -34,7 +35,6 @@ export default function HomePage() {
   const ratings = getPowerRatings()
 
   const days = forecasts ? groupByDay(scheduleGames(forecasts)) : []
-  const nextDay = days[0]
   const liveRecord = getLiveRecord()
   const report = buildTrackRecord(liveRecord, getForecastHistory(), forecasts?.season)
   const preseason = !!forecasts?.season_start && Date.parse(forecasts.generated_at) < Date.parse(forecasts.season_start)
@@ -117,7 +117,7 @@ export default function HomePage() {
           <p className="eyebrow">{forecasts ? `NBA · ${forecasts.season - 1}–${String(forecasts.season).slice(2)}` : 'Hardwood'}</p>
           <h1>Game center</h1>
           <nav aria-label="Explore Hardwood" className="mt-3 flex gap-4">
-            {[[nextDay ? '#home-games' : '/games', 'Games'], [explorer.length ? '#home-teams' : '/season', 'Teams'], ['#home-players', 'Players']].map(([href, label]) => <Link key={href} href={href} prefetch={false} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium hover:underline">{label}<ChevronRight size={14}/></Link>)}
+            {[[days.length ? '#home-games' : '/games', 'Games'], [explorer.length ? '#home-teams' : '/season', 'Teams'], ['#home-players', 'Players']].map(([href, label]) => <Link key={href} href={href} prefetch={false} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium hover:underline">{label}<ChevronRight size={14}/></Link>)}
           </nav>
         </div>
         <Link href="/accuracy#published-record" className="record-link">
@@ -132,29 +132,17 @@ export default function HomePage() {
         <Link href="/playoffs"><Trophy size={16}/>Playoffs</Link>
       </nav>
 
-      {nextDay ? <section id="home-games" aria-labelledby="home-games-title" className="mb-6 scroll-mt-20">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="home-games-title" className="text-2xl">{dayLabel(nextDay[0])}</h2>
-          <Link href={`/games?date=${nextDay[0]}`} className={`${sectionLink} inline-flex min-h-[44px] items-center underline underline-offset-4`}>Daily slate →</Link>
-        </div>
-        <nav aria-label="Published game dates" className="date-rail mb-4">
-          {days.slice(0, 7).map(([day]) => {
-            const date = new Date(`${day}T12:00:00Z`)
-            const weekday = date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })
-            const number = Number(day.slice(-2))
-            const monthYear = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
-            return <Link key={day} href={`/games?date=${day}`} aria-label={`${weekday} ${number}, ${monthYear}`} prefetch={false} className={`inline-flex min-h-[58px] min-w-[62px] flex-col items-center justify-center rounded-sm border px-3 font-numeric text-[11px] ${day === nextDay[0] ? 'border-[var(--accent-brand)] text-[var(--text-primary)]' : 'border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[var(--border-hover)]'}`}><span>{weekday}</span>{' '}<span className="numeric mt-1 text-base">{number}</span></Link>
-          })}
-        </nav>
-        <LiveSlate games={nextDay[1]} compact />
+      {forecasts && days.length ? <section id="home-games" aria-labelledby="home-games-title" className="mb-6 scroll-mt-20">
+        <HomeSlate days={days.slice(0, 7)} publication={publicationOf(forecasts)}
+          laterStarts={days.slice(7).map(([, rows]) => Date.parse(rows[rows.length - 1].date_utc))} />
         <details className="mt-2 border-t border-[var(--border-color)] text-xs text-[var(--text-secondary)]">
           <summary className="min-h-[44px] cursor-pointer py-3 font-numeric">Forecast timing &amp; coverage</summary>
-        {forecasts ? <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
           {forecasts.season - 1}–{String(forecasts.season).slice(2)} NBA season{preseason ? ' · preseason publication' : ''}.
           {' '}Preseason exhibition forecasts are unavailable here.
           {liveRecord?.season === forecasts.season && liveRecord.n === 0 ? ' No settled regular-season forecasts yet.' : ''}
-        </p> : null}
-          <p className="pb-2 leading-relaxed">Generated {stamp(forecasts!.generated_at)} · results used through {stamp(forecasts!.trained_through ?? undefined)}.
+          </p>
+          <p className="pb-2 leading-relaxed">Times follow the Eastern schedule. A listed start can change.
             {' '}Confirmed live and final scores come from the score feed. <Link href="/accuracy" className="text-[var(--accent-info)] underline underline-offset-4">Model record</Link>.</p>
         </details>
       </section> : <EmptyState />}

@@ -6,7 +6,7 @@ import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { competitions, competition } from '@/lib/competitions'
 import type { GameForecast } from '@/lib/artifacts'
 import { periodLabel, type LiveScore } from '@/lib/espnLive'
-import { gameTime, moneyline, num, pct, signed, spread } from '@/lib/format'
+import { gameTime, moneyline, num, pct, signed, spread, utcTip } from '@/lib/format'
 import { ProbabilityBar } from './ProbabilityBar'
 
 /**
@@ -44,9 +44,11 @@ import { ProbabilityBar } from './ProbabilityBar'
 export function GameCard({
   game,
   live,
+  pastStart = false,
 }: {
   game: GameForecast
   live?: LiveScore
+  pastStart?: boolean
 }) {
   const value = game.value
   const favoured = game.p_home >= 0.5 ? game.home : game.away
@@ -65,7 +67,7 @@ export function GameCard({
     <Link
       href={`/games/${game.game_id}`}
       className="card group block p-4 transition-colors hover:bg-[var(--card-hover)]"
-      aria-label={`${game.away.name} at ${game.home.name}, ${gameTime(game.date_utc)} — full forecast and match detail`}
+      aria-label={`${game.away.name} at ${game.home.name}, ${gameTime(game.date_utc)}, ${utcTip(game.date_utc)} — ${pastStart ? 'listed start passed, ' : ''}saved estimate and match detail`}
     >
       <div className="mb-3 flex items-center justify-between gap-2">
         {inPlay ? (
@@ -80,7 +82,7 @@ export function GameCard({
         ) : finished ? (
           <span className="eyebrow text-[var(--text-secondary)]">Final</span>
         ) : (
-          <span className="eyebrow">{gameTime(game.date_utc)} · {competitions[competition(game.season_type, game.phase)]}</span>
+          <span className="eyebrow"><time dateTime={game.date_utc}>{gameTime(game.date_utc)} · {utcTip(game.date_utc)}</time> · {competitions[competition(game.season_type, game.phase)]}</span>
         )}
         {value?.flagged ? (
           <span className="font-numeric text-[10px] uppercase tracking-[0.14em] text-[var(--accent-primary)]">
@@ -114,11 +116,13 @@ export function GameCard({
         homeLabel={game.home.abbreviation}
         pHome={game.p_home}
       />
-      {inPlay || finished ? (
+      {pastStart && !inPlay && !finished ? (
+        <p className="mt-2 text-xs text-[var(--text-secondary)]">Listed start passed · Saved pregame estimate</p>
+      ) : inPlay || finished ? (
         <p className="mt-1.5 text-[10px] text-[var(--text-tertiary)]">
           Pre-game forecast — made before tip-off, not updated in play.
         </p>
-      ) : null}
+      ) : <p className="mt-2 text-xs text-[var(--text-secondary)]">Saved pregame estimate</p>}
 
       <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-[var(--border-color)] pt-3">
         <StatTile dl label="Proj. margin">

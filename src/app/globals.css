@@ -407,10 +407,12 @@ h2.text-sm, h3.text-sm { font-size: 1.1rem; line-height: 1.35; }
 .game-tabs { display:flex; gap:clamp(.9rem,3vw,2rem); border-bottom:1px solid var(--border-color); margin:1rem 0; }
 .game-tabs a { display:flex; gap:.55rem; align-items:center; font-size:.92rem; font-weight:600; color:var(--text-secondary); min-height:48px; border-bottom:2px solid transparent; }
 .game-tabs a:first-child, .game-tabs a:hover { color:var(--text-primary); border-color:var(--accent-brand-soft); }
+/* Keep reverse keyboard navigation from an outlook to its date clear of the sticky bar. */
+#home-games :is(a, summary) { scroll-margin-top: calc(var(--shell-topbar-h) + 40px); }
 .date-rail { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.45rem; }
 .date-rail a { min-width:0; border-radius:8px; padding:.4rem; font:500 .8rem var(--font-sans); transition:background .18s; }
-.date-rail a:first-child, .date-rail a:hover { background:var(--muted-bg); }
-.date-rail a:first-child { background:var(--accent-brand-soft); color:var(--background); }
+.date-rail a:hover { background:var(--muted-bg); }
+.date-rail a[aria-current="date"] { background:var(--accent-brand-soft); color:var(--background); }
 .date-rail .numeric { font:700 1.25rem/1 var(--font-display); }
 .game-tile { align-self:start; }
 .game-tile:hover, .game-tile:focus-within { border-color:var(--border-hover); }

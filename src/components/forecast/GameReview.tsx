@@ -11,7 +11,7 @@ const unavailable = {
 }
 
 export function GameReview({ game }: { game: ArchiveGame }) {
-  const { recent, first, p } = seasonReviews(game.season)(game)
+  const { recent, first, held, p } = seasonReviews(game.season)(game)
   const actual = game.home_score - game.away_score
   const margin = recent ? recent.exp_margin : first ? first.expMargin : game.exp_margin
   const total = recent ? recent.exp_total : first ? first.expTotal : game.exp_total
@@ -23,7 +23,8 @@ export function GameReview({ game }: { game: ArchiveGame }) {
   const totals = storedTeamTotals(game)
   return <section id="game-review" className="mb-5 grid scroll-mt-20 gap-3 lg:grid-cols-2">
     <div className="card p-4 sm:p-5">
-      <p className="eyebrow">{recent ? 'Latest saved pregame forecast' : first ? 'First published forecast' : p !== undefined ? 'Historical backtest' : 'Final result'}</p>
+      <p className="eyebrow">{recent ? 'Saved pregame forecast' : first ? 'First saved forecast' : p !== undefined ? 'Historical backtest' : 'Final result'}</p>
+      {held && <p className="subtle mt-1">Later estimates are excluded while we verify their timestamps.</p>}
       {p !== undefined ? <>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-2xl">{pick(p)}</h2>

@@ -6,6 +6,20 @@ A fresh file can contain a game that has already started. The schedule may still
 
 The homepage, daily slate and weekly calendar keep the matchup and link to the game. If its estimate missed the cutoff, the game explains that this update has no eligible forecast. A confirmed score can still appear. The withheld detail page suppresses the separate ESPN live probability as well. Forecast Lab, price comparisons and forecast counts use only eligible estimates. After a result enters the archive, the review and first-call record follow their existing evidence rules.
 
+## Choosing a slate
+
+The game center carries full cards for seven published Eastern dates. Later dates supply just their last scheduled start to advance the heading and daily link. On hydration it shows the next date with a remaining start, with confirmed scores separate. A shared link keeps its selected date. After the final listed tip the page links to the full saved schedule and results. With JavaScript off, the static preview shows the first published date.
+
+The daily slate starts at the next listed tip unless the URL chooses a date. Earlier starts remain browsable as saved estimates. A passing clock does not prove that a game has started or finished. Times are scheduled starts, including the UTC date for games crossing midnight. The clock changes the view only. It never recalculates or overwrites a forecast.
+
+Win chances include overtime. The source receipt belongs to the saved forecast. Missing or failed receipts are labeled and a successful sync older than 36 hours gets a warning. An unknown cutoff, failed sync or stale receipt makes the estimates reference only. Every rolling estimate is labeled as saved. Only first calls enter the record. A fresh receipt cannot rule out postponements. [Validation](VALIDATION.md) measures calibration against observed results. The ratings shown give context. They cannot isolate each factor’s effect on a win probability.
+
+## Review hold
+
+The 2026–27 results list and game reviews exclude the near-tip revisions for games 401909098 through 401909101. The archive points to [December 24](https://github.com/roni-altshuler/nba_predictor/commit/2555cd84cb19386fd4d23efbd4c1ccacafc7fd5a) even though a [December 25 update](https://github.com/roni-altshuler/nba_predictor/commit/8ed011c49ef12252dc95c974b68493cdcca9327d) changed the generation time and version before their scheduled starts. Matching estimates cannot identify the public revision. The four independently saved August first picks remain in the record. No archived values change.
+
+Keep the hold in `src/lib/review.ts` until the archive is reconciled against the commit that changed the forecast file and its publication evidence. An unrelated later commit can have the same file and a post-tip timestamp. For game 401909097 the December 25 update was already late, so its December 24 review stays separate.
+
 ## Publication and API contract
 
 - The Python publisher timestamps the completed game estimates after season simulation. Generation must be strictly earlier than the listed start. A tie fails. Both instants need a valid date, seconds and an explicit UTC offset. The comparison preserves microseconds.

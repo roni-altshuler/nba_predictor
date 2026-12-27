@@ -77,7 +77,7 @@ function Explorer({ rows, teams, year, seasons }: Props) {
         <button className="action ml-auto" onClick={() => choose('','')}><RotateCcw size={14}/> Reset</button>
       </div>
     </section>
-    <p className="subtle mt-3">Published picks use the latest saved forecast within 72 hours of tip-off. Original picks use the first saved call. Backtests are historical estimates. Upsets are wins below a 35% chance.</p>
+    <p className="subtle mt-3">Published picks show a saved estimate within 72 hours of tip-off. Only the original pick counts toward the record. Backtests are historical estimates. Upsets are wins below a 35% chance.</p>
     <div aria-live="polite" className="my-5 flex flex-wrap items-baseline gap-x-5 gap-y-1">
       <h2 className="text-xl">{games.length.toLocaleString()} {games.length === 1 ? 'final' : 'finals'}</h2>
       {games.length > 0 && <span className="subtle">{team && `${team} · ${wins}–${games.length - wins} in this view · `}{(total/games.length).toFixed(1)} points per game combined</span>}
