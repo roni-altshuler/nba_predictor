@@ -17,6 +17,7 @@ import {
 import { cn } from '@/lib/utils'
 
 export const dynamic = 'force-static'
+export const dynamicParams = false
 
 /**
  * One playoff series, game by game.
@@ -255,7 +256,7 @@ function SeriesGame({
 
   return (
     <Link
-      href={`/games/${game.id}`}
+      prefetch={false} href={`/games/${game.id}`}
       className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-3 py-2.5 transition-colors hover:bg-[var(--card-hover)] sm:flex sm:flex-wrap sm:gap-y-1"
     >
       <span className="shrink-0 font-numeric text-[11px] text-[var(--text-tertiary)] sm:w-14">

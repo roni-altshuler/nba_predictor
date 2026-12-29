@@ -65,7 +65,7 @@ export function GameCard({
 
   return (
     <Link
-      href={`/games/${game.game_id}`}
+      prefetch={false} href={`/games/${game.game_id}`}
       className="card group block p-4 transition-colors hover:bg-[var(--card-hover)]"
       aria-label={`${game.away.name} at ${game.home.name}, ${gameTime(game.date_utc)}, ${utcTip(game.date_utc)} — ${pastStart ? 'listed start passed, ' : ''}saved estimate and match detail`}
     >

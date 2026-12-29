@@ -21,6 +21,8 @@ import {
 
 export const dynamic = 'force-static'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   const index = getSeasonsIndex()
   return (index?.seasons ?? []).map((s) => ({ season: String(s.season) }))
@@ -161,7 +163,7 @@ export default async function SeasonPage({
             {upsets.map(({ game, said }) => (
               <Link
                 key={game.id}
-                href={`/games/${game.id}`}
+                prefetch={false} href={`/games/${game.id}`}
                 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 p-3 transition-colors hover:bg-[var(--card-hover)]"
               >
                 <span className="font-numeric text-[11px] text-[var(--text-tertiary)]">
@@ -200,7 +202,7 @@ export default async function SeasonPage({
           {file.games.slice(-8).reverse().map((game) => (
             <Link
               key={game.id}
-              href={`/games/${game.id}`}
+              prefetch={false} href={`/games/${game.id}`}
               className="flex flex-wrap items-center gap-x-3 gap-y-1 p-3 transition-colors hover:bg-[var(--card-hover)]"
             >
               <span className="font-numeric text-[11px] text-[var(--text-tertiary)]">

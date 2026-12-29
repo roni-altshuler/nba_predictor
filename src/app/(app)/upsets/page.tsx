@@ -303,7 +303,7 @@ function BoardTable({ rows, columns }: { rows: UpsetRow[]; columns: Column[] }) 
               <td className="numeric text-[var(--text-tertiary)]">{index + 1}</td>
               <td>
                 <Link
-                  href={`/games/${row.id}`}
+                  prefetch={false} href={`/games/${row.id}`}
                   className="text-[var(--text-primary)] underline decoration-[var(--border-color)] underline-offset-4 hover:decoration-[var(--text-secondary)]"
                 >
                   <span className="font-numeric">{row.winner}</span>{' '}

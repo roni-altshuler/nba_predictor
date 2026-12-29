@@ -108,7 +108,7 @@ function TeamPath({ team: t, year, points }: { team: RaceTeam; year: number; poi
         <span>{name}</span><span className="meter"><span style={{width: `${100*p}%`}}/></span><b className="text-right tabular-nums">{odds(p)}</b>
       </div>)}
       {t.next.length > 0 && <p className="eyebrow mb-1 mt-5">Next games · {t.code} win chance</p>}
-      {t.next.map(g => <Link key={g.id} className="flex min-h-11 items-center gap-3 border-b border-[var(--border-color)] text-sm hover:underline" href={`/games/${g.id}`}>
+      {t.next.map(g => <Link key={g.id} className="flex min-h-11 items-center gap-3 border-b border-[var(--border-color)] text-sm hover:underline" prefetch={false} href={`/games/${g.id}`}>
         <span className="subtle">{gameDate(g.date)}</span>{g.label}<span className="ml-auto">{odds(g.probability)}</span><ChevronRight size={14}/></Link>)}
       <Link className="action mt-4" href={`/seasons/${year}/games?team=${t.code}`}>{t.code} results →</Link>
     </div>

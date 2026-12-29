@@ -82,7 +82,7 @@ export function WeekCalendar({ week }: { week: GameWeek }) {
  */
 function GameChip({ game }: { game: SlateGame }) {
   if (!('p_home' in game)) {
-    return <Link href={`/games/${game.game_id}`} className="block rounded-sm p-1.5 text-xs hover:underline">
+    return <Link prefetch={false} href={`/games/${game.game_id}`} className="block rounded-sm p-1.5 text-xs hover:underline">
       {time(game.date_utc)} · {game.away.abbreviation} at {game.home.abbreviation}
       <span className="block text-[var(--text-secondary)]">Forecast unavailable</span>
     </Link>
@@ -92,7 +92,7 @@ function GameChip({ game }: { game: SlateGame }) {
 
   return (
     <Link
-      href={`/games/${game.game_id}`}
+      prefetch={false} href={`/games/${game.game_id}`}
       className="block rounded-sm px-1.5 py-1.5 transition-colors hover:bg-[var(--card-hover)]"
       aria-label={`${game.away.name} at ${game.home.name}, ${time(game.date_utc)}. ${favourite.name} favoured at ${pct(homeFavoured ? game.p_home : game.p_away, 0)}.`}
     >
