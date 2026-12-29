@@ -120,7 +120,7 @@ function EventCard({ event }: { event: AllStarEvent }) {
   const homeWon = event.home_score > event.away_score
   return (
     <Link
-      href={`/games/${event.id}`}
+      prefetch={false} href={`/games/${event.id}`}
       className="card group block p-4 transition-colors hover:bg-[var(--card-hover)]"
     >
       <div className="mb-3 flex items-baseline justify-between gap-2">
@@ -192,7 +192,7 @@ function EventRow({ event, label }: { event: AllStarEvent; label: string }) {
   const homeWon = event.home_score > event.away_score
   return (
     <Link
-      href={`/games/${event.id}`}
+      prefetch={false} href={`/games/${event.id}`}
       className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 transition-colors hover:bg-[var(--card-hover)]"
     >
       <span className="w-16 shrink-0 font-numeric text-[11px] text-[var(--text-tertiary)]">

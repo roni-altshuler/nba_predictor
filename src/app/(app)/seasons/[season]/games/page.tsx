@@ -7,6 +7,8 @@ import { easternDay } from '@/lib/courtside'
 import { competition, seasonLabel, type ResultRow } from '@/lib/competitions'
 
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   const index = getSeasonsIndex()
   return (index?.seasons ?? []).map((s) => ({ season: String(s.season) }))
