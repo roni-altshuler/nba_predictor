@@ -1,0 +1,68 @@
+name: Publish reviewed Hardwood archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Reviewed main commit (full 40-character SHA)
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: hardwood-pages
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.repository == 'roni-altshuler/nba_predictor' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Require the reviewed revision
+        env:
+          REVIEWED_SHA: ${{ inputs.source_sha }}
+        run: test "$GITHUB_SHA" = "$REVIEWED_SHA"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /LICENSE
+            /docs/assets/hardwood.png
+            /scripts/static_archive/
+            /src/data/people/finals-2026.json
+            /src/data/people/ny-2027.json
+            /src/data/people/sa-2027.json
+            /src/data/people/people.json
+      - name: Build and check the reviewed file manifest
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e backend
+          python3 -I -B scripts/static_archive/build.py "$RUNNER_TEMP/nba_predictor"
+          python3 -I -B scripts/static_archive/verify.py "$RUNNER_TEMP/nba_predictor"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/nba_predictor
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    needs: archive
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
