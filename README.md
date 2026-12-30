@@ -1,26 +1,28 @@
 # Hardwood<img src="docs/assets/hardwood.png" width="40" height="40" align="left" alt="Basketball with three connected data points">
 
-Before tipoff, Hardwood estimates each NBA team's chance of winning. The record grades the first eligible prediction for each game.
+[Browse the 2026 NBA Finals archive](https://roni-altshuler.github.io/nba_predictor/)
 
-[Demo](https://nba-predictor-iota.vercel.app/) &emsp; [Track record](https://nba-predictor-iota.vercel.app/accuracy) &emsp; [Results](https://nba-predictor-iota.vercel.app/results)
+Explore scores and leaders for all five games. The two roster snapshots are from months after the Finals — San Antonio on December 20 and New York on December 23, 2026.
 
-## Upcoming games
+The archive has no current schedule, live scores, full league history or numeric forecasts.
 
-Open **Forecasts** for the next listed tip, saved estimates, UTC times and source freshness. Shared dates stay selected. The demo may lag this revision. [Forecast timing](docs/PREGAME_CUTOFF.md)
+## Forecasting research
+
+The separate app in this repository estimates each NBA team's chance of winning before tipoff. It grades the first eligible prediction for each game.
 
 ## How to read the record
 
 **2026–27 · 25 Dec 2026, 17:31 UTC**
 
-Hardwood picked **273 of 453 winners (60.3%)**. Another 778 first picks were awaiting results. The demo uses a separately released snapshot. Collector updates on GitHub do not automatically refresh it.
+Hardwood picked **273 of 453 winners (60.3%)**. Another 778 first picks were awaiting results. These figures describe the research snapshot linked below.
 
 A 70% forecast should win about seven times in ten over many similar games. We measure probability error with the Brier score, where lower is better. First picks scored **0.2380** against **0.2393** for a simple Elo baseline. Ten weeks of games leave the difference inconclusive.
 
-A review can show a later estimate without changing the first pick. On 25 December the demo labeled a late Spurs–Knicks update as pregame. The code here keeps that matchup visible and withholds the late estimate. Later estimates never replace the first pick.
+A review can show a later estimate without changing the first pick. On 25 December 2026 an earlier version labeled a late Spurs–Knicks update as pregame. The code here keeps that matchup visible and withholds the late estimate. Later estimates never replace the first pick.
 
 [Snapshot](https://github.com/roni-altshuler/nba_predictor/blob/8ed011c49ef12252dc95c974b68493cdcca9327d/backend/data/diagnostics/live_record.json) &emsp; [Validation](docs/VALIDATION.md) &emsp; [Cutoff rules](docs/PREGAME_CUTOFF.md)
 
-## How it works
+## How the forecasting app works
 
 Python fits ridge regressions for scoring margin and total points using team ratings, recent form, rest and schedule context. The margin distribution gives each team's win probability. Season simulations estimate playoff and title chances. Next.js reads saved forecasts from JSON. Completed games can show saved team totals even when the player feed omits them.
 
@@ -56,7 +58,7 @@ python3 -m pytest \
   backend/tests/ -q
 ```
 
-[Browser checks](docs/PROJECT_GUIDE.md#browser-checks) &emsp; [Explorer plan](docs/GAME_EXPLORER.md)
+[Browser checks](docs/PROJECT_GUIDE.md#browser-checks) &emsp; [Proposed game explorer](docs/GAME_EXPLORER.md)
 
 ## License
 
