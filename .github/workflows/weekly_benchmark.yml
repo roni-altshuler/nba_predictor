@@ -15,13 +15,13 @@ concurrency:
   group: weekly-benchmark
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  # The failure step opens or comments on an issue.
-  issues: write
+permissions: {}
 
 jobs:
   benchmark:
+    # Independent warehouse consumer and history writer. Require a separate
+    # rights and freshness review before restoring this job and its permissions.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
