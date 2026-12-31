@@ -1,16 +1,10 @@
 name: Daily Forecast
 
-# Refreshes results from ESPN, re-rates, re-simulates, and republishes the
-# artifacts the site renders.
-#
-# The forecast re-syncs by construction: each run rebuilds ratings from every
-# game played to date, so the projection tightens as the season runs and
-# played games leave the remaining set. Nothing here is a preseason snapshot.
+# The Git export, workflow artifact and public warehouse are separate from
+# the manual Pages archive. No data access or write job without source review.
 
 on:
   schedule:
-    # 11:00 UTC = 06:00 ET, after every North American game has finished and
-    # ESPN has settled the previous night's results.
     - cron: '0 11 * * *'
   workflow_dispatch:
     inputs:
@@ -30,12 +24,30 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  # The failure step opens or comments on an issue.
-  issues: write
+  contents: read
 
 jobs:
+  rights:
+    if: github.repository == 'roni-altshuler/nba_predictor' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      approved: ${{ steps.policy.outputs.approved }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /backend/scripts/daily_publication.py
+      - id: policy
+        run: python3 -I backend/scripts/daily_publication.py policy
+
   forecast:
+    needs: rights
+    if: needs.rights.outputs.approved == 'true'
+    permissions:
+      contents: write
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -48,6 +60,11 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
+
+      - name: Require the reviewed main revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -86,18 +103,29 @@ jobs:
           python -m backend.scripts.backfill_odds --seasons "2004-$season" --missing-only
 
       - name: Refresh the current season
+        id: refresh
         # Failed ingestion must retain the previously published forecasts,
         # warehouse asset and live-record stamps, and make this run red.
         run: |
-          python -m backend.scripts.build_warehouse --current-season
+          mkdir "$RUNNER_TEMP/daily-forecast"
+          date -u +%FT%TZ > "$RUNNER_TEMP/daily-forecast/started"
+          python -m backend.scripts.build_warehouse --current-season \
+            --status-file "$RUNNER_TEMP/daily-forecast/receipt.json"
+          python -m backend.scripts.daily_publication ingest
           python -m backend.scripts.backfill_odds --missing-only --limit 400
+
+      - name: Prepare run-local ingestion summary
+        if: always() && (steps.refresh.outcome == 'success' || steps.refresh.outcome == 'failure')
+        env:
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
+        run: python -m backend.scripts.daily_publication report
 
       - name: Retain ingestion diagnostics
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: ingestion-status
-          path: backend/data/diagnostics/ingestion_status.json
+          path: ${{ runner.temp }}/daily-forecast/ingestion_status.json
           if-no-files-found: ignore
           retention-days: 14
 
@@ -109,9 +137,11 @@ jobs:
         run: python -m backend.scripts.validate_warehouse_integrity
 
       - name: Publish the forecast
+        env:
+          SIMS: ${{ github.event.inputs.sims || '20000' }}
         run: |
-          python -m backend.scripts.forecast_season \
-            --sims ${{ github.event.inputs.sims || '20000' }}
+          [[ "$SIMS" =~ ^[1-9][0-9]*$ ]]
+          python -m backend.scripts.forecast_season --sims "$SIMS"
 
       - name: Score the live record
         # Reads back the forecasts stamped BEFORE their tip-offs and scores
@@ -147,34 +177,45 @@ jobs:
             --skip-matchups
 
       - name: Commit refreshed artifacts
+        id: publish
         run: |
+          set -euo pipefail
+          # A recovery without the original warehouse needs a history review.
+          test "${NEEDS_FULL_BUILD:-false}" = false
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # `forecast_log.json` lives under predictions/ and is the durable
-          # copy of the live record: the warehouse is gitignored and gets
-          # rebuilt from ESPN on a failed restore, and a forecast made before
-          # a game is the one thing a rebuild cannot recover.
-          git add backend/data/predictions/ backend/data/diagnostics/ \
-                  backend/data/history/ || true
-          # Artifacts stamp generated_at every run, so ignore a diff that is
-          # only a timestamp — otherwise this job commits daily noise.
+          git add -- backend/data/predictions/ backend/data/diagnostics/ backend/data/history/
+          python -m backend.scripts.daily_publication staged
           if git diff --cached --quiet -I'"generated_at":'; then
             echo "forecast unchanged"
+            exit 0
           else
-            git commit -m "chore: refresh forecast [automated]"
-            git pull --rebase --autostash origin main || true
-            git push
+            test "$?" = 1
           fi
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git commit -m "chore: refresh forecast [automated]"
+          git push origin HEAD:refs/heads/main
+          echo "published=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Republish the warehouse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISHED: ${{ steps.publish.outputs.published }}
         run: |
-          gzip -c backend/data/warehouse.sqlite > /tmp/warehouse.sqlite.gz
-          gh release view warehouse-latest >/dev/null 2>&1 || \
-            gh release create warehouse-latest --title 'Warehouse (latest)' \
-              --notes 'Derived NBA game warehouse. Rebuilt daily.'
-          gh release upload warehouse-latest /tmp/warehouse.sqlite.gz --clobber
+          set -euo pipefail
+          if [ -z "$PUBLISHED" ]; then
+            echo "No new public commit. Keeping the existing warehouse."
+            exit 0
+          fi
+          test "$(git rev-parse HEAD)" = "$PUBLISHED"
+          git diff --exit-code --quiet HEAD -- backend/data
+          gzip -c backend/data/warehouse.sqlite > "$RUNNER_TEMP/warehouse.sqlite.gz"
+          gzip -t "$RUNNER_TEMP/warehouse.sqlite.gz"
+          gh release view warehouse-latest >/dev/null
+          python -m backend.scripts.daily_publication check
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$PUBLISHED"
+          gh release upload warehouse-latest "$RUNNER_TEMP/warehouse.sqlite.gz" --clobber
 
       - name: Open an issue if this run failed
         # **The live record depends on this job running before each tip-off.**
